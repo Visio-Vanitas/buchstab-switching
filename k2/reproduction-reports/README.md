@@ -118,6 +118,7 @@ bash comparator/run_comparator.sh
 | 复现者 (Verifier) | 日期 (Date) | Commit | 系统与硬件 (OS / CPU / RAM) | Toolchain | 构建 / 缓存状态 (Build & Cache) | 独立内核检查 (Extra Kernel) | 报告 (Report) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 维护者开发机 (Maintainer v2) | `2026-11-29` | `c47c50856b` | `Linux container (cached shards)` | `v4.36.0` | 最终入口装配 PASS；`AxiomsCheckK2` `3.51s`；`quick_verify` `4/4` | `leanchecker` PASS (`5.55s`)；`leanexport` PASS (`300.23s`, `5.66 GB`)；外部导出核验待独立复现 | [`v2-2026-11-29.md`](v2-2026-11-29.md) |
+| `@AaronZhu-dev` (partial) | `2026-11-30` | `ea6997f5cf` | `Windows 11 / Ultra 5 225H / 31.5 GiB` | `v4.36.0` | Checksums + integrity audit + scoped source build PASS; full build not run | `CitedPremisesK2` replay PASS; top-level replay not run | [`AaronZhu-dev-2026-11-30.md`](AaronZhu-dev-2026-11-30.md) |
 <!-- 示例行 / Example row:
 | `@handle` | `2026-11-30` | `c47c50856b` | `Ubuntu 24.04 / 32c / 64 GiB` | `v4.36.0` | `XXm XXs` (from scratch + Mathlib cache) | `leanchecker` PASS + `nanoda_bin` PASS | [`handle-2026-11-30.md`](handle-2026-11-30.md) |
 -->
