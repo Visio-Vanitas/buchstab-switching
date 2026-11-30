@@ -6,8 +6,8 @@ Fast (~5s, pure Python 3 stdlib) integrity verifier for `buchstab-switching/k2`
 Audits:
   [1/4] AST zero-float and zero-`math`/`numpy`/`scipy` purity across all `scripts/**/*.py`,
         and verifies `Decimal` `Inexact`/`Rounded` traps are armed.
-  [2/4] Repository naming & conjecture-isolation hygiene: zero forbidden keywords and
-        zero beyond-sqrt / sub-sqrt / unproved calibration imports or definitions across `k2/`.
+  [2/4] Repository naming & conjecture-isolation hygiene: legacy names are disallowed
+        outside reproduction reports; unproved calibration symbols are checked across `k2/`.
   [3/4] JSON certificate <-> Lean `PureGRHShowcaseK2.lean` & `Data.lean` exact rational match.
   [4/4] Lean 4 module hygiene across `BuchstabSwitching/` and `BuchstabSwitchingK2/`
         (zero `sorry`, zero `admit`, zero `axiom` declarations, zero `native_decide`).
@@ -99,10 +99,13 @@ def verify_naming_and_isolation_hygiene() -> list[str]:
             continue
         if p.is_file() and p.suffix in scan_exts:
             raw = p.read_text(encoding="utf-8", errors="ignore")
-            low = raw.lower()
-            for kw in forbidden:
-                if kw.lower() in low:
-                    fail(f"Forbidden keyword {kw!r} found in {p.relative_to(ROOT)}")
+            # Reproduction records may quote external project names and URLs.
+            # Keep the conjecture-symbol audit below active for these records.
+            if p.relative_to(ROOT).parts[0] != "reproduction-reports":
+                low = raw.lower()
+                for kw in forbidden:
+                    if kw.lower() in low:
+                        fail(f"Forbidden keyword {kw!r} found in {p.relative_to(ROOT)}")
             if p.resolve() != Path(__file__).resolve():
                 for leak in conjecture_leak_terms:
                     if leak in raw:
