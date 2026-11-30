@@ -1,0 +1,32 @@
+import FiniteG3.Row67.Table
+import FiniteG3.Row67.Seeds00
+import FiniteG3.Row67.Seeds01
+import FiniteG3.Row67.Seeds02
+import FiniteG3.RowSlice
+
+/-!
+# Primality of a wheel row slice
+
+Both directions of primality on indices 0 through 131071.
+The finite prime table framework comes from RFC1 and the finite-range tasks of
+CGandGameEngineLearner/goldbach-proofs, designed by NanachiKyubey.
+The finite 1 + 3 certificate is contributed by SomeoneKong.
+-/
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 0
+
+namespace FiniteG3.Row67.P00
+
+private def seeds : List (List Seed) := (FiniteG3.Row67.Seeds00.blocks ++ (FiniteG3.Row67.Seeds01.blocks ++ FiniteG3.Row67.Seeds02.blocks))
+
+private theorem trialCoverage : ValidBlocks 67 17 95707 seeds :=
+  (ValidBlocks.join FiniteG3.Row67.Seeds00.valid (ValidBlocks.join FiniteG3.Row67.Seeds01.valid FiniteG3.Row67.Seeds02.valid))
+
+theorem valid : SliceValid 67 Table.bits 0 131072 := by
+  have check : slice Table.bits 0 131072 =
+      rowSieve (candidate 67 0) 131072 (shiftedSeeds 0 seeds) := by
+    decide +kernel
+  exact slice_of_check (lo := 0) (hi := 131072) (by decide) (by decide) (by decide) trialCoverage check
+
+end FiniteG3.Row67.P00

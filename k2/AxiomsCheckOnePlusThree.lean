@@ -1,0 +1,5 @@
+import BuchstabSwitchingK2.AllEvenOnePlusThree
+
+#print axioms FiniteG3.finiteGoldbachThree
+#print axioms BuchstabSwitchingK2.finite_one_plus_three
+#print axioms BuchstabSwitchingK2.all_even_one_plus_three_pure_grh
