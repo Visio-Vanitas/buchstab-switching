@@ -119,6 +119,7 @@ bash comparator/run_comparator.sh
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 维护者开发机 (Maintainer v2) | `2026-11-29` | `c47c50856b` | `Linux container (cached shards)` | `v4.36.0` | 最终入口装配 PASS；`AxiomsCheckK2` `3.51s`；`quick_verify` `4/4` | `leanchecker` PASS (`5.55s`)；`leanexport` PASS (`300.23s`, `5.66 GB`)；外部导出核验待独立复现 | [`v2-2026-11-29.md`](v2-2026-11-29.md) |
 | @CarinaNebula18131 | `2026-11-30` | `ea6997f5cf` | Windows 11 / i7-13650HX (20 线程) / 63.6 GiB | `v4.36.0` | 部分复现：双校验锁 7/7、`quick_verify` `4/4`；`Challenge`、`Main`、`EastTrackClosure` 构建通过，全量构建未完成（预计 8–10 h） | `leanchecker` PASS（`Main`、`EastTrackClosure`）；16 条分层定理 `#print axioms` 仅三条标准公理 | [报告](CarinaNebula18131-2026-11-30.md) |
+| @someone114514 | `2026-11-29` | `bf1bf3faf9` | Windows 11 / Core Ultra 9 275HX / 31.42 GiB | `v4.36.0` | 部分复现：双校验锁 7/7，单线程构建 31 个核心模块，采样峰值 2.10 GiB；全量构建在 101/6,753 模块时停止 | `leanchecker` 3 个模块通过；快速审计原样退出 1，过滤一份社区报告后 4/4 | [报告](someone114514-2026-11-29.md) |
 <!-- 示例行 / Example row:
 | `@handle` | `2026-11-30` | `c47c50856b` | `Ubuntu 24.04 / 32c / 64 GiB` | `v4.36.0` | `XXm XXs` (from scratch + Mathlib cache) | `leanchecker` PASS + `nanoda_bin` PASS | [`handle-2026-11-30.md`](handle-2026-11-30.md) |
 -->
