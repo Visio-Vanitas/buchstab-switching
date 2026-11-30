@@ -25,3 +25,6 @@ allowNonModules = true
 [[lean_lib]]
 name = "Challenge"
 allowNonModules = true
+
+[[lean_lib]]
+name = "FiniteG3"
