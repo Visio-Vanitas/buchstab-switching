@@ -1,0 +1,89 @@
+== toolchain
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[exit 0]
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+[exit 0]
+== build OnePlusA
+$ lake build OnePlusA
+Build completed successfully (7824 jobs).
+[exit 0]
+== zero-sorry / zero-axiom source grep
+$ grep -rnE \bsorry\b|\baxiom\b|native_decide OnePlusA/ OnePlusA.lean AxiomsCheckOnePlusA.lean
+[exit 1]
+== axioms check
+$ lake env lean AxiomsCheckOnePlusA.lean
+'OnePlusA.bilinear_cap_53_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.theta_goldbach_eq_249_448_glued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.crossover_25_112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.wellFactorable_greedy_1p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.wellFactorable_greedy_2p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.runbo_li_lemma_2_1_iii_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.finite_partition_d12_d1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.elementary_errors_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.pairACert_eff_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.pairBCert_eff_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.pairBCert_raw_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.targetB_K1_1717_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.targetB_KRaw_1718_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.targetB_K8_1754_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.targetA_K1_1719_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.d12_pairA_ge_2p248215' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.d12_pairB_ge_2p266532' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.d1a_1p717_pos_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.even_eventually_prime_add_unbalanced_1p717' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.d1a_1p718_raw_pos_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.d1a_1p754_classical_pos_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePlusA.effective_1p717_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusACoreDefs.olean comparator/ChallengeOnePlusACoreDefs.lean
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusADispDefs.olean comparator/ChallengeOnePlusADispDefs.lean
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusAAuditDefs.olean comparator/ChallengeOnePlusAAuditDefs.lean
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusATypes.olean comparator/ChallengeOnePlusATypes.lean
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusAData.olean comparator/ChallengeOnePlusAData.lean
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusAPremises.olean comparator/ChallengeOnePlusAPremises.lean
+[exit 0]
+$ env LEAN_PATH=/workspace/buchstab-switching/1+a/.lake/comparator lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false --root=comparator -o .lake/comparator/ChallengeOnePlusAReduction.olean comparator/ChallengeOnePlusAReduction.lean
+comparator/ChallengeOnePlusAReduction.lean:16:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:21:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:25:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:31:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:38:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:45:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:62:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:73:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:80:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:87:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:94:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:102:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:109:8: warning: declaration uses `sorry`
+comparator/ChallengeOnePlusAReduction.lean:116:8: warning: declaration uses `sorry`
+[exit 0]
+$ bash -c LEAN_PATH='/workspace/buchstab-switching/1+a/.lake/comparator' lake env leanexport ChallengeOnePlusAReduction -- $(tr -d '\r' < comparator/reduction-export-targets.txt) > '/workspace/buchstab-switching/1+a/.lake/exp/red-challenge.export'
+[exit 0]
+$ bash -c lake env leanexport OnePlusA -- $(tr -d '\r' < comparator/reduction-export-targets.txt) > '/workspace/buchstab-switching/1+a/.lake/exp/red-solution.export'
+[exit 0]
+sha256: 8df51039a44558be51ab51f7ec98d26e851e5a05d8ffe131b0f4d217c3afcbeb red-challenge.export; b787d1dfc23d8a3a7525dc18ff661c10e88e37872f446f8ab93b01cef81200a7 red-solution.export
+external kernels available: leanchecker leanchecker-paranoid nanoda_bin 
+$ lake comparator --inadvisably-no-sandbox --config /workspace/buchstab-switching/1+a/.lake/exp/reduction.runtime.json --challenge-from-export /workspace/buchstab-switching/1+a/.lake/exp/red-challenge.export --solution-from-export /workspace/buchstab-switching/1+a/.lake/exp/red-solution.export
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+[exit 0]
+== rehearsal: self-challenge (must reject sorryAx)
+$ lake comparator --inadvisably-no-sandbox --config /workspace/buchstab-switching/1+a/.lake/exp/reduction.runtime.json --challenge-from-export /workspace/buchstab-switching/1+a/.lake/exp/red-challenge.export --solution-from-export /workspace/buchstab-switching/1+a/.lake/exp/red-challenge.export
+WARNING: Sandbox disabled, this run is not trustworthy.
+error: Illegal axiom detected: 'sorryAx'
+[exit 1]
+== DONE

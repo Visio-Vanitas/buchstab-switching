@@ -1,0 +1,19 @@
+name = "OnePlusA"
+version = "0.1.0"
+keywords = ["math", "number-theory", "sieve-theory", "goldbach", "lean4"]
+defaultTargets = ["OnePlusA"]
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "OnePlusA"
+allowNonModules = true

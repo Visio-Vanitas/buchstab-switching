@@ -1,0 +1,4 @@
+Quot Quot.mk Quot.lift Quot.ind
+OnePlusA.bilinear_cap_53_96 OnePlusA.theta_goldbach_eq_249_448_glued OnePlusA.crossover_25_112 OnePlusA.wellFactorable_greedy_1p OnePlusA.wellFactorable_greedy_2p OnePlusA.runbo_li_lemma_2_1_iii_counterexample OnePlusA.finite_partition_d12_d1a OnePlusA.d12_pairA_ge_2p248215 OnePlusA.d12_pairB_ge_2p266532 OnePlusA.d1a_1p717_pos_density OnePlusA.even_eventually_prime_add_unbalanced_1p717 OnePlusA.d1a_1p718_raw_pos_density OnePlusA.d1a_1p754_classical_pos_density OnePlusA.effective_1p717_of_grh
+propext Quot.sound Classical.choice
+Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam

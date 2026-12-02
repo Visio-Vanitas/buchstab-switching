@@ -1,0 +1,123 @@
+====================================================================================
+SECTION 1: EXACT FRACTION CERTIFICATES (THM 1.4-GOLDBACH, D_7^WELL, WU LEMMA 2.2)
+====================================================================================
+  [1A. Thm 1.4-Goldbach & ABL S=1] vartheta = 7/32, 1 - vartheta/2 = 57/64
+       Corollary 1.5-Goldbach fixed-(Q, R) max at nu = 1/2: theta = 53/96 = 0.552083 at (Q, R) = (43/96, 5/48) [EXACT]
+       ABL S=1 at nu = 1/3: theta <= 89/160 = 0.556250 [EXACT]
+       Well-factorable crossover: theta_Gold = 249/448 = 0.55580357, nu_* = 199/448 = 0.44419643
+       ABL S=1 on [1/3, 199/448]: max(A1)=1, max(A2)=895/448 (< 2), max(A3_full)=635/336 (< 2) [PASS]
+       Thm 1.4-Gold on [199/448, 1/2]: max(T2-Gold)=57/64 (== 57/64), max(T3-ABL)=121/128 (< 1) [PASS]
+       2-way well-factorable packing (1 prime t_1 < 1/3; 2 primes t_2 <= t_1 < 1/3, t_1 + 2*t_2 <= 249/448): [PASS]
+       Direct crossover 57/64 - (3/2)*t = 249/448 at t = 25/112 = 0.22321429 [EXACT]
+  [1B. Counterexample to Runbo Li Lemma 2.1(iii)] tuple = (21/200, (69/1000)^6), u = 100/1149
+       Claimed theta_1(21/200, u, u) = 273929/459600 = 0.59601610
+       Max D_7^well & D^- LHS = 147/250 = 0.58800000 < 0.59601610 (sum = 519/1000 > 1/2) [EXACT]
+       Target window [v, u] = [44129/229800, 541609/2757600] = [0.19203220, 0.19640593]
+       Subset sums: 0 / 14 distinct sums hit [v, u] (nearest: 87/500 < v < u < 207/1000) [DISPROVED]
+  [1C. Pair A (Runbo Li)] k_1 = 100/1149 (0.087032), k_2 = 50/309 (0.161812) | 1/2 - 3*k_1 = 183/766 (0.238903) | 3k_1+k_2 = 0.422909 < 1/2 | 3k_1-k_2 = 0.099284 < 1/6 [PASS]
+  [1C. Pair B (Re-optimized clean)] k_1 = 2/25 (0.080000), k_2 = 5/32 (0.156250) | 1/2 - 3*k_1 = 13/50 (0.260000) | 3k_1+k_2 = 0.396250 < 1/2 | 3k_1-k_2 = 0.083750 < 1/6 [PASS]
+       Pair B S_11 simplification: 1/2 - 3*(2/25) = 13/50 > 1/4 ==> (1-t_1-t_2)/t_2 <= 24/13 < 2 everywhere in S_11 (w(u) = 1/u identically; S_13 is 3-prime) [EXACT]
+
+====================================================================================
+SECTION 2: PURE-INTEGER 10**18 OUTWARD ENCLOSURES (CONSTANTS, ODES, G_1, S_1..S_15)
+====================================================================================
+  [2A. Constants & Delay-ODEs on [1, 20] (177 ms)]
+       gamma        in [0.577215664901532860, 0.577215664901532861]
+       e^gamma      in [1.781072417990197, 1.781072417990198]
+       e^-gamma     in [0.561459483566885, 0.561459483566886]
+       2*e^-gamma   in [1.122918967133770, 1.122918967133771]
+       F(16) <= 1.00000000681518 | f(16) >= 0.99999999075458
+       F(20) <= 1.00000000679534 | f(20) >= 0.99999999075458
+       w(3) in [0.56427140, 0.56447198] | w(20) in [0.56145948, 0.56145949] | monotonicity [1, 20] [PASS]
+
+  [2B. Self-Contained G_1 & Delta_ex (11725 ms)]
+       G_1 = G(25/128, 1/500) <= 6.066950 (<= 6.066950, splits=612023, T1..3 <= 0.00000926, I_3D <= 0.946941) [CERTIFIED]
+       Delta_ex([25/128, 19/96]) >= 0.00346077 (>= 0.00346077, closed-form s in (2, 2.06]) [CERTIFIED]
+       G_eff = G_1 - Delta_ex <= 6.063490 (<= 6.063490)
+       K_1   = 2*e^-gamma*G_eff <= 6.808808 (<= 6.808809)
+       K_raw = 2*e^-gamma*G_1   <= 6.812694 (<= 6.812700; note exact 2*e^-gamma*6.066368 = 6.812040)
+       K_class = 8.000000 (Pan-Ding BV-New fallback)
+
+------------------------------------------------------------------------------------
+  [2C. Pair A (Runbo Li: k_1 = 100/1149, k_2 = 50/309)]
+------------------------------------------------------------------------------------
+    Term  Coef Rel    With G_eff    With G_raw  Note
+    S_1     +3  >=     12.902094     12.902094  (3D splits=143, gap<=0.00010)
+    S_2     +1  >=      6.534874      6.534859  (3D splits=65000, corner repaired via switch)
+    S_3     -2  <=     10.447598     10.447598  (min(B1, 1-step); pure B1 <= 10.449297)
+    S_4     -1  <=      3.277126      3.277126  (H=0, theta_new = max(theta_dir, 249/448))
+    S_5     -1  <=      0.243645      0.243645  (H=0, level 249/448)
+    S_6     -1  <=      4.157100      4.157100  (H=0, level 249/448 on [57/224, 1/3])
+    S_7     -1  <=      2.658924      2.658924  (H=0, theta_new = max(theta_dir, 249/448))
+    S_8     +1  >=      2.372474      2.372474  (h=0, theta_2p_new)
+    S_9     +1  >=      1.348486      1.348486  (h=0, theta_2p_new)
+    S_10    +1  >=      0.998964      0.998964  (h=0, theta_2p_new split at 107/480)
+    S_11    -2  <=      1.305318      1.306063  (unw U_11 <= 0.191711)
+    S_12    -1  <=      3.908678      3.910909  (unw U_12 <= 0.574063)
+    S_13    -1  <=      2.832363      2.833980  (unw U_13 <= 0.415986)
+    S_14    -1  <=      0.197722      0.197806  (min(D4, sw); pure sw <= 0.213525)
+    S_15    -1  <=      0.186838      0.186937  (min(D4[t4<=25/128], sw); pure sw <= 0.188722)
+    ------------------------------------------------------------------------
+    4*D_{1,2} >= 8.992862 (G_eff)  |  >= 8.987327 (G_raw)
+    D_{1,2}   >= 2.248215 (G_eff)  |  >= 2.246831 (G_raw)  [5826 ms]
+
+    [2D. Critical Exponents a_* = 1 + exp(-D_{1,2}/K) & Thm 1.1 Margins (eps = 10^-5)]
+      Regime (i)   K_1   (G_eff): D12 >= 2.248215, K <= 6.808808 ==> a_* <= 1.718786
+        a = 1.720: asymp margin >= +0.011494 | eps=1e-5 Thm 1.1 coeff >= +0.011185  [CERTIFIED > 0]
+        a = 1.719: asymp margin >= +0.002031 | eps=1e-5 Thm 1.1 coeff >= +0.001721  [CERTIFIED > 0]
+      Regime (ii)  K_raw (G_raw): D12 >= 2.246831, K <= 6.812694 ==> a_* <= 1.719067
+        a = 1.720: asymp margin >= +0.008834 | eps=1e-5 Thm 1.1 coeff >= +0.008524  [CERTIFIED > 0]
+        a = 1.719: asymp margin >= -0.000635 | eps=1e-5 Thm 1.1 coeff >= -0.000944  [NEGATIVE]
+      Regime (iii) K=8   (G_eff): D12 >= 2.248215, K <= 8.000000 ==> a_* <= 1.755008
+        a = 1.757: asymp margin >= +0.021079 | eps=1e-5 Thm 1.1 coeff >= +0.020728  [CERTIFIED > 0]
+        a = 1.756: asymp margin >= +0.010504 | eps=1e-5 Thm 1.1 coeff >= +0.010152  [CERTIFIED > 0]
+        a = 1.755: asymp margin >= -0.000085 | eps=1e-5 Thm 1.1 coeff >= -0.000437  [NEGATIVE]
+      Regime (iii) K=8   (G_raw): D12 >= 2.246831, K <= 8.000000 ==> a_* <= 1.755139
+        a = 1.757: asymp margin >= +0.019695 | eps=1e-5 Thm 1.1 coeff >= +0.019344  [CERTIFIED > 0]
+        a = 1.756: asymp margin >= +0.009120 | eps=1e-5 Thm 1.1 coeff >= +0.008769  [CERTIFIED > 0]
+        a = 1.755: asymp margin >= -0.001469 | eps=1e-5 Thm 1.1 coeff >= -0.001821  [NEGATIVE]
+
+------------------------------------------------------------------------------------
+  [2C. Pair B (Re-optimized clean: k_1 = 2/25, k_2 = 5/32)]
+------------------------------------------------------------------------------------
+    Term  Coef Rel    With G_eff    With G_raw  Note
+    S_1     +3  >=     14.036356     14.036356  (3D splits=9, gap<=0.00010)
+    S_2     +1  >=      6.876221      6.876215  (3D splits=65000, corner repaired via switch)
+    S_3     -2  <=     12.534832     12.534832  (min(B1, 1-step); pure B1 <= 12.535383)
+    S_4     -1  <=      3.512080      3.512080  (H=0, theta_new = max(theta_dir, 249/448))
+    S_5     -1  <=      0.256984      0.256984  (H=0, level 249/448)
+    S_6     -1  <=      4.239501      4.239501  (H=0, level 249/448 on [57/224, 1/3])
+    S_7     -1  <=      4.083076      4.083076  (H=0, theta_new = max(theta_dir, 249/448))
+    S_8     +1  >=      3.096721      3.096721  (h=0, theta_2p_new)
+    S_9     +1  >=      1.995623      1.995623  (h=0, theta_2p_new)
+    S_10    +1  >=      1.820534      1.820534  (h=0, theta_2p_new split at 107/480)
+    S_11    -2  <=      0.768225      0.768664  (unw U_11 <= 0.112829)
+    S_12    -1  <=      4.258788      4.261219  (unw U_12 <= 0.625483)
+    S_13    -1  <=      3.140670      3.142462  (unw U_13 <= 0.461266)
+    S_14    -1  <=      0.255301      0.255381  (min(D4, sw); pure sw <= 0.309678)
+    S_15    -1  <=      0.479530      0.479769  (min(D4[t4<=25/128], sw); pure sw <= 0.493878)
+    ------------------------------------------------------------------------
+    4*D_{1,2} >= 9.066129 (G_eff)  |  >= 9.060705 (G_raw)
+    D_{1,2}   >= 2.266532 (G_eff)  |  >= 2.265176 (G_raw)  [5920 ms]
+
+    [2D. Critical Exponents a_* = 1 + exp(-D_{1,2}/K) & Thm 1.1 Margins (eps = 10^-5)]
+      Regime (i)   K_1   (G_eff): D12 >= 2.266532, K <= 6.808808 ==> a_* <= 1.716855
+        a = 1.718: asymp margin >= +0.010872 | eps=1e-5 Thm 1.1 coeff >= +0.010562  [CERTIFIED > 0]
+        a = 1.717: asymp margin >= +0.001382 | eps=1e-5 Thm 1.1 coeff >= +0.001072  [CERTIFIED > 0]
+      Regime (ii)  K_raw (G_raw): D12 >= 2.265176, K <= 6.812694 ==> a_* <= 1.717134
+        a = 1.718: asymp margin >= +0.008228 | eps=1e-5 Thm 1.1 coeff >= +0.007918  [CERTIFIED > 0]
+        a = 1.717: asymp margin >= -0.001267 | eps=1e-5 Thm 1.1 coeff >= -0.001577  [NEGATIVE]
+      Regime (iii) K=8   (G_eff): D12 >= 2.266532, K <= 8.000000 ==> a_* <= 1.753282
+        a = 1.755: asymp margin >= +0.018232 | eps=1e-5 Thm 1.1 coeff >= +0.017880  [CERTIFIED > 0]
+        a = 1.754: asymp margin >= +0.007629 | eps=1e-5 Thm 1.1 coeff >= +0.007277  [CERTIFIED > 0]
+        a = 1.753: asymp margin >= -0.002988 | eps=1e-5 Thm 1.1 coeff >= -0.003340  [NEGATIVE]
+      Regime (iii) K=8   (G_raw): D12 >= 2.265176, K <= 8.000000 ==> a_* <= 1.753409
+        a = 1.755: asymp margin >= +0.016876 | eps=1e-5 Thm 1.1 coeff >= +0.016524  [CERTIFIED > 0]
+        a = 1.754: asymp margin >= +0.006273 | eps=1e-5 Thm 1.1 coeff >= +0.005921  [CERTIFIED > 0]
+        a = 1.753: asymp margin >= -0.004344 | eps=1e-5 Thm 1.1 coeff >= -0.004696  [NEGATIVE]
+
+====================================================================================
+FINAL VERIFICATION & AST ZERO-FLOAT SELF-CHECK
+====================================================================================
+  [AST Self-Check] Whole-file float/complex literals = 0, float(...) = 0, math/decimal/random imports = 0 [PASS]
+  [Runtime] 23.675s | Exit status: 0 | Pure-integer SCALE = 10^18, GUARD = 10^24
