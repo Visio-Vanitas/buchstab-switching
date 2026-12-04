@@ -1,17 +1,22 @@
-# BuchstabSwitchingK2 · 1 + 2 under Dirichlet GRH · v2
+# BuchstabSwitchingK2 · 1 + 2 under Dirichlet GRH · v3
 
 [论文 PDF](../paper/k2/main.pdf) · [LaTeX 源稿](../paper/k2/main.tex) · [v2 验收记录](reproduction-reports/v2-2026-11-29.md)
 
-对每个偶数 $N \ge 4\times10^{18}$，Lean 定理给出 $N=p+m$，其中 $p$ 是素数、$m>1$，且按重数计算的素因子数 $\Omega(m)\le 2$，即 $m$ 是素数或两个素数之积。早期版本写的是 $m>0$，会把平凡的 $m=1$ 也算进去，现已加强。这个范围的唯一数学前提是 Dirichlet $L$ 函数在 $\Re(s)>1/2$ 的非消失性。对所有偶数 $N\ge4$ 的推论另取显式前提 `External.SmallEvenPremise`，即 $4\le N<4\times10^{18}$ 内每个偶数是两个素数之和。
+对每个偶数 $N \ge 4\times10^{18}$，Lean 定理给出 $N=p+m$，其中 $p$ 是素数、$m>1$，且按重数计算的素因子数 $\Omega(m)\le 2$，即 $m$ 是素数或两个素数之积。早期版本写的是 $m>0$，会把平凡的 $m=1$ 也算进去；现已彻底移除所有 `AllEvenPrimePlusAlmostPrimeWeak` 与遗留 `0 < m` 接口，所有顶层、桥接与展示定理统一要求 `1 < m`。这个范围的唯一数学前提是 Dirichlet $L$ 函数在 $\Re(s)>1/2$ 的非消失性。对所有偶数 $N\ge4$ 的推论另取显式前提 `External.SmallEvenPremise`，即 $4\le N<4\times10^{18}$ 内每个偶数是两个素数之和。
 
 | Lean 声明（命名空间 `BuchstabSwitchingK2`） | 范围 | 前提 |
 | --- | --- | --- |
 | `chen_above_4e18_pure_grh` | 偶数 $N\ge4\times10^{18}$ | `External.DirichletLNonvanishingRightOfHalf` |
 | `all_even_one_plus_two_pure_grh` | 偶数 $N\ge4$ | 同上，加 `External.SmallEvenPremise` |
 
-v1 把 13 个分块的 rounded 证书保留为显式前提。v2 已编译全部 18 个分块的 264 个 rounded 分片，并将结果接入顶层定理。[顶层定理源码](BuchstabSwitchingK2/AllEvenOnePlusTwo.lean) · [有限范围装配](BuchstabSwitchingK2/FiniteSlabs/FiniteSlabTheorem.lean) · [rounded 分片汇总](BuchstabSwitchingK2/FiniteSlabs/SwAuditChunks/SwF1RoundedAll.lean)
+v2 已编译全部 18 个分块的 264 个 rounded 分片并接入顶层定理；v3 在此基础上完成了全链路 `1 < m` 重构与纯内核 SWAR 打包加速：
+- **SWAR `PackedCount`（普通筛计数轨迹）**：将 `OrdAuditChunks/` 中 `2,040` 个 `Traj*_C_*` 文件压缩为 `44` 个 `PC*` SWAR 模块（`FiniteSlabs/PackedCount/`，`OrdAuditChunks/` 总文件数由 `2,211` 降至 `215`）；
+- **SWAR `PackedCoarse` + 合并粗单元**：将 `[10^{1600}, 10^{25000}]`（$\log N \in [3684, 57600]$）上的 `32` 个列表 DP 文件替换为 `12` 个 SWAR `CoarseDp{4,8,16,32}*` 模块，并将 `551` 个粗单元合并压缩为 `240` 个粗单元（均匀分为 `CoarseChunk00..07` 共 `8` 块、每块 `30` 个单元，`Certs/Coarse*.lean` 由 `242` 个文件 / `33,759` LOC 降至 `125` 个文件 / `15,892` LOC，消除原单片大文件 `CoarseChunk00.lean`）。
+- 全库 `k2/` `.lean` 文件数由 v2 的 `6,960`（v3.0 的 `3,895`）降至 **`1,793`**（其中非 `Challenge` 证明文件 `1,762` 个）。
 
-## 复现 v2
+[顶层定理源码](BuchstabSwitchingK2/AllEvenOnePlusTwo.lean) · [有限范围装配](BuchstabSwitchingK2/FiniteSlabs/FiniteSlabTheorem.lean) · [粗粒度桥](BuchstabSwitchingK2/FiniteSlabs/CoarseLinearBridge.lean) · [rounded 分片汇总](BuchstabSwitchingK2/FiniteSlabs/SwAuditChunks/SwF1RoundedAll.lean)
+
+## 复现 v3
 
 在这个版本的仓库中执行以下命令。应保留 `git rev-parse HEAD` 的输出以锁定实际复现的版本。[项目仓库](https://github.com/Visio-Vanitas/buchstab-switching)
 
@@ -22,15 +27,16 @@ lake env lean --version
 lake exe cache get
 lake build Challenge BuchstabSwitchingK2
 lake env lean AxiomsCheckK2.lean
+lake env lean comparator/ChallengeK2Reduction.lean
 python3 scripts/quick_verify.py
 lake env leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo
 ```
 
-本次开发机在已有分片缓存的基础上编译最终入口。四个顶层定理的公理清单均为 `[propext, Classical.choice, Quot.sound]`；快速检查通过 4/4；Lean 内核回放 `BuchstabSwitchingK2.AllEvenOnePlusTwo` 成功。各步日志、统计及外部检查状态见[开发机验收记录](reproduction-reports/v2-2026-11-29.md)。[第三方复现说明](reproduction-reports/README.md)
+在 `buchstab-dev` 容器上完成全量构建与验收：`lake build Challenge BuchstabSwitchingK2`（`11,741` jobs）通过；`AxiomsCheckK2.lean` 全部 `268` 条 `#print axioms` 除 `Challenge.lean` 的开放题目声明 `all_even_one_plus_two` 含 `sorryAx` 外均为 `[propext, Classical.choice, Quot.sound]`；`comparator/ChallengeK2Reduction.lean` 通过；`scripts/quick_verify.py` 通过 `4/4`（`1,762` 个 Lean 文件零 `sorry/admit/axiom/native_decide`）；`lake env leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` 内核回放通过（`3.66s`）。历史验收记录见[开发机验收记录](reproduction-reports/v2-2026-11-29.md)与[第三方复现说明](reproduction-reports/README.md)。
 
 ## English overview
 
-Under Dirichlet GRH, every even integer at least $4\times10^{18}$ is the sum of a prime and a prime or a product of two primes (`1 < m`, `Ω m ≤ 2`). Earlier versions stated `0 < m`, which also admits the trivial `m = 1`; see the paper's remark "Why 1 < m". The all-even corollary adds the finite small-even premise. Version 2 discharges the rounded certificate assumptions that remained explicit in version 1.
+Under Dirichlet GRH, every even integer at least $4\times10^{18}$ is the sum of a prime and a prime or a product of two primes (`1 < m`, `Ω m ≤ 2`). Earlier versions stated `0 < m`, which also admits the trivial `m = 1`; v3 removes `AllEvenPrimePlusAlmostPrimeWeak` and all legacy `0 < m` exports, enforcing `1 < m` uniformly across `Challenge.lean`, all library reductions, and showcase theorems (see the paper's remark "Why 1 < m"). The all-even corollary adds the finite small-even premise. Version 3 also introduces pure-kernel SWAR trajectory packing (`PackedCount` replacing `2,040` `Traj*_C_*` files with `44` `PC*` modules; `PackedCoarse` replacing `32` list-DP files with `12` SWAR modules) and merges the `[10^{1600}, 10^{25000}]` coarse bridge from `551` cells (`242` files) down to `240` cells across `8` balanced chunks of `30` cells (`125` files), cutting `k2/` to `1,793` `.lean` files (`leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` in `3.66s`).
 
 ## Toolchain & Upstream GRH Pin
 
