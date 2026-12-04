@@ -300,23 +300,26 @@ private lemma coarse_bin_sum_le_evalCoarseBinDP
     {primes : List ℕ} (hprimes : checkOddPrimes2980 primes = true)
     {g gDp : CoarsePrimeGrid} (hg : checkSingleCoarseGrid primes g = true)
     (hgDp : checkSingleCoarseGrid primes gDp = true)
-    {c : CoarseCellCertDP} {dpRatio sz zDp : ℕ} {volZ : ℤ}
-    {gz0 gz1 : List ℤ} {cz0 cz1 : List SciHi} {box : CoarsePrimeBin} {j pPower kDp : ℕ} {bHi : ℤ} {N : ℕ}
+    {c : CoarseCellCertDP} {dpRatio zDp : ℕ} {traj : CoarseDpGridTraj} {volZ : ℤ}
+    {gz0 gz1 cz0 cz1 : ℕ} {box : CoarsePrimeBin} {j pPower kDp : ℕ} {bHi : ℤ} {N : ℕ}
     (heven : Even N)
     (hpPow : pPower = 1 ∨ pPower = 2)
     (hdpEq : c.dpStep = dpRatio * c.step) (hg_step : g.step = c.step) (hgDp_step : gDp.step = c.dpStep)
     (hz_eq : zDp * c.dpStep = c.zBin * c.step)
+    (hgW : 1 ≤ traj.gW) (hgSW : traj.gS ≤ traj.gW)
+    (hcW : 1 ≤ traj.cW) (hcSW : traj.cS ≤ traj.cW) (hcNum : 0 < traj.cNum) (hcDen : 0 < traj.cDen)
+    (hsz65 : traj.sz ≤ 65536)
     (hz1 : 1 ≤ zDp) (hz_le : zDp ≤ gDp.maxBin) (hz60 : zDp * c.dpStep ≤ 60000)
-    (hgapZ : runGapBins primes gDp sz zDp 1 (initGapState gDp sz) = some (volZ, gz0, gz1))
-    (hcntZ : runCntBins gDp sz zDp 1 (initCntState sz) = some (cz0, cz1))
+    (hgapZ : PackedCoarse.GapSnapValid primes gDp traj.sz traj.gW traj.gS zDp (volZ, gz0, gz1))
+    (hcntZ : PackedCoarse.CntSnapValid gDp traj.sz traj.cW traj.cS traj.cNum traj.cDen zDp (cz0, cz1))
     (_hvol_eq : c.volumeLo = volZ) (hvol_pos : 0 < volZ)
     (hunit_mem : SciHi.MemUpper (Real.sqrt (N : ℝ) / (modeVolumeX .linear (N : ℝ) * sieveVolume N (Real.exp ((c.zBin * c.step : ℕ) : ℝ)))) c.unitSci)
     (ha3684 : 3684 ≤ c.a) (hlo : (c.a : ℝ) ≤ Real.log (N : ℝ)) (hhi : Real.log (N : ℝ) ≤ (c.b : ℝ))
     (hcap_bound : 5 * c.ordCap * c.step + 5 * gDp.head.thetaCap ≤ 3 * c.a)
     (hz8 : 8 ≤ c.zBin * c.step) (hj_gtz : c.zBin < j) (hj_le : j ≤ g.maxBin) (hj60 : j * g.step ≤ 60000)
     (hget_box : g.bins.get j = some box)
-    (hsz_pos : 0 < sz)
-    (heval : evalCoarseBinDP gDp c dpRatio (sz - 1) gz0 cz0 box j pPower kDp = some bHi) :
+    (hsz_pos : 0 < traj.sz)
+    (heval : evalCoarseBinDP gDp c dpRatio traj gz0 cz0 box j pPower kDp = some bHi) :
     let Z := Real.exp ((c.zBin * c.step : ℕ) : ℝ)
     let P_j := (binPrimes ((j - 1) * c.step) (j * c.step)).filter (fun q => ¬ q ∣ N)
     (∑ q ∈ P_j, ∑ p ∈ (sievedPrimesReal N Z).filter (fun p => q ^ pPower ∣ N - p), primeShiftWeight .linear N p) ≤
@@ -345,11 +348,11 @@ private lemma coarse_bin_sum_le_evalCoarseBinDP
   obtain ⟨hk_bad, heval⟩ := ite_none_eq_some heval
   obtain ⟨_, heval⟩ := ite_none_eq_some heval
   set mTot := kDp * c.dpStep + pPower * j * c.step + gDp.head.thetaCap
-  cases hfee : (c.unitSci.mul ((SciHi.ofScaled12 (linearCoarseCoeffHi c.b mTot)).mul box.countSci |>.mul (headCombineUpCnt gDp.head (getListSciD cz0 kDp)))).toScaleHi with
+  cases hfee : (c.unitSci.mul ((SciHi.ofScaled12 (linearCoarseCoeffHi c.b mTot)).mul box.countSci |>.mul (headCombineUpCnt gDp.head (PackedCoarse.decodeCntSlot traj.cW traj.cS traj.cNum traj.cDen cz0 kDp)))).toScaleHi with
   | none => simp [hfee] at heval
   | some fee =>
     simp only [hfee, Option.some.injEq] at heval
-    have hk_lt_sz : kDp < sz := by
+    have hk_lt_sz : kDp < traj.sz := by
       simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, not_lt] at hk_bad
       omega
     have hk_le_rem : kDp ≤ (c.ordCap - pPower * j) / dpRatio := by
@@ -380,7 +383,8 @@ private lemma coarse_bin_sum_le_evalCoarseBinDP
       linarith
     -- Build upper sieve `S_up` at `(zDp, kDp)` via `coarse_sieve_upper_of_snap`!
     obtain ⟨_, hgap_nn, S_up, hS_pr, _, _, hS_ml, hS_ev, hS_main, hS_cnt⟩ :=
-      coarse_sieve_upper_of_snap hGRH hprimes hgDp heven hz1 hz_le (hgDp_step ▸ hz60) hk_lt_sz hgapZ hvol_pos hcntZ
+      coarse_sieve_upper_of_snap hGRH hprimes hgDp heven hgW hgSW hcW hcSW hcNum hcDen hsz65
+        hz1 hz_le (hgDp_step ▸ hz60) hk_lt_sz hgapZ hvol_pos hcntZ
     have hZ_eq : Real.exp ((zDp * gDp.step : ℕ) : ℝ) = Z := by
       rw [hgDp_step, hz_eq]
     rw [hZ_eq] at hS_pr hS_ev hS_main
@@ -434,7 +438,7 @@ private lemma coarse_bin_sum_le_evalCoarseBinDP
       congr 1
       refine Finset.sum_congr rfl fun q _ => by ring
     -- Bound the main term by `(ceilDiv (massHi * (SCALE + gapHi)) SCALE / SCALE) * (X * V)`!
-    set gapHi := headCombineUpGap gDp.head (getListIntD gz0 kDp)
+    set gapHi := headCombineUpGap gDp.head (PackedCoarse.decodeGapSlot traj.gW traj.gS gz0 kDp)
     have hmass_ge0 : 0 ≤ massHi := by
       simp only [bltInt_eq, decide_eq_false_iff_not, not_lt] at hmass_neg; exact hmass_neg
     have htot_sum_le : ∑ q ∈ P_j, totientInv (q ^ pPower) ≤ (massHi : ℝ) / (SCALE : ℝ) := by
@@ -531,23 +535,26 @@ private lemma checkCoarseWitTreeDP_sound
     {primes : List ℕ} (hprimes : checkOddPrimes2980 primes = true)
     {g gDp : CoarsePrimeGrid} (hg : checkSingleCoarseGrid primes g = true)
     (hgDp : checkSingleCoarseGrid primes gDp = true)
-    {c : CoarseCellCertDP} {dpRatio sz zDp : ℕ} {volZ : ℤ}
-    {gz0 gz1 : List ℤ} {cz0 cz1 : List SciHi} {pPower : ℕ} {N : ℕ}
+    {c : CoarseCellCertDP} {dpRatio zDp : ℕ} {traj : CoarseDpGridTraj} {volZ : ℤ}
+    {gz0 gz1 cz0 cz1 : ℕ} {pPower : ℕ} {N : ℕ}
     (heven : Even N) (hpPow : pPower = 1 ∨ pPower = 2)
     (hdpEq : c.dpStep = dpRatio * c.step) (hg_step : g.step = c.step) (hgDp_step : gDp.step = c.dpStep)
     (hz_eq : zDp * c.dpStep = c.zBin * c.step)
+    (hgW : 1 ≤ traj.gW) (hgSW : traj.gS ≤ traj.gW)
+    (hcW : 1 ≤ traj.cW) (hcSW : traj.cS ≤ traj.cW) (hcNum : 0 < traj.cNum) (hcDen : 0 < traj.cDen)
+    (hsz65 : traj.sz ≤ 65536)
     (hz1 : 1 ≤ zDp) (hz_le : zDp ≤ gDp.maxBin) (hz60 : zDp * c.dpStep ≤ 60000)
-    (hgapZ : runGapBins primes gDp sz zDp 1 (initGapState gDp sz) = some (volZ, gz0, gz1))
-    (hcntZ : runCntBins gDp sz zDp 1 (initCntState sz) = some (cz0, cz1))
+    (hgapZ : PackedCoarse.GapSnapValid primes gDp traj.sz traj.gW traj.gS zDp (volZ, gz0, gz1))
+    (hcntZ : PackedCoarse.CntSnapValid gDp traj.sz traj.cW traj.cS traj.cNum traj.cDen zDp (cz0, cz1))
     (hvol_eq : c.volumeLo = volZ) (hvol_pos : 0 < volZ)
     (hunit_mem : SciHi.MemUpper (Real.sqrt (N : ℝ) / (modeVolumeX .linear (N : ℝ) * sieveVolume N (Real.exp ((c.zBin * c.step : ℕ) : ℝ)))) c.unitSci)
     (ha3684 : 3684 ≤ c.a) (hlo : (c.a : ℝ) ≤ Real.log (N : ℝ)) (hhi : Real.log (N : ℝ) ≤ (c.b : ℝ))
     (hcap_bound : 5 * c.ordCap * c.step + 5 * gDp.head.thetaCap ≤ 3 * c.a)
-    (hz8 : 8 ≤ c.zBin * c.step) (hsz_pos : 0 < sz)
+    (hz8 : 8 ≤ c.zBin * c.step) (hsz_pos : 0 < traj.sz)
     (hmax_ok : ∀ j, c.zBin < j → j ≤ c.ordCap → j ≤ g.maxBin ∧ j * g.step ≤ 60000) :
     ∀ (t : WitRunTree) (j0 jEnd : ℕ) (tot : ℤ),
       c.zBin < j0 → jEnd ≤ c.ordCap + 1 →
-      checkCoarseWitTreeDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower j0 t = some (jEnd, tot) →
+      checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower j0 t = some (jEnd, tot) →
       j0 ≤ jEnd ∧
       let Z := Real.exp ((c.zBin * c.step : ℕ) : ℝ)
       (∑ j ∈ Finset.Ico j0 jEnd,
@@ -561,7 +568,7 @@ private lemma checkCoarseWitTreeDP_sound
       ∑ p ∈ (sievedPrimesReal N Z).filter (fun p => q ^ pPower ∣ N - p), primeShiftWeight .linear N p
   have hrun_ok : ∀ (remLen j kDp delta : ℕ) (acc : ℤ) (jEnd : ℕ) (tot : ℤ),
       c.zBin < j → jEnd ≤ c.ordCap + 1 →
-      evalCoarseRunLoopDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower remLen j kDp delta acc = some (jEnd, tot) →
+      evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower remLen j kDp delta acc = some (jEnd, tot) →
       jEnd = j + remLen ∧
       (∑ i ∈ Finset.Ico j jEnd, fBin i) + ((acc : ℝ) / (SCALE : ℝ)) * XV ≤ ((tot : ℝ) / (SCALE : ℝ)) * XV := by
     intro remLen
@@ -578,7 +585,7 @@ private lemma checkCoarseWitTreeDP_sound
       | none => simp [hgb] at hrun
       | some box =>
         simp only [hgb] at hrun
-        cases hev : evalCoarseBinDP gDp c dpRatio (sz - 1) gz0 cz0 box j pPower kDp with
+        cases hev : evalCoarseBinDP gDp c dpRatio traj gz0 cz0 box j pPower kDp with
         | none => simp [hev] at hrun
         | some bHi =>
           simp only [hev] at hrun
@@ -586,7 +593,8 @@ private lemma checkCoarseWitTreeDP_sound
           have hj_le_ord : j ≤ c.ordCap := by omega
           obtain ⟨hj_max, hj_60⟩ := hmax_ok j hj_gt hj_le_ord
           have hbin_le := coarse_bin_sum_le_evalCoarseBinDP hGRH hprimes hg hgDp heven hpPow
-            hdpEq hg_step hgDp_step hz_eq hz1 hz_le hz60 hgapZ hcntZ hvol_eq hvol_pos hunit_mem
+            hdpEq hg_step hgDp_step hz_eq hgW hgSW hcW hcSW hcNum hcDen hsz65
+            hz1 hz_le hz60 hgapZ hcntZ hvol_eq hvol_pos hunit_mem
             ha3684 hlo hhi hcap_bound hz8 hj_gt hj_max hj_60 hgb hsz_pos hev
           have hico : Finset.Ico j jEnd = insert j (Finset.Ico (j + 1) jEnd) := by
             ext x; simp only [Finset.mem_Ico, Finset.mem_insert]; omega
@@ -598,7 +606,7 @@ private lemma checkCoarseWitTreeDP_sound
           exact ⟨by omega, by linarith⟩
   have htok_ok : ∀ (toks : List ℕ) (j : ℕ) (acc : ℤ) (jEnd : ℕ) (tot : ℤ),
       c.zBin < j → jEnd ≤ c.ordCap + 1 →
-      evalCoarseTokenListDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower j acc toks = some (jEnd, tot) →
+      evalCoarseTokenListDP g gDp c dpRatio traj gz0 cz0 pPower j acc toks = some (jEnd, tot) →
       j ≤ jEnd ∧
       (∑ i ∈ Finset.Ico j jEnd, fBin i) + ((acc : ℝ) / (SCALE : ℝ)) * XV ≤ ((tot : ℝ) / (SCALE : ℝ)) * XV := by
     intro toks
@@ -612,7 +620,7 @@ private lemma checkCoarseWitTreeDP_sound
       intro j acc jEnd tot hj_gt hjEnd htok
       simp only [evalCoarseTokenListDP] at htok
       split_ifs at htok with hbad
-      cases hrl : evalCoarseRunLoopDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower (tok % 512) j (tok / 512 / 4) (tok / 512 % 4) acc with
+      cases hrl : evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower (tok % 512) j (tok / 512 / 4) (tok / 512 % 4) acc with
       | none => simp [hrl] at htok
       | some pMid =>
         rcases pMid with ⟨jMid, accMid⟩
@@ -620,9 +628,8 @@ private lemma checkCoarseWitTreeDP_sound
         rcases iht jMid accMid jEnd tot (by
           have hlen_gt0 : 0 < tok % 512 := by
             simp only [Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq, not_or] at hbad; omega
-          -- Actually we get `jMid = j + tok % 512` directly from `evalCoarseRunLoopDP`!
           have hjeq : ∀ n a b d x y z,
-              evalCoarseRunLoopDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower n a b d x = some (y, z) → y = a + n := by
+              evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower n a b d x = some (y, z) → y = a + n := by
             intro n; induction n with
             | zero => intro a _ _ _ y _ h; simp only [evalCoarseRunLoopDP, Option.some.injEq, Prod.mk.injEq] at h; omega
             | succ n' ihn =>
@@ -631,7 +638,7 @@ private lemma checkCoarseWitTreeDP_sound
               | none => simp [hgb] at h
               | some bx =>
                 simp only [hgb] at h
-                cases he : evalCoarseBinDP gDp c dpRatio (sz - 1) gz0 cz0 bx a pPower b with
+                cases he : evalCoarseBinDP gDp c dpRatio traj gz0 cz0 bx a pPower b with
                 | none => simp [he] at h
                 | some bh => simp only [he] at h; have := ihn _ _ _ _ _ _ h; omega
           have := hjeq _ _ _ _ _ _ _ hrl; omega) hjEnd htok with ⟨hmid_le, hsum_tail⟩
@@ -653,12 +660,12 @@ private lemma checkCoarseWitTreeDP_sound
   | branch l r ihl ihr =>
     intro j0 jEnd tot hj0 hjEnd hchk
     simp only [checkCoarseWitTreeDP] at hchk
-    cases hl : checkCoarseWitTreeDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower j0 l with
+    cases hl : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower j0 l with
     | none => simp [hl] at hchk
     | some pL =>
       rcases pL with ⟨jMid, sumL⟩
       simp only [hl] at hchk
-      cases hr : checkCoarseWitTreeDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower jMid r with
+      cases hr : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower jMid r with
       | none => simp [hr] at hchk
       | some pR =>
         rcases pR with ⟨jEnd', sumR⟩
@@ -666,25 +673,24 @@ private lemma checkCoarseWitTreeDP_sound
         rcases hchk with ⟨hje, rfl⟩
         subst jEnd'
         have hj0_le_mid : j0 ≤ jMid := by
-          -- Tree monotonically advances `j`
           have hmono : ∀ (tr : WitRunTree) (a b : ℕ) (s : ℤ),
-              checkCoarseWitTreeDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower a tr = some (b, s) → a ≤ b := by
+              checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower a tr = some (b, s) → a ≤ b := by
             intro tr; induction tr with
             | empty => intro a b _ h; simp only [checkCoarseWitTreeDP, Option.some.injEq, Prod.mk.injEq] at h; omega
             | leaf ts =>
               intro a b s h
               have hmonoL : ∀ (ls : List ℕ) (x : ℕ) (ac : ℤ) (y : ℕ) (u : ℤ),
-                  evalCoarseTokenListDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower x ac ls = some (y, u) → x ≤ y := by
+                  evalCoarseTokenListDP g gDp c dpRatio traj gz0 cz0 pPower x ac ls = some (y, u) → x ≤ y := by
                 intro ls; induction ls with
                 | nil => intro x _ y _ h'; simp only [evalCoarseTokenListDP, Option.some.injEq, Prod.mk.injEq] at h'; omega
                 | cons tk tl ihtl =>
                   intro x ac y u h'; simp only [evalCoarseTokenListDP] at h'; split_ifs at h'
-                  cases hrl : evalCoarseRunLoopDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower (tk % 512) x (tk / 512 / 4) (tk / 512 % 4) ac with
+                  cases hrl : evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower (tk % 512) x (tk / 512 / 4) (tk / 512 % 4) ac with
                   | none => simp [hrl] at h'
                   | some pm =>
                     rcases pm with ⟨xm, am⟩; simp only [hrl] at h'
                     have hjeq : ∀ n a1 b1 d1 x1 y1 z1,
-                        evalCoarseRunLoopDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower n a1 b1 d1 x1 = some (y1, z1) → y1 = a1 + n := by
+                        evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower n a1 b1 d1 x1 = some (y1, z1) → y1 = a1 + n := by
                       intro n; induction n with
                       | zero => intro a1 _ _ _ y1 _ h0; simp only [evalCoarseRunLoopDP, Option.some.injEq, Prod.mk.injEq] at h0; omega
                       | succ n' ihn =>
@@ -693,7 +699,7 @@ private lemma checkCoarseWitTreeDP_sound
                         | none => simp [hgb] at h0
                         | some bx =>
                           simp only [hgb] at h0
-                          cases he : evalCoarseBinDP gDp c dpRatio (sz - 1) gz0 cz0 bx a1 pPower b1 with
+                          cases he : evalCoarseBinDP gDp c dpRatio traj gz0 cz0 bx a1 pPower b1 with
                           | none => simp [he] at h0
                           | some bh => simp only [he] at h0; have := ihn _ _ _ _ _ _ h0; omega
                     have := hjeq _ _ _ _ _ _ _ hrl
@@ -701,11 +707,11 @@ private lemma checkCoarseWitTreeDP_sound
               exact hmonoL ts a 0 b s h
             | branch l1 r1 ihl1 ihr1 =>
               intro a b s h; simp only [checkCoarseWitTreeDP] at h
-              cases h1 : checkCoarseWitTreeDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower a l1 with
+              cases h1 : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower a l1 with
               | none => simp [h1] at h
               | some p1 =>
                 rcases p1 with ⟨m1, s1⟩; simp only [h1] at h
-                cases h2 : checkCoarseWitTreeDP g gDp c dpRatio (sz - 1) gz0 cz0 pPower m1 r1 with
+                cases h2 : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower m1 r1 with
                 | none => simp [h2] at h
                 | some p2 =>
                   rcases p2 with ⟨e2, s2⟩; simp only [h2, Option.some.injEq, Prod.mk.injEq] at h
@@ -849,17 +855,16 @@ def coarseOrdLoDP (gs : CoarseSharedGrids) (trajs : List CoarseDpGridTraj)
   let gDp ← findCoarseGrid gs c.dpStep
   let traj ← findDpTraj trajs c.dpStep
   let zDp := c.zBin / dpRatio
-  let (_, gz0, _) ← traj.gapSnaps.get (zDp / 2)
-  let (cz0, _) ← traj.cntSnaps.get (zDp / 2)
-  let maxKDp := traj.sz - 1
+  let (_, gz0, _) ← lookupSnap traj.gapSnaps (zDp / 2)
+  let (cz0, _) ← lookupSnap traj.cntSnaps (zDp / 2)
   let lCoeff := SciHi.ofScaled12 (linearCoarseCoeffHi c.b (c.lowerCapDp * c.dpStep + gDp.head.thetaCap))
   let lowerCharge ← (c.unitSci.mul (lCoeff.mul c.lowerCountSci)).toScaleHi
   let lowerLo := SCALE - c.lowerGapHi - lowerCharge
-  let (jEnd1, firstSum) ← checkCoarseWitTreeDP g gDp c dpRatio maxKDp gz0 cz0 1 (c.zBin + 1) c.firstWits
+  let (jEnd1, firstSum) ← checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 1 (c.zBin + 1) c.firstWits
   if jEnd1 != c.yBin + 1 then none else
   let subtractionHi := ceilDiv firstSum 2
   let sqCutoff := c.ordCap / 2
-  let (jEnd2, sqSum) ← checkCoarseWitTreeDP g gDp c dpRatio maxKDp gz0 cz0 2 (c.zBin + 1) c.squareWits
+  let (jEnd2, sqSum) ← checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 2 (c.zBin + 1) c.squareWits
   if jEnd2 != sqCutoff + 1 then none else
   some (lowerLo - subtractionHi - sqSum - (c.tailHi + c.endpointOrdHi))
 
@@ -896,27 +901,30 @@ structure UnpackedCoarseCellDP (gs : CoarseSharedGrids) (trajs : List CoarseDpGr
   hfgDp : findCoarseGrid gs c.dpStep = some gDp
   hftr : findDpTraj trajs c.dpStep = some traj
   hcap_bound : 5 * c.ordCap * c.step + 5 * gDp.head.thetaCap ≤ 3 * c.a
-  hzIdx_le : (c.zBin / dpRatio) / 2 ≤ traj.zMaxIdx
-  hcutIdx_le : (c.cutoff / dpRatio) / 2 ≤ traj.cMaxIdx
   hlow_lt_sz : c.lowerCapDp + 1 ≤ traj.sz
   hsw_lt_sz : c.swCap / dpRatio + 1 ≤ traj.sz
   volZ : ℤ
-  gz0 : List ℤ
-  gz1 : List ℤ
-  cz0 : List SciHi
-  cz1 : List SciHi
+  gz0 : ℕ
+  gz1 : ℕ
+  cz0 : ℕ
+  cz1 : ℕ
   volCut : ℤ
-  gCut0 : List ℤ
-  gCut1 : List ℤ
-  hgz : traj.gapSnaps.get ((c.zBin / dpRatio) / 2) = some (volZ, gz0, gz1)
-  hcz : traj.cntSnaps.get ((c.zBin / dpRatio) / 2) = some (cz0, cz1)
-  hgc : traj.gapSnaps.get ((c.cutoff / dpRatio) / 2) = some (volCut, gCut0, gCut1)
+  gCut0 : ℕ
+  gCut1 : ℕ
+  hgz : lookupSnap traj.gapSnaps ((c.zBin / dpRatio) / 2) = some (volZ, gz0, gz1)
+  hcz : lookupSnap traj.cntSnaps ((c.zBin / dpRatio) / 2) = some (cz0, cz1)
+  hgc : lookupSnap traj.gapSnaps ((c.cutoff / dpRatio) / 2) = some (volCut, gCut0, gCut1)
   hvolZ_pos : 0 < volZ
   hvolCut_pos : 0 < volCut
   hvol_eq : c.volumeLo = volZ
-  hlowGap_eq : c.lowerGapHi = headCombineLoGap gDp.head (getListIntD gz0 c.lowerCapDp) (getListIntD gz1 c.lowerCapDp)
-  hlowCnt_eq : c.lowerCountSci = headCombineLoCnt gDp.head (getListSciD cz0 c.lowerCapDp) (getListSciD cz1 c.lowerCapDp)
-  hsg_eq : c.sieveGapHi = headCombineUpGap gDp.head (getListIntD gCut0 (c.swCap / dpRatio))
+  hlowGap_eq : c.lowerGapHi = headCombineLoGap gDp.head
+    (PackedCoarse.decodeGapSlot traj.gW traj.gS gz0 c.lowerCapDp)
+    (PackedCoarse.decodeGapSlot traj.gW traj.gS gz1 c.lowerCapDp)
+  hlowCnt_eq : c.lowerCountSci = headCombineLoCnt gDp.head
+    (PackedCoarse.decodeCntSlot traj.cW traj.cS traj.cNum traj.cDen cz0 c.lowerCapDp)
+    (PackedCoarse.decodeCntSlot traj.cW traj.cS traj.cNum traj.cDen cz1 c.lowerCapDp)
+  hsg_eq : c.sieveGapHi = headCombineUpGap gDp.head
+    (PackedCoarse.decodeGapSlot traj.gW traj.gS gCut0 (c.swCap / dpRatio))
   hm0_eq : c.m0 = (expSciHiRat (((c.swCap / dpRatio) * c.dpStep + gDp.head.thetaCap : ℕ) : ℤ) 1,
       (expSciHiRat (((c.swCap / dpRatio) * c.dpStep + gDp.head.thetaCap : ℕ) : ℤ) 1).mul
         (SciHi.ofNat ((c.swCap / dpRatio) * c.dpStep + gDp.head.thetaCap)))
@@ -938,10 +946,10 @@ structure UnpackedCoarseCellDP (gs : CoarseSharedGrids) (trajs : List CoarseDpGr
   lowerCharge : ℤ
   hlchg : (c.unitSci.mul ((SciHi.ofScaled12 (linearCoarseCoeffHi c.b (c.lowerCapDp * c.dpStep + gDp.head.thetaCap))).mul c.lowerCountSci)).toScaleHi = some lowerCharge
   firstSum : ℤ
-  hfw : checkCoarseWitTreeDP g gDp c dpRatio (traj.sz - 1) gz0 cz0 1 (c.zBin + 1) c.firstWits = some (c.yBin + 1, firstSum)
+  hfw : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 1 (c.zBin + 1) c.firstWits = some (c.yBin + 1, firstSum)
   hz_le_sq : c.zBin ≤ c.ordCap / 2
   sqSum : ℤ
-  hsw : checkCoarseWitTreeDP g gDp c dpRatio (traj.sz - 1) gz0 cz0 2 (c.zBin + 1) c.squareWits = some (c.ordCap / 2 + 1, sqSum)
+  hsw : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 2 (c.zBin + 1) c.squareWits = some (c.ordCap / 2 + 1, sqSum)
   hpm_nn : 0 ≤ ceilDiv (c.volumeRatioHi * (SCALE + c.sieveGapHi)) SCALE
   combSci : SciHi
   hfold : foldCoarseFamiliesCheckedDP gs envTab c c.families (buildCoarseFamilyWindows c.b c.step c.zBin c.yBin) SciHi.zero = some combSci
@@ -982,18 +990,17 @@ theorem unpack_checkCoarseCellDP {gs : CoarseSharedGrids} {trajs : List CoarseDp
       | some traj =>
         simp only [hfg, hfgDp, hftr] at hok
         obtain ⟨hcap, hok⟩ := ite_false_eq_true hok
-        obtain ⟨hidx, hok⟩ := ite_false_eq_true hok
         obtain ⟨hsz, hok⟩ := ite_false_eq_true hok
-        simp only [Bool.not_eq_false', Bool.and_eq_true, Nat.ble_eq] at hcap hidx hsz
-        cases hgz : traj.gapSnaps.get ((c.zBin / dpRatio) / 2) with
+        simp only [Bool.not_eq_false', Bool.and_eq_true, Nat.ble_eq] at hcap hsz
+        cases hgz : lookupSnap traj.gapSnaps ((c.zBin / dpRatio) / 2) with
         | none => simp [hgz] at hok
         | some pz =>
           obtain ⟨volZ, gz0, gz1⟩ := pz
-          cases hcz : traj.cntSnaps.get ((c.zBin / dpRatio) / 2) with
+          cases hcz : lookupSnap traj.cntSnaps ((c.zBin / dpRatio) / 2) with
           | none => simp [hgz, hcz] at hok
           | some pcz =>
             obtain ⟨cz0, cz1⟩ := pcz
-            cases hgc : traj.gapSnaps.get ((c.cutoff / dpRatio) / 2) with
+            cases hgc : lookupSnap traj.gapSnaps ((c.cutoff / dpRatio) / 2) with
             | none => simp [hgz, hcz, hgc] at hok
             | some pgc =>
               obtain ⟨volCut, gCut0, gCut1⟩ := pgc
@@ -1010,14 +1017,14 @@ theorem unpack_checkCoarseCellDP {gs : CoarseSharedGrids} {trajs : List CoarseDp
                 | none => simp [hlchg] at hok
                 | some lowerCharge =>
                   simp only [hlchg] at hok
-                  cases hfw : checkCoarseWitTreeDP g gDp c dpRatio (traj.sz - 1) gz0 cz0 1 (c.zBin + 1) c.firstWits with
+                  cases hfw : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 1 (c.zBin + 1) c.firstWits with
                   | none => simp [hfw] at hok
                   | some p1 =>
                     obtain ⟨jEnd1, firstSum⟩ := p1
                     simp only [hfw] at hok
                     obtain ⟨hj1, hok⟩ := ite_false_eq_true hok
                     obtain ⟨hsqc, hok⟩ := ite_false_eq_true hok
-                    cases hsw : checkCoarseWitTreeDP g gDp c dpRatio (traj.sz - 1) gz0 cz0 2 (c.zBin + 1) c.squareWits with
+                    cases hsw : checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 2 (c.zBin + 1) c.squareWits with
                     | none => simp [hsw] at hok
                     | some p2 =>
                       obtain ⟨jEnd2, sqSum⟩ := p2
@@ -1074,7 +1081,6 @@ theorem unpack_checkCoarseCellDP {gs : CoarseSharedGrids} {trajs : List CoarseDp
                             g := g, gDp := gDp, traj := traj
                             hfg := hfg, hfgDp := hfgDp, hftr := hftr
                             hcap_bound := hcap
-                            hzIdx_le := hidx.1, hcutIdx_le := hidx.2
                             hlow_lt_sz := hsz.1, hsw_lt_sz := hsz.2
                             volZ := volZ, gz0 := gz0, gz1 := gz1
                             cz0 := cz0, cz1 := cz1
@@ -1156,7 +1162,7 @@ theorem coarseOrdLoDP_sound
   have hgDp_step : u.gDp.step = c.dpStep := by simpa using List.find?_some hfgDp_find
   have htr_step : u.traj.dpStep = c.dpStep := by simpa using List.find?_some hftr_find
   have htr_valid := hTrajs u.traj (List.mem_of_find?_eq_some hftr_find)
-  rcases htr_valid with ⟨gDp', hfgDp', htr_gap, htr_cnt⟩
+  rcases htr_valid with ⟨hgW, hgSW, hcW, hcSW, hcNum, hcDen, hsz65, gDp', hfgDp', htr_gap, htr_cnt⟩
   rw [htr_step, u.hfgDp, Option.some.injEq] at hfgDp'
   subst hfgDp'
   have hdpEq : c.dpStep = u.dpRatio * c.step := by
@@ -1169,14 +1175,12 @@ theorem coarseOrdLoDP_sound
   have hz_eq : zDp * c.dpStep = c.zBin * c.step := by
     rw [hdpEq, ← Nat.mul_assoc, hzDp_mul]
   have h2_zDp : 2 * (zDp / 2) = zDp := by have := u.hzDp_even; omega
-  have hzIdx_le_c : zDp / 2 ≤ u.traj.cMaxIdx :=
-    (Nat.div_le_div_right (Nat.div_le_div_right u.hz_cut)).trans u.hcutIdx_le
-  obtain ⟨stG, hstG_get, hstG_run⟩ := htr_gap (zDp / 2) hzIdx_le_c
-  rw [u.hgz, Option.some.injEq] at hstG_get; subst hstG_get
-  rw [h2_zDp] at hstG_run
-  obtain ⟨stC, hstC_get, hstC_run⟩ := htr_cnt (zDp / 2) u.hzIdx_le
-  rw [u.hcz, Option.some.injEq] at hstC_get; subst hstC_get
-  rw [h2_zDp] at hstC_run
+  have hstG_run : PackedCoarse.GapSnapValid gs.primes2980 u.gDp u.traj.sz u.traj.gW u.traj.gS zDp (u.volZ, u.gz0, u.gz1) := by
+    have h := htr_gap _ (lookupSnap_mem u.hgz)
+    exact h2_zDp ▸ h
+  have hstC_run : PackedCoarse.CntSnapValid u.gDp u.traj.sz u.traj.cW u.traj.cS u.traj.cNum u.traj.cDen zDp (u.cz0, u.cz1) := by
+    have h := htr_cnt _ (lookupSnap_mem u.hcz)
+    exact h2_zDp ▸ h
   have hN_pos : 0 < N := by
     by_contra h0; have hN0 : N = 0 := by omega
     subst hN0; rw [Nat.cast_zero, Real.log_zero] at hlo
@@ -1229,6 +1233,7 @@ theorem coarseOrdLoDP_sound
   have hsz_pos : 0 < u.traj.sz := by have := u.hlow_lt_sz; omega
   -- 1. Lower sieve on `sievedVonMangoldt .linear N Z`
   have hlow_snap := coarse_sieve_lower_of_snap hGRH hprimes hgDp_valid heven
+    hgW hgSW hcW hcSW hcNum hcDen hsz65
     hzDp_ge1 hz_le_gDp (hgDp_step ▸ hz60) u.hlow_ge_z (by have := u.hlow_lt_sz; omega : c.lowerCapDp < u.traj.sz)
     hstG_run u.hvolZ_pos hstC_run
   have hZ_eq : Real.exp ((zDp * u.gDp.step : ℕ) : ℝ) = Z := by
@@ -1325,7 +1330,8 @@ theorem coarseOrdLoDP_sound
     linarith
   -- 2. First-order medium-prime subtraction bound (`firstSum` → `ceilDiv firstSum 2`)
   have hfw_ok := checkCoarseWitTreeDP_sound hGRH hprimes hg_valid hgDp_valid heven
-    (Or.inl rfl) hdpEq hg_step hgDp_step hz_eq hzDp_ge1 hz_le_gDp hz60 hstG_run hstC_run
+    (Or.inl rfl) hdpEq hg_step hgDp_step hz_eq hgW hgSW hcW hcSW hcNum hcDen hsz65
+    hzDp_ge1 hz_le_gDp hz60 hstG_run hstC_run
     u.hvol_eq u.hvolZ_pos hunit_mem u.ha3684 hlo hhi u.hcap_bound u.hz8 hsz_pos hmax_ok
     c.firstWits (c.zBin + 1) (c.yBin + 1) u.firstSum (by omega) (by have := u.hy_ord; omega) u.hfw
   have hmed_le :
@@ -1373,7 +1379,8 @@ theorem coarseOrdLoDP_sound
   set sqCutoff := c.ordCap / 2
   set T := Real.exp ((sqCutoff * c.step : ℕ) : ℝ)
   have hsq_ok := checkCoarseWitTreeDP_sound hGRH hprimes hg_valid hgDp_valid heven
-    (Or.inr rfl) hdpEq hg_step hgDp_step hz_eq hzDp_ge1 hz_le_gDp hz60 hstG_run hstC_run
+    (Or.inr rfl) hdpEq hg_step hgDp_step hz_eq hgW hgSW hcW hcSW hcNum hcDen hsz65
+    hzDp_ge1 hz_le_gDp hz60 hstG_run hstC_run
     u.hvol_eq u.hvolZ_pos hunit_mem u.ha3684 hlo hhi u.hcap_bound u.hz8 hsz_pos hmax_ok
     c.squareWits (c.zBin + 1) (sqCutoff + 1) u.sqSum (by omega) (by dsimp [sqCutoff]; omega) u.hsw
   have hsplit_L :

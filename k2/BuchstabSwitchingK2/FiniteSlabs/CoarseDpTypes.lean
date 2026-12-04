@@ -1,4 +1,6 @@
 import BuchstabSwitchingK2.FiniteSlabs.CoarseTypes
+import BuchstabSwitchingK2.FiniteSlabs.PackedCoarse.GapStep
+import BuchstabSwitchingK2.FiniteSlabs.PackedCoarse.CntStep
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -294,50 +296,57 @@ theorem runCntBins_add_eq {g : CoarsePrimeGrid} {sz n1 n2 nTot j0 j1 : Nat}
     runCntBins g sz nTot j0 st0 = some st2 := by
   subst hn; subst hj; exact runCntBins_add h1 h2
 
-/-! ## 2. Braun Snapshot Tables & Verified DP Trajectory Bundle (`CoarseDpTrajBundle`) -/
+/-! ## 2. Packed SWAR Snapshot Tables & Verified DP Trajectory Bundle (`CoarseDpGridTraj`) -/
 
-inductive CoarseGapSnapTab : Type where
-  | empty
-  | node (st : Int × List Int × List Int) (evenSub oddSub : CoarseGapSnapTab)
-  deriving DecidableEq, Repr, Inhabited
+/-- Association-list lookup for sparse verified DP snapshots. -/
+def lookupSnap {α : Type} : List (Nat × α) → Nat → Option α
+  | [], _ => none
+  | (k, v) :: rest, idx => if k == idx then some v else lookupSnap rest idx
 
-def CoarseGapSnapTab.get : CoarseGapSnapTab → Nat → Option (Int × List Int × List Int)
-  | .empty, _ => none
-  | .node s _ _, 0 => some s
-  | .node _ ev od, k + 1 =>
-    if k % 2 == 0 then ev.get (k / 2) else od.get (k / 2)
+theorem lookupSnap_mem {α : Type} {l : List (Nat × α)} {idx : Nat} {v : α}
+    (h : lookupSnap l idx = some v) : (idx, v) ∈ l := by
+  induction l with
+  | nil => simp [lookupSnap] at h
+  | cons p rest ih =>
+    cases p with
+    | mk k w =>
+      simp only [lookupSnap] at h
+      cases hke : (k == idx) with
+      | true =>
+        simp only [hke, ↓reduceIte, Option.some.injEq] at h
+        have hk : k = idx := beq_iff_eq.mp hke
+        subst hk; subst h
+        exact List.Mem.head _
+      | false =>
+        simp only [hke, Bool.false_eq_true, ↓reduceIte] at h
+        exact List.Mem.tail _ (ih h)
 
-inductive CoarseCntSnapTab : Type where
-  | empty
-  | node (st : List SciHi × List SciHi) (evenSub oddSub : CoarseCntSnapTab)
-  deriving DecidableEq, Repr, Inhabited
-
-def CoarseCntSnapTab.get : CoarseCntSnapTab → Nat → Option (List SciHi × List SciHi)
-  | .empty, _ => none
-  | .node s _ _, 0 => some s
-  | .node _ ev od, k + 1 =>
-    if k % 2 == 0 then ev.get (k / 2) else od.get (k / 2)
-
-/-- Snapshot table for one DP grid `dpStep`, indexed by `idx = m / 2` for even bin counts `m = 2 * idx`. -/
+/-- Packed SWAR snapshot table for one DP grid `dpStep`, storing only the sparse even checkpoints
+    `m = 2 * idx` actually referenced by the coarse cell cover. -/
 structure CoarseDpGridTraj where
   dpStep   : Nat
   sz       : Nat
-  zMaxIdx  : Nat
-  cMaxIdx  : Nat
-  gapSnaps : CoarseGapSnapTab
-  cntSnaps : CoarseCntSnapTab
+  gW       : Nat
+  gS       : Nat
+  cW       : Nat
+  cS       : Nat
+  cNum     : Nat
+  cDen     : Nat
+  gapSnaps : List (Nat × (Int × Nat × Nat))
+  cntSnaps : List (Nat × (Nat × Nat))
 
-/-- Proposition certifying that every stored even snapshot `2 * idx` in `traj` equals the exact
-    `runGapBins` / `runCntBins` output starting from `initGapState` / `initCntState`. -/
+/-- Pure-`Init` validity proposition certifying that every stored even snapshot `2 * idx` in `traj`
+    is a sound `PackedCoarse.GapSnapValid` / `PackedCoarse.CntSnapValid` state on `gDp`. -/
 def CoarseDpGridTrajValid (gs : CoarseSharedGrids) (traj : CoarseDpGridTraj) : Prop :=
+  1 ≤ traj.gW ∧ traj.gS ≤ traj.gW ∧
+  1 ≤ traj.cW ∧ traj.cS ≤ traj.cW ∧
+  0 < traj.cNum ∧ 0 < traj.cDen ∧ traj.sz ≤ 65536 ∧
   ∃ gDp : CoarsePrimeGrid,
     findCoarseGrid gs traj.dpStep = some gDp ∧
-    (∀ idx ≤ traj.cMaxIdx, ∃ st,
-      traj.gapSnaps.get idx = some st ∧
-      runGapBins gs.primes2980 gDp traj.sz (2 * idx) 1 (initGapState gDp traj.sz) = some st) ∧
-    (∀ idx ≤ traj.zMaxIdx, ∃ st,
-      traj.cntSnaps.get idx = some st ∧
-      runCntBins gDp traj.sz (2 * idx) 1 (initCntState traj.sz) = some st)
+    (∀ p ∈ traj.gapSnaps,
+      PackedCoarse.GapSnapValid gs.primes2980 gDp traj.sz traj.gW traj.gS (2 * p.1) p.2) ∧
+    (∀ p ∈ traj.cntSnaps,
+      PackedCoarse.CntSnapValid gDp traj.sz traj.cW traj.cS traj.cNum traj.cDen (2 * p.1) p.2)
 
 /-- Collection of all shared DP trajectories (`dpStep ∈ {4, 8, 16, 32}`). -/
 def findDpTraj (trajs : List CoarseDpGridTraj) (dpStep : Nat) : Option CoarseDpGridTraj :=
@@ -394,9 +403,9 @@ structure CoarseCellCertDP where
   deriving DecidableEq, Repr
 
 /-- Evaluates one fine prime bin `j` (`pPower ∈ {1, 2}`) using DP level `kDp` in `dpStep` units
-    read directly from the verified `zDp` snapshot `(gz0, cz0)`. -/
+    decoded in `O(1)` from the packed `zDp` snapshot `(gz0, cz0)`. -/
 def evalCoarseBinDP (gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
-    (dpRatio maxKDp : Nat) (gz0 : List Int) (cz0 : List SciHi)
+    (dpRatio : Nat) (traj : CoarseDpGridTraj) (gz0 cz0 : Nat)
     (box : CoarsePrimeBin) (j pPower kDp : Nat) : Option Int :=
   let nSci := box.countSci
   if !nSci.isWF then none else
@@ -405,9 +414,10 @@ def evalCoarseBinDP (gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
   let occupied := pPower * j
   if occupied > c.ordCap then none else
   let remDp := (c.ordCap - occupied) / dpRatio
+  let maxKDp := traj.sz - 1
   if kDp > remDp || kDp > maxKDp then none else
-  let gVal := getListIntD gz0 kDp
-  let cVal := getListSciD cz0 kDp
+  let gVal := PackedCoarse.decodeGapSlot traj.gW traj.gS gz0 kDp
+  let cVal := PackedCoarse.decodeCntSlot traj.cW traj.cS traj.cNum traj.cDen cz0 kDp
   let gapHi := headCombineUpGap gDp.head gVal
   let cntSci := headCombineUpCnt gDp.head cVal
   if bltInt gapHi 0 || !cntSci.isWF then none else
@@ -423,14 +433,14 @@ def evalCoarseBinDP (gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
     - `delta = (tok / 512) % 4` (`0` = constant `kDp`, `1` = `kDp + 1`, `2` = `kDp - 1`, `3` = `kDp - 2`),
     - `kStart = tok / 2048`. -/
 def evalCoarseRunLoopDP (g gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
-    (dpRatio maxKDp : Nat) (gz0 : List Int) (cz0 : List SciHi) (pPower : Nat) :
+    (dpRatio : Nat) (traj : CoarseDpGridTraj) (gz0 cz0 pPower : Nat) :
     Nat → Nat → Nat → Nat → Int → Option (Nat × Int)
   | 0, j, _, _, acc => some (j, acc)
   | remLen + 1, j, kDp, delta, acc =>
     match g.bins.get j with
     | none => none
     | some box =>
-      match evalCoarseBinDP gDp c dpRatio maxKDp gz0 cz0 box j pPower kDp with
+      match evalCoarseBinDP gDp c dpRatio traj gz0 cz0 box j pPower kDp with
       | none => none
       | some bHi =>
         let kNext :=
@@ -438,10 +448,10 @@ def evalCoarseRunLoopDP (g gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
           else if delta == 1 then kDp + 1
           else if delta == 2 then kDp - 1
           else kDp - 2
-        evalCoarseRunLoopDP g gDp c dpRatio maxKDp gz0 cz0 pPower remLen (j + 1) kNext delta (acc + bHi)
+        evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower remLen (j + 1) kNext delta (acc + bHi)
 
 def evalCoarseTokenListDP (g gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
-    (dpRatio maxKDp : Nat) (gz0 : List Int) (cz0 : List SciHi) (pPower : Nat) :
+    (dpRatio : Nat) (traj : CoarseDpGridTraj) (gz0 cz0 pPower : Nat) :
     Nat → Int → List Nat → Option (Nat × Int)
   | j, acc, [] => some (j, acc)
   | j, acc, tok :: rest =>
@@ -450,21 +460,21 @@ def evalCoarseTokenListDP (g gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
     let delta := rem % 4
     let kStart := rem / 4
     if runLen == 0 || runLen > 32 then none else
-    match evalCoarseRunLoopDP g gDp c dpRatio maxKDp gz0 cz0 pPower runLen j kStart delta acc with
+    match evalCoarseRunLoopDP g gDp c dpRatio traj gz0 cz0 pPower runLen j kStart delta acc with
     | none => none
     | some (jNext, accNext) =>
-      evalCoarseTokenListDP g gDp c dpRatio maxKDp gz0 cz0 pPower jNext accNext rest
+      evalCoarseTokenListDP g gDp c dpRatio traj gz0 cz0 pPower jNext accNext rest
 
 def checkCoarseWitTreeDP (g gDp : CoarsePrimeGrid) (c : CoarseCellCertDP)
-    (dpRatio maxKDp : Nat) (gz0 : List Int) (cz0 : List SciHi) (pPower : Nat) :
+    (dpRatio : Nat) (traj : CoarseDpGridTraj) (gz0 cz0 pPower : Nat) :
     Nat → WitRunTree → Option (Nat × Int)
   | j, .empty => some (j, 0)
-  | j, .leaf toks => evalCoarseTokenListDP g gDp c dpRatio maxKDp gz0 cz0 pPower j 0 toks
+  | j, .leaf toks => evalCoarseTokenListDP g gDp c dpRatio traj gz0 cz0 pPower j 0 toks
   | j, .branch l r =>
-    match checkCoarseWitTreeDP g gDp c dpRatio maxKDp gz0 cz0 pPower j l with
+    match checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower j l with
     | none => none
     | some (jMid, sumL) =>
-      match checkCoarseWitTreeDP g gDp c dpRatio maxKDp gz0 cz0 pPower jMid r with
+      match checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 pPower jMid r with
       | none => none
       | some (jEnd, sumR) => some (jEnd, sumL + sumR)
 
@@ -516,15 +526,17 @@ def checkCoarseCellDP (gs : CoarseSharedGrids) (trajs : List CoarseDpGridTraj)
   match findCoarseGrid gs c.step, findCoarseGrid gs c.dpStep, findDpTraj trajs c.dpStep with
   | some g, some gDp, some traj =>
     if !Nat.ble (5 * c.ordCap * c.step + 5 * gDp.head.thetaCap) (3 * c.a) then false else
-    if !(Nat.ble (zDp / 2) traj.zMaxIdx && Nat.ble (cutDp / 2) traj.cMaxIdx) then false else
     if !(Nat.ble (c.lowerCapDp + 1) traj.sz && Nat.ble (swDp + 1) traj.sz) then false else
-    match traj.gapSnaps.get (zDp / 2), traj.cntSnaps.get (zDp / 2), traj.gapSnaps.get (cutDp / 2) with
+    match lookupSnap traj.gapSnaps (zDp / 2), lookupSnap traj.cntSnaps (zDp / 2), lookupSnap traj.gapSnaps (cutDp / 2) with
     | some (volZ, gz0, gz1), some (cz0, cz1), some (volCut, gCut0, _) =>
       if bleInt volZ 0 || bleInt volCut 0 then false else
-      let maxKDp := traj.sz - 1
-      let expLowGap := headCombineLoGap gDp.head (getListIntD gz0 c.lowerCapDp) (getListIntD gz1 c.lowerCapDp)
-      let expLowCnt := headCombineLoCnt gDp.head (getListSciD cz0 c.lowerCapDp) (getListSciD cz1 c.lowerCapDp)
-      let expSg := headCombineUpGap gDp.head (getListIntD gCut0 swDp)
+      let expLowGap := headCombineLoGap gDp.head
+        (PackedCoarse.decodeGapSlot traj.gW traj.gS gz0 c.lowerCapDp)
+        (PackedCoarse.decodeGapSlot traj.gW traj.gS gz1 c.lowerCapDp)
+      let expLowCnt := headCombineLoCnt gDp.head
+        (PackedCoarse.decodeCntSlot traj.cW traj.cS traj.cNum traj.cDen cz0 c.lowerCapDp)
+        (PackedCoarse.decodeCntSlot traj.cW traj.cS traj.cNum traj.cDen cz1 c.lowerCapDp)
+      let expSg := headCombineUpGap gDp.head (PackedCoarse.decodeGapSlot traj.gW traj.gS gCut0 swDp)
       if c.volumeLo != volZ || c.lowerGapHi != expLowGap || c.lowerCountSci != expLowCnt ||
          c.sieveGapHi != expSg then false else
       let oneS : SciHi := ⟨SCALE, -10⟩
@@ -555,14 +567,14 @@ def checkCoarseCellDP (gs : CoarseSharedGrids) (trajs : List CoarseDpGridTraj)
         | none => false
         | some lowerCharge =>
           let lowerLo := SCALE - c.lowerGapHi - lowerCharge
-          match checkCoarseWitTreeDP g gDp c dpRatio maxKDp gz0 cz0 1 (c.zBin + 1) c.firstWits with
+          match checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 1 (c.zBin + 1) c.firstWits with
           | none => false
           | some (jEnd1, firstSum) =>
             if jEnd1 != c.yBin + 1 then false else
             let subtractionHi := ceilDiv firstSum 2
             let sqCutoff := c.ordCap / 2
             if !Nat.ble c.zBin sqCutoff then false else
-            match checkCoarseWitTreeDP g gDp c dpRatio maxKDp gz0 cz0 2 (c.zBin + 1) c.squareWits with
+            match checkCoarseWitTreeDP g gDp c dpRatio traj gz0 cz0 2 (c.zBin + 1) c.squareWits with
             | none => false
             | some (jEnd2, sqSum) =>
               if jEnd2 != sqCutoff + 1 then false else

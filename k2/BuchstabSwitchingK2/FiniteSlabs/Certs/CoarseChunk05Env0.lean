@@ -8,15 +8,10 @@ set_option maxHeartbeats 3200000
 
 namespace BuchstabSwitchingK2.FiniteSlabs
 
-private abbrev ceE : CoarseEnvTab := .empty
-private abbrev ceN := CoarseEnvTab.node
-private abbrev mkCE := CoarseEnvEntry.mk
-private abbrev wE : WitRunTree := .empty
-private abbrev wL := WitRunTree.leaf
-private abbrev wB := WitRunTree.branch
-
 theorem cc5_eb_0_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 0 cc5_eb_0 = true := by decide +kernel
-theorem cc5_eb_1_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 64 cc5_eb_1 = true := by decide +kernel
-theorem cc5_eb_2_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 128 cc5_eb_2 = true := by decide +kernel
+theorem cc5_eb_1_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 48 cc5_eb_1 = true := by decide +kernel
+theorem cc5_eb_2_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 96 cc5_eb_2 = true := by decide +kernel
+theorem cc5_eb_3_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 144 cc5_eb_3 = true := by decide +kernel
+theorem cc5_eb_4_ok : checkCoarseEnvList coarseSharedGrids cc5_envTab 192 cc5_eb_4 = true := by decide +kernel
 
 end BuchstabSwitchingK2.FiniteSlabs

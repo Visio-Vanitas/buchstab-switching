@@ -1,5 +1,7 @@
 import BuchstabSwitchingK2.FiniteSlabs.CoarseDpSoundness
 import BuchstabSwitchingK2.FiniteSlabs.OrdinaryBudget
+import BuchstabSwitchingK2.FiniteSlabs.PackedCoarse.GapSound
+import BuchstabSwitchingK2.FiniteSlabs.PackedCoarse.CntSound
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -2515,24 +2517,24 @@ private lemma binRosserDivisorSum_sandwich_vol :
       rw [Even.neg_one_pow (maxAccAt_even_false cap cost ma0), one_mul] at hbonf
       exact mul_le_mul_of_nonneg_right (by linarith) hVR_pos.le
 
-/-- **Combined Upper Sieve Soundness from a Verified DP Snapshot**:
-    Given `runGapBins` and `runCntBins` snapshots at `m` bins (`1 ≤ m`) on a verified grid `g`
-    and any `kDp < sz`, produces an explicit squarefree `|wt| ≤ 1` upper sieve `S_up : FinDivSieve N`
-    on `allOddSievePrimes N (Real.exp (m * g.step))` with exact gap, L1 count, and `maxLog` bounds! -/
+/-- **Combined Upper Sieve Soundness from a Verified Packed Gap Snapshot**:
+    Given `PackedCoarse.GapSnapValid` at `m` bins (`1 ≤ m`) on a verified grid `g` and any `kDp < sz`,
+    produces an explicit squarefree `|wt| ≤ 1` upper sieve `S_up : FinDivSieve N` on
+    `allOddSievePrimes N (Real.exp (m * g.step))` with exact gap, `mainNotDvd`, `maxLog`, and
+    head+tail L1 factorization bounds! -/
 theorem coarse_sieve_upper_with_q_of_snap
     (hGRH : CitedPremises.UpstreamGRHPremise)
     {primes : List ℕ} (hprimes : checkOddPrimes2980 primes = true)
     {g : CoarsePrimeGrid} (hg : checkSingleCoarseGrid primes g = true)
-    {sz m kDp : ℕ} {vol : ℤ} {g0 g1 : List ℤ} {c0 c1 : List SciHi} {N : ℕ}
-    (heven : Even N) (hm1 : 1 ≤ m) (hm_le : m ≤ g.maxBin) (hm60 : m * g.step ≤ 60000)
+    {sz gW gS m kDp : ℕ} {vol : ℤ} {g0 g1 : ℕ} {N : ℕ}
+    (heven : Even N) (hgW : 1 ≤ gW) (hgSW : gS ≤ gW)
+    (hm1 : 1 ≤ m) (hm_le : m ≤ g.maxBin) (hm60 : m * g.step ≤ 60000)
     (hk : kDp < sz)
-    (hgap : runGapBins primes g sz m 1 (initGapState g sz) = some (vol, g0, g1))
-    (hvol_pos : 0 < vol)
-    (hcnt : runCntBins g sz m 1 (initCntState sz) = some (c0, c1)) :
+    (hgap : PackedCoarse.GapSnapValid primes g sz gW gS m (vol, g0, g1))
+    (hvol_pos : 0 < vol) :
     let Z := Real.exp ((m * g.step : ℕ) : ℝ)
     let P_all := allOddSievePrimes N Z
-    let gapHi := headCombineUpGap g.head (getListIntD g0 kDp)
-    let cntSci := headCombineUpCnt g.head (getListSciD c0 kDp)
+    let gapHi := headCombineUpGap g.head (PackedCoarse.decodeGapSlot gW gS g0 kDp)
     (vol : ℝ) / (SCALE : ℝ) ≤ sieveVolume N Z ∧
     0 ≤ gapHi ∧
     ∃ S_up : FinDivSieve N,
@@ -2542,13 +2544,14 @@ theorem coarse_sieve_upper_with_q_of_snap
       S_up.maxLog ((kDp * g.step + g.head.thetaCap : ℕ) : ℝ) ∧
       (∀ n, (if ∀ p ∈ P_all, ¬ p ∣ n then (1 : ℝ) else 0) ≤ S_up.eval n) ∧
       S_up.main ≤ sieveVolume N Z * (1 + (gapHi : ℝ) / (SCALE : ℝ)) ∧
-      SciHi.MemUpper S_up.l1 cntSci ∧
+      (∃ lH : ℝ, 0 ≤ lH ∧ SciHi.MemUpper lH g.head.cntUpSci ∧
+        S_up.l1 ≤ lH * (binRosserSupportCount false kDp (gridBinsSpec g.step m N) : ℝ)) ∧
       (∀ q : ℕ, q.Prime → 3 ≤ q → ¬ q ∣ N → Real.exp ((g.step : ℕ) : ℝ) < (q : ℝ) →
         0 ≤ S_up.mainNotDvd q ∧
         S_up.mainNotDvd q ≤
           sieveVolume N Z * (if (q : ℝ) ≤ Z then ((q : ℝ) - 1) / ((q : ℝ) - 2) else 1) *
             (1 + (gapHi : ℝ) / (SCALE : ℝ))) := by
-  intro Z P_all gapHi cntSci
+  intro Z P_all gapHi
   have hS := SCALE_real_pos
   have hg_parts := hg
   unfold checkSingleCoarseGrid at hg_parts
@@ -2561,37 +2564,20 @@ theorem coarse_sieve_upper_with_q_of_snap
   have hVH_pos : 0 < ∏ p ∈ headPrimes g.step N, (1 - totientInv p) := Finset.prod_pos fun p hp => by
     simp only [headPrimes, allOddSievePrimes, Finset.mem_filter, Finset.mem_Ioc] at hp
     exact sub_pos.mpr (totientInv_prime_bounds hp.2.1 (by omega)).2
-  -- First show `0 < g.head.survLo` from `0 < vol`!
-  have hhd_surv_pos : 0 < g.head.survLo := by
-    by_contra hle
-    have h0 : g.head.survLo = 0 := by omega
-    have hvol0 : ∀ (rem j0 : ℕ) (st st' : ℤ × List ℤ × List ℤ), st.1 = 0 →
-        runGapBins primes g sz rem j0 st = some st' → st'.1 = 0 := by
-      intro rem; induction rem with
-      | zero => intro _ st st' h0' hrun; simp only [runGapBins, Option.some.injEq] at hrun; subst hrun; exact h0'
-      | succ r' ihr =>
-        intro j0 st st' h0' hrun
-        simp only [runGapBins] at hrun
-        cases hs : stepGapBin primes g sz j0 st with
-        | none => simp [hs] at hrun
-        | some sm =>
-          simp only [hs] at hrun
-          have hsm0 : sm.1 = 0 := by
-            unfold stepGapBin at hs
-            cases hgb : g.bins.get j0 with
-            | none => simp [hgb] at hs
-            | some bx => simp only [hgb, Option.some.injEq] at hs; subst hs; simp [h0']
-          exact ihr (j0 + 1) sm st' hsm0 hrun
-    have hvz := hvol0 m 1 (initGapState g sz) (vol, g0, g1) h0 hgap
-    omega
+  have hH_surv_all : (g.head.survLo : ℝ) / (SCALE : ℝ) ≤ ∏ p ∈ headPrimes g.step N, (1 - totientInv p) := by
+    by_cases hp : 0 < g.head.survLo
+    · exact (hhd.2.2.2 hp).1
+    · have h0 : g.head.survLo = 0 := by have := hhd.1; omega
+      rw [h0, Int.cast_zero, zero_div]; exact hVH_pos.le
+  have hrg := PackedCoarse.gapSnapValid_sound hGRH hprimes hg hgW hgSW hVH_pos hhd.1 hH_surv_all N hm_le hm60 hgap
+  have hhd_surv_pos : 0 < g.head.survLo := hrg.2.1 hvol_pos
   obtain ⟨hH_surv, H_up, H_lo, H_diff, hH_pr1, hH_pr2, hH_pr3, hH_ev, hH_dm,
     hH_m1, hH_m2, hH_m3, hH_m4, hH_cu, _, _, hH_ml1, _, _, hH_sqf, hH_wt⟩ := hhd.2.2.2 hhd_surv_pos
-  have hrg := runGapBins_sound hGRH hprimes hg hVH_pos hhd.1 hH_surv N m vol g0 g1 hm_le hm60 hgap
-  have hrc := runCntBins_sound hGRH hprimes hg N m c0 c1 hm_le hm60 hcnt
   have hvol_le : (vol : ℝ) / (SCALE : ℝ) ≤ sieveVolume N Z := by
     rw [sieveVolume_eq_head_mul_gridBins heven hstep_ge2 hm1]
-    exact hrg.2.1 hvol_pos
-  obtain ⟨_, _, hg0_nn, _, hg0_gap, _⟩ := hrg.2.2 hvol_pos
+    exact hrg.2.2.1 hvol_pos
+  have hg0_nn := hrg.2.2.2.1
+  have hg0_gap := hrg.2.2.2.2.2.1
   have hgs := gridBinsSpec_valid hstep_ge2 m N
   set T_up := FinDivSieve.ofBinRosser N (gridBinsSpec g.step m N) hgs.1
     (fun b hb p hp => ⟨(hgs.2.1 b hb p hp).1, (hgs.2.1 b hb p hp).2.1⟩) false kDp
@@ -2608,9 +2594,9 @@ theorem coarse_sieve_upper_with_q_of_snap
       rw [Real.log_le_iff_le_exp hp_pos]
       exact (Nat.cast_le.mpr hfl).trans (Nat.floor_le (Real.exp_pos _).le)
   have hgapHi_nn : 0 ≤ gapHi := by
-    have h1 := self_le_ceilDiv_mul (g.head.gapUpHi * getListIntD g0 kDp) SCALE_pos
+    have h1 := self_le_ceilDiv_mul (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE_pos
     have h2 := mul_nonneg hhd.2.1 (hg0_nn kDp)
-    have h3 : 0 ≤ ceilDiv (g.head.gapUpHi * getListIntD g0 kDp) SCALE := by
+    have h3 : 0 ≤ ceilDiv (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE := by
       have hS0 := SCALE_pos; nlinarith
     have h4 := hhd.2.1
     have h5 := hg0_nn kDp
@@ -2647,35 +2633,33 @@ theorem coarse_sieve_upper_with_q_of_snap
     have hH_le : H_up.main ≤ VH * (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) := by
       have h1 := (div_le_iff₀ hVH_pos).mp hH_m2; linarith
     have hT_le : binRosserDivisorSum totientInv false kDp (gridBinsSpec g.step m N) ≤
-        VT * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) := by
+        VT * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) := by
       have h1 := (div_le_iff₀ hVT_pos).mp (hg0_gap kDp hk); linarith
     have hT_nn : 0 ≤ binRosserDivisorSum totientInv false kDp (gridBinsSpec g.step m N) :=
       hVT_pos.le.trans (binRosserDivisorSum_sandwich_vol (gridBinsSpec g.step m N) hgs.1
         (fun b hb p hp => (hgs.2.1 b hb p hp).1) kDp).2
     have hmul := mul_le_mul hH_le hT_le hT_nn (mul_nonneg hVH_pos.le (by
       have := div_nonneg (by exact_mod_cast hhd.2.1 : (0 : ℝ) ≤ (g.head.gapUpHi : ℝ)) hS.le; linarith))
-    have hprod_le : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) ≤
-        (ceilDiv (g.head.gapUpHi * getListIntD g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
-      have hcd := div_le_div_of_nonneg_right (le_ceilDiv_real (g.head.gapUpHi * getListIntD g0 kDp) SCALE_pos) hS.le
-      have hrew : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) =
-          ((g.head.gapUpHi * getListIntD g0 kDp : ℤ) : ℝ) / (SCALE : ℝ) / (SCALE : ℝ) := by push_cast; ring
+    have hprod_le : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) ≤
+        (ceilDiv (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
+      have hcd := div_le_div_of_nonneg_right (le_ceilDiv_real (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE_pos) hS.le
+      have hrew : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) =
+          ((g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp : ℤ) : ℝ) / (SCALE : ℝ) / (SCALE : ℝ) := by push_cast; ring
       exact hrew.le.trans hcd
     have hgap_cast : 1 + (gapHi : ℝ) / (SCALE : ℝ) =
-        1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ) + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ) +
-        (ceilDiv (g.head.gapUpHi * getListIntD g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
+        1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ) + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ) +
+        (ceilDiv (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
       dsimp [gapHi, headCombineUpGap]; push_cast; ring
-    have hfac : (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) ≤
+    have hfac : (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) ≤
         1 + (gapHi : ℝ) / (SCALE : ℝ) := by rw [hgap_cast]; linarith
     calc H_up.main * binRosserDivisorSum totientInv false kDp (gridBinsSpec g.step m N)
-        ≤ (VH * (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ))) * (VT * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ))) := hmul
-      _ = (VH * VT) * ((1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ))) := by ring
+        ≤ (VH * (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ))) * (VT * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ))) := hmul
+      _ = (VH * VT) * ((1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ))) := by ring
       _ ≤ (VH * VT) * (1 + (gapHi : ℝ) / (SCALE : ℝ)) :=
           mul_le_mul_of_nonneg_left hfac (mul_nonneg hVH_pos.le hVT_pos.le)
-  · have hT_cnt := hrc.2.2.1 kDp hk
-    have hT_l1 : SciHi.MemUpper T_up.1.l1 (getListSciD c0 kDp) :=
-      ⟨hT_cnt.1, T_up.2.2.2.1.trans hT_cnt.2⟩
-    have hmul := SciHi.mul_mem (FinDivSieve.l1_nonneg H_up) (FinDivSieve.l1_nonneg T_up.1) hH_cu hT_l1
-    exact ⟨hmul.1, (FinDivSieve.l1_mulDisjoint_le H_up T_up.1).trans hmul.2⟩
+  · exact ⟨H_up.l1, FinDivSieve.l1_nonneg H_up, hH_cu,
+      (FinDivSieve.l1_mulDisjoint_le H_up T_up.1).trans
+        (mul_le_mul_of_nonneg_left T_up.2.2.2.1 (FinDivSieve.l1_nonneg H_up))⟩
   · intro q hq hq3 hq_nd hq_gt
     rw [FinDivSieve.mainNotDvd_mulDisjoint hH_pr1 T_up.2.2.2.2.1 hdisj hq, T_up.2.2.2.2.2.2.2.2 q hq]
     have hcut_le_step : gridHeadCutoff g.step ≤ g.step := by unfold gridHeadCutoff; split_ifs <;> omega
@@ -2728,28 +2712,28 @@ theorem coarse_sieve_upper_with_q_of_snap
         (fun b hb p hp => (hgs_q.2.1 b hb p hp).1) kDp).2
     have hH_nn : 0 ≤ H_up.main := hVH_pos.le.trans hH_m1
     refine ⟨mul_nonneg hH_nn hTq_nn, ?_⟩
-    have hrg_q := runGapBins_sound hGRH hprimes hg hVH_pos hhd.1 hH_surv (N * q) m vol g0 g1 hm_le hm60 hgap
-    obtain ⟨_, _, _, _, hg0_gap_q, _⟩ := hrg_q.2.2 hvol_pos
+    have hrg_q := PackedCoarse.gapSnapValid_sound hGRH hprimes hg hgW hgSW hVH_pos hhd.1 hH_surv (N * q) hm_le hm60 hgap
+    have hg0_gap_q := hrg_q.2.2.2.2.2.1
     set VH := ∏ p ∈ headPrimes g.step N, (1 - totientInv p)
     set VTq := binSieveVol totientInv (gridBinsSpec g.step m (N * q))
     have hH_le : H_up.main ≤ VH * (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) := by
       have h1 := (div_le_iff₀ hVH_pos).mp hH_m2; linarith
     have hTq_le : binRosserDivisorSum totientInv false kDp (gridBinsSpec g.step m (N * q)) ≤
-        VTq * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) := by
+        VTq * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) := by
       have h1 := (div_le_iff₀ hVTq_pos).mp (hg0_gap_q kDp hk); linarith
     have hmul := mul_le_mul hH_le hTq_le hTq_nn (mul_nonneg hVH_pos.le (by
       have := div_nonneg (by exact_mod_cast hhd.2.1 : (0 : ℝ) ≤ (g.head.gapUpHi : ℝ)) hS.le; linarith))
-    have hprod_le : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) ≤
-        (ceilDiv (g.head.gapUpHi * getListIntD g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
-      have hcd := div_le_div_of_nonneg_right (le_ceilDiv_real (g.head.gapUpHi * getListIntD g0 kDp) SCALE_pos) hS.le
-      have hrew : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) =
-          ((g.head.gapUpHi * getListIntD g0 kDp : ℤ) : ℝ) / (SCALE : ℝ) / (SCALE : ℝ) := by push_cast; ring
+    have hprod_le : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) ≤
+        (ceilDiv (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
+      have hcd := div_le_div_of_nonneg_right (le_ceilDiv_real (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE_pos) hS.le
+      have hrew : ((g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * ((PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) =
+          ((g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp : ℤ) : ℝ) / (SCALE : ℝ) / (SCALE : ℝ) := by push_cast; ring
       exact hrew.le.trans hcd
     have hgap_cast : 1 + (gapHi : ℝ) / (SCALE : ℝ) =
-        1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ) + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ) +
-        (ceilDiv (g.head.gapUpHi * getListIntD g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
+        1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ) + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ) +
+        (ceilDiv (g.head.gapUpHi * PackedCoarse.decodeGapSlot gW gS g0 kDp) SCALE : ℝ) / (SCALE : ℝ) := by
       dsimp [gapHi, headCombineUpGap]; push_cast; ring
-    have hfac : (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ)) ≤
+    have hfac : (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ)) ≤
         1 + (gapHi : ℝ) / (SCALE : ℝ) := by rw [hgap_cast]; linarith
     have hvolNq : VH * VTq = sieveVolume (N * q) Z := by
       rw [sieveVolume_eq_head_mul_gridBins (heven.mul_right q) hstep_ge2 hm1, hhead_eq_q]
@@ -2786,8 +2770,8 @@ theorem coarse_sieve_upper_with_q_of_snap
           exact hqZ ((Nat.cast_le.mpr h.1.2).trans (Nat.floor_le (Real.exp_pos _).le))
         rw [Finset.erase_eq_of_notMem hq_nmem]
     calc H_up.main * binRosserDivisorSum totientInv false kDp (gridBinsSpec g.step m (N * q))
-        ≤ (VH * (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ))) * (VTq * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ))) := hmul
-      _ = (VH * VTq) * ((1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (getListIntD g0 kDp : ℝ) / (SCALE : ℝ))) := by ring
+        ≤ (VH * (1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ))) * (VTq * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ))) := hmul
+      _ = (VH * VTq) * ((1 + (g.head.gapUpHi : ℝ) / (SCALE : ℝ)) * (1 + (PackedCoarse.decodeGapSlot gW gS g0 kDp : ℝ) / (SCALE : ℝ))) := by ring
       _ ≤ (VH * VTq) * (1 + (gapHi : ℝ) / (SCALE : ℝ)) :=
           mul_le_mul_of_nonneg_left hfac (mul_nonneg hVH_pos.le hVTq_pos.le)
       _ = sieveVolume N Z * (if (q : ℝ) ≤ Z then ((q : ℝ) - 1) / ((q : ℝ) - 2) else 1) * (1 + (gapHi : ℝ) / (SCALE : ℝ)) := by
@@ -2797,16 +2781,19 @@ theorem coarse_sieve_upper_of_snap
     (hGRH : CitedPremises.UpstreamGRHPremise)
     {primes : List ℕ} (hprimes : checkOddPrimes2980 primes = true)
     {g : CoarsePrimeGrid} (hg : checkSingleCoarseGrid primes g = true)
-    {sz m kDp : ℕ} {vol : ℤ} {g0 g1 : List ℤ} {c0 c1 : List SciHi} {N : ℕ}
-    (heven : Even N) (hm1 : 1 ≤ m) (hm_le : m ≤ g.maxBin) (hm60 : m * g.step ≤ 60000)
+    {sz gW gS cW cS cNum cDen m kDp : ℕ} {vol : ℤ} {g0 g1 c0 c1 : ℕ} {N : ℕ}
+    (heven : Even N)
+    (hgW : 1 ≤ gW) (hgSW : gS ≤ gW)
+    (hcW : 1 ≤ cW) (hcSW : cS ≤ cW) (hcNum : 0 < cNum) (hcDen : 0 < cDen) (hsz65 : sz ≤ 65536)
+    (hm1 : 1 ≤ m) (hm_le : m ≤ g.maxBin) (hm60 : m * g.step ≤ 60000)
     (hk : kDp < sz)
-    (hgap : runGapBins primes g sz m 1 (initGapState g sz) = some (vol, g0, g1))
+    (hgap : PackedCoarse.GapSnapValid primes g sz gW gS m (vol, g0, g1))
     (hvol_pos : 0 < vol)
-    (hcnt : runCntBins g sz m 1 (initCntState sz) = some (c0, c1)) :
+    (hcnt : PackedCoarse.CntSnapValid g sz cW cS cNum cDen m (c0, c1)) :
     let Z := Real.exp ((m * g.step : ℕ) : ℝ)
     let P_all := allOddSievePrimes N Z
-    let gapHi := headCombineUpGap g.head (getListIntD g0 kDp)
-    let cntSci := headCombineUpCnt g.head (getListSciD c0 kDp)
+    let gapHi := headCombineUpGap g.head (PackedCoarse.decodeGapSlot gW gS g0 kDp)
+    let cntSci := headCombineUpCnt g.head (PackedCoarse.decodeCntSlot cW cS cNum cDen c0 kDp)
     (vol : ℝ) / (SCALE : ℝ) ≤ sieveVolume N Z ∧
     0 ≤ gapHi ∧
     ∃ S_up : FinDivSieve N,
@@ -2817,28 +2804,36 @@ theorem coarse_sieve_upper_of_snap
       (∀ n, (if ∀ p ∈ P_all, ¬ p ∣ n then (1 : ℝ) else 0) ≤ S_up.eval n) ∧
       S_up.main ≤ sieveVolume N Z * (1 + (gapHi : ℝ) / (SCALE : ℝ)) ∧
       SciHi.MemUpper S_up.l1 cntSci := by
-  obtain ⟨h1, h2, S, h3, h4, h5, h6, h7, h8, h9, _⟩ :=
-    coarse_sieve_upper_with_q_of_snap hGRH hprimes hg heven hm1 hm_le hm60 hk hgap hvol_pos hcnt
-  exact ⟨h1, h2, S, h3, h4, h5, h6, h7, h8, h9⟩
+  obtain ⟨h1, h2, S, h3, h4, h5, h6, h7, h8, ⟨lH, hlH0, hlH_mem, hSl1⟩, _⟩ :=
+    coarse_sieve_upper_with_q_of_snap hGRH hprimes hg heven hgW hgSW hm1 hm_le hm60 hk hgap hvol_pos
+  have hrc := PackedCoarse.cntSnapValid_sound hGRH hprimes hg hcW hcSW hcNum hcDen hsz65 N hm_le hm60 hcnt
+  have hmul := SciHi.mul_mem hlH0 (Nat.cast_nonneg _) hlH_mem (hrc.1 kDp hk)
+  exact ⟨h1, h2, S, h3, h4, h5, h6, h7, h8, ⟨hmul.1, hSl1.trans hmul.2⟩⟩
 
-/-- **Combined Lower Sieve Soundness from a Verified DP Snapshot**:
-    Given `runGapBins` and `runCntBins` snapshots at `m` bins (`1 ≤ m ≤ kDp < sz`), produces an
-    explicit lower sieve `S_lo : FinDivSieve N` on `allOddSievePrimes N (Real.exp (m * g.step))`
+/-- **Combined Lower Sieve Soundness from Verified Packed Gap + Count Snapshots**:
+    Given `PackedCoarse.GapSnapValid` and `PackedCoarse.CntSnapValid` at `m` bins (`1 ≤ m ≤ kDp < sz`),
+    produces an explicit lower sieve `S_lo : FinDivSieve N` on `allOddSievePrimes N (Real.exp (m * g.step))`
     matching `headCombineLoGap` and `headCombineLoCnt` bit-for-bit! -/
 theorem coarse_sieve_lower_of_snap
     (hGRH : CitedPremises.UpstreamGRHPremise)
     {primes : List ℕ} (hprimes : checkOddPrimes2980 primes = true)
     {g : CoarsePrimeGrid} (hg : checkSingleCoarseGrid primes g = true)
-    {sz m kDp : ℕ} {vol : ℤ} {g0 g1 : List ℤ} {c0 c1 : List SciHi} {N : ℕ}
-    (heven : Even N) (hm1 : 1 ≤ m) (hm_le : m ≤ g.maxBin) (hm60 : m * g.step ≤ 60000)
+    {sz gW gS cW cS cNum cDen m kDp : ℕ} {vol : ℤ} {g0 g1 c0 c1 : ℕ} {N : ℕ}
+    (heven : Even N)
+    (hgW : 1 ≤ gW) (hgSW : gS ≤ gW)
+    (hcW : 1 ≤ cW) (hcSW : cS ≤ cW) (hcNum : 0 < cNum) (hcDen : 0 < cDen) (hsz65 : sz ≤ 65536)
+    (hm1 : 1 ≤ m) (hm_le : m ≤ g.maxBin) (hm60 : m * g.step ≤ 60000)
     (hmk : m ≤ kDp) (hk : kDp < sz)
-    (hgap : runGapBins primes g sz m 1 (initGapState g sz) = some (vol, g0, g1))
+    (hgap : PackedCoarse.GapSnapValid primes g sz gW gS m (vol, g0, g1))
     (hvol_pos : 0 < vol)
-    (hcnt : runCntBins g sz m 1 (initCntState sz) = some (c0, c1)) :
+    (hcnt : PackedCoarse.CntSnapValid g sz cW cS cNum cDen m (c0, c1)) :
     let Z := Real.exp ((m * g.step : ℕ) : ℝ)
     let P_all := allOddSievePrimes N Z
-    let gapHi := headCombineLoGap g.head (getListIntD g0 kDp) (getListIntD g1 kDp)
-    let cntSci := headCombineLoCnt g.head (getListSciD c0 kDp) (getListSciD c1 kDp)
+    let gapHi := headCombineLoGap g.head
+      (PackedCoarse.decodeGapSlot gW gS g0 kDp) (PackedCoarse.decodeGapSlot gW gS g1 kDp)
+    let cntSci := headCombineLoCnt g.head
+      (PackedCoarse.decodeCntSlot cW cS cNum cDen c0 kDp)
+      (PackedCoarse.decodeCntSlot cW cS cNum cDen c1 kDp)
     (vol : ℝ) / (SCALE : ℝ) ≤ sieveVolume N Z ∧
     ∃ S_lo : FinDivSieve N,
       S_lo.primesIn P_all ∧
@@ -2859,36 +2854,23 @@ theorem coarse_sieve_lower_of_snap
   have hVH_pos : 0 < ∏ p ∈ headPrimes g.step N, (1 - totientInv p) := Finset.prod_pos fun p hp => by
     simp only [headPrimes, allOddSievePrimes, Finset.mem_filter, Finset.mem_Ioc] at hp
     exact sub_pos.mpr (totientInv_prime_bounds hp.2.1 (by omega)).2
-  have hhd_surv_pos : 0 < g.head.survLo := by
-    by_contra hle
-    have h0 : g.head.survLo = 0 := by omega
-    have hvol0 : ∀ (rem j0 : ℕ) (st st' : ℤ × List ℤ × List ℤ), st.1 = 0 →
-        runGapBins primes g sz rem j0 st = some st' → st'.1 = 0 := by
-      intro rem; induction rem with
-      | zero => intro _ st st' h0' hrun; simp only [runGapBins, Option.some.injEq] at hrun; subst hrun; exact h0'
-      | succ r' ihr =>
-        intro j0 st st' h0' hrun
-        simp only [runGapBins] at hrun
-        cases hs : stepGapBin primes g sz j0 st with
-        | none => simp [hs] at hrun
-        | some sm =>
-          simp only [hs] at hrun
-          have hsm0 : sm.1 = 0 := by
-            unfold stepGapBin at hs
-            cases hgb : g.bins.get j0 with
-            | none => simp [hgb] at hs
-            | some bx => simp only [hgb, Option.some.injEq] at hs; subst hs; simp [h0']
-          exact ihr (j0 + 1) sm st' hsm0 hrun
-    have hvz := hvol0 m 1 (initGapState g sz) (vol, g0, g1) h0 hgap
-    omega
-  obtain ⟨hH_surv, H_up, H_lo, H_diff, hH_pr1, hH_pr2, hH_pr3, hH_ev, hH_dm,
+  have hH_surv_all : (g.head.survLo : ℝ) / (SCALE : ℝ) ≤ ∏ p ∈ headPrimes g.step N, (1 - totientInv p) := by
+    by_cases hp : 0 < g.head.survLo
+    · exact (hhd.2.2.2 hp).1
+    · have h0 : g.head.survLo = 0 := by have := hhd.1; omega
+      rw [h0, Int.cast_zero, zero_div]; exact hVH_pos.le
+  have hrg := PackedCoarse.gapSnapValid_sound hGRH hprimes hg hgW hgSW hVH_pos hhd.1 hH_surv_all N hm_le hm60 hgap
+  have hhd_surv_pos : 0 < g.head.survLo := hrg.2.1 hvol_pos
+  obtain ⟨_, H_up, H_lo, H_diff, hH_pr1, hH_pr2, hH_pr3, hH_ev, hH_dm,
     hH_m1, hH_m2, hH_m3, hH_m4, hH_cu, _, hH_cd, hH_ml1, hH_ml2, hH_ml3, hH_sqf, hH_wt⟩ := hhd.2.2.2 hhd_surv_pos
-  have hrg := runGapBins_sound hGRH hprimes hg hVH_pos hhd.1 hH_surv N m vol g0 g1 hm_le hm60 hgap
-  have hrc := runCntBins_sound hGRH hprimes hg N m c0 c1 hm_le hm60 hcnt
+  have hrc := PackedCoarse.cntSnapValid_sound hGRH hprimes hg hcW hcSW hcNum hcDen hsz65 N hm_le hm60 hcnt
   have hvol_le : (vol : ℝ) / (SCALE : ℝ) ≤ sieveVolume N Z := by
     rw [sieveVolume_eq_head_mul_gridBins heven hstep_ge2 hm1]
-    exact hrg.2.1 hvol_pos
-  obtain ⟨_, _, hg0_nn, hg1_nn, hg0_gap, hg1_gap⟩ := hrg.2.2 hvol_pos
+    exact hrg.2.2.1 hvol_pos
+  have hg0_nn := hrg.2.2.2.1
+  have hg1_nn := hrg.2.2.2.2.1
+  have hg0_gap := hrg.2.2.2.2.2.1
+  have hg1_gap := hrg.2.2.2.2.2.2
   have hgs := gridBinsSpec_valid hstep_ge2 m N
   have hall_le_k : ∀ b ∈ gridBinsSpec g.step m N, b.2.1 ≤ kDp := fun b hb =>
     (hgs.2.2 b hb).trans hmk
@@ -2928,9 +2910,6 @@ theorem coarse_sieve_lower_of_snap
       exact (binRosser_sandwich (gridBinsSpec g.step m N) hgs.1 n).2 kDp hall_le_k
     · rw [T_up.2.1 n, if_congr hiff rfl rfl]
       exact (binRosser_sandwich (gridBinsSpec g.step m N) hgs.1 n).1 kDp
-  -- Prove `VT ≤ T_up.main` and `T_lo.main ≤ VT` from `binRosser_sandwich`?
-  -- WAIT: `binRosserDivisorSum` main term bounds `VT ≤ T_up.main` and `T_lo.main ≤ VT`!
-  -- Actually, in `product_combine_triples`, let's prove `VT ≤ T_up.main` and `T_lo.main ≤ VT` directly!
   have hT_main_sign : binSieveVol totientInv (gridBinsSpec g.step m N) ≤ T_up.1.main ∧
       T_lo.1.main ≤ binSieveVol totientInv (gridBinsSpec g.step m N) := by
     rw [T_up.2.2.1, T_lo.2.2.1]
@@ -2951,8 +2930,8 @@ theorem coarse_sieve_lower_of_snap
   have hV_eq : ∏ p ∈ headPrimes g.step N ∪ P_T, (1 - totientInv p) = sieveVolume N Z := by
     rw [Finset.prod_union hdisj, hVT_eq, sieveVolume_eq_head_mul_gridBins heven hstep_ge2 hm1]
   have hV_pos : 0 < sieveVolume N Z := sieveVolume_pos_of_even heven Z
-  have hT_cnt_u := hrc.2.2.1 kDp hk
-  have hT_cnt_l := hrc.2.2.2 kDp hk hall_le_k
+  have hT_cnt_u := hrc.1 kDp hk
+  have hT_cnt_l := hrc.2 kDp hk hall_le_k
   have hSl1 := SciHi.add_mem (mul_nonneg (FinDivSieve.l1_nonneg H_diff) (FinDivSieve.l1_nonneg T_up.1))
     (mul_nonneg (FinDivSieve.l1_nonneg H_up) (FinDivSieve.l1_nonneg T_lo.1))
     (SciHi.mul_mem (FinDivSieve.l1_nonneg H_diff) (FinDivSieve.l1_nonneg T_up.1) hH_cd ⟨hT_cnt_u.1, T_up.2.2.2.1.trans hT_cnt_u.2⟩)
@@ -2967,22 +2946,23 @@ theorem coarse_sieve_lower_of_snap
   · exact ⟨hSl1.1, (hcomb.2.2.2.2.2.1.2.1.trans (by rw [add_comm])).trans hSl1.2⟩
 
 /-- **Switched Upper Sieve + Exact `m0, mHalf, m1` Support Moment Soundness**:
-    Given ONLY `runGapBins` at `cutDp` bins (`1 ≤ cutDp`), builds the switched upper sieve
+    Given ONLY `PackedCoarse.GapSnapValid` at `cutDp` bins (`1 ≤ cutDp`), builds the switched upper sieve
     `S_sw : FinDivSieve N` on `allOddSievePrimes N (Real.exp (cutDp * g.step))` and proves
     the exact `m0, mHalf, m1` moment bounds used in `checkCoarseCellDP`! -/
 theorem coarse_sieve_switched_of_snap
     (hGRH : CitedPremises.UpstreamGRHPremise)
     {primes : List ℕ} (hprimes : checkOddPrimes2980 primes = true)
     {g : CoarsePrimeGrid} (hg : checkSingleCoarseGrid primes g = true)
-    {sz cutDp swDp : ℕ} {volCut : ℤ} {gCut0 gCut1 : List ℤ} {N : ℕ}
-    (heven : Even N) (hcut1 : 1 ≤ cutDp) (hcut_le : cutDp ≤ g.maxBin) (hcut60 : cutDp * g.step ≤ 60000)
+    {sz gW gS cutDp swDp : ℕ} {volCut : ℤ} {gCut0 gCut1 : ℕ} {N : ℕ}
+    (heven : Even N) (hgW : 1 ≤ gW) (hgSW : gS ≤ gW)
+    (hcut1 : 1 ≤ cutDp) (hcut_le : cutDp ≤ g.maxBin) (hcut60 : cutDp * g.step ≤ 60000)
     (hsw : swDp < sz)
-    (hgap : runGapBins primes g sz cutDp 1 (initGapState g sz) = some (volCut, gCut0, gCut1))
+    (hgap : PackedCoarse.GapSnapValid primes g sz gW gS cutDp (volCut, gCut0, gCut1))
     (hvol_pos : 0 < volCut)
     (hmaxLog_le : swDp * g.step + g.head.thetaCap ≤ 65536) :
     let Zc := Real.exp ((cutDp * g.step : ℕ) : ℝ)
     let P_cut := allOddSievePrimes N Zc
-    let gapHi := headCombineUpGap g.head (getListIntD gCut0 swDp)
+    let gapHi := headCombineUpGap g.head (PackedCoarse.decodeGapSlot gW gS gCut0 swDp)
     let maxLogD := swDp * g.step + g.head.thetaCap
     let maxLogS := SciHi.ofNat maxLogD
     let oneS : SciHi := ⟨SCALE, -10⟩
@@ -3013,42 +2993,8 @@ theorem coarse_sieve_switched_of_snap
           sieveVolume N Zc * (if (q : ℝ) ≤ Zc then ((q : ℝ) - 1) / ((q : ℝ) - 2) else 1) *
             (1 + (gapHi : ℝ) / (SCALE : ℝ))) := by
   intro Zc P_cut gapHi maxLogD maxLogS oneS c0Exp l0Exp c1Exp l1Exp chExp lhExp
-  -- Notice `runCntBins` always succeeds on `cutDp ≤ g.maxBin` because every `g.bins.get j` exists!
-  have hex_cnt : ∃ c0 c1, runCntBins g sz cutDp 1 (initCntState sz) = some (c0, c1) := by
-    have hget_all : ∀ k ≤ cutDp, ∀ j0 st st', runGapBins primes g sz k j0 st = some st' →
-        ∀ j, j0 ≤ j → j < j0 + k → ∃ bx, g.bins.get j = some bx := by
-      intro k; induction k with
-      | zero => intro _ _ _ _ _ j h1 h2; omega
-      | succ k' ihk =>
-        intro hk j0 st st' hrun j h1 h2
-        simp only [runGapBins] at hrun
-        cases hs : stepGapBin primes g sz j0 st with
-        | none => simp [hs] at hrun
-        | some sm =>
-          simp only [hs] at hrun
-          by_cases hj : j = j0
-          · subst hj; unfold stepGapBin at hs
-            cases hgb : g.bins.get j with
-            | none => simp [hgb] at hs
-            | some bx => exact ⟨bx, rfl⟩
-          · exact ihk (by omega) (j0 + 1) sm st' hrun j (by omega) (by omega)
-    have hrun_ex : ∀ k j0 st, (∀ j, j0 ≤ j → j < j0 + k → ∃ bx, g.bins.get j = some bx) →
-        ∃ st', runCntBins g sz k j0 st = some st' := by
-      intro k; induction k with
-      | zero => intro j0 st _; exact ⟨st, rfl⟩
-      | succ k' ihk =>
-        intro j0 st hall
-        rcases hall j0 le_rfl (by omega) with ⟨bx, hbx⟩
-        have hst : stepCntBin g sz j0 st = some (addCountBinSciListFast sz j0 (maxAcc0ForBin j0) st bx) := by
-          simp [stepCntBin, hbx]
-        rcases ihk (j0 + 1) (addCountBinSciListFast sz j0 (maxAcc0ForBin j0) st bx)
-          (fun j h1 h2 => hall j (by omega) (by omega)) with ⟨st', hst'⟩
-        exact ⟨st', by unfold runCntBins; rw [hst]; exact hst'⟩
-    rcases hrun_ex cutDp 1 (initCntState sz) (hget_all cutDp le_rfl 1 _ _ hgap) with ⟨⟨c0, c1⟩, hrc⟩
-    exact ⟨c0, c1, hrc⟩
-  rcases hex_cnt with ⟨c0, c1, hcnt⟩
   obtain ⟨hvol_le, hgap_nn, S_sw, hpr, hsqf, hwt, hml, hev, hmain, _, hq_mnd⟩ :=
-    coarse_sieve_upper_with_q_of_snap hGRH hprimes hg heven hcut1 hcut_le hcut60 hsw hgap hvol_pos hcnt
+    coarse_sieve_upper_with_q_of_snap hGRH hprimes hg heven hgW hgSW hcut1 hcut_le hcut60 hsw hgap hvol_pos
   have hS := SCALE_real_pos
   have hc0_mem : SciHi.MemUpper (Real.exp (maxLogD : ℝ)) c0Exp := by
     have h := expSciHiRat_mem (num := (maxLogD : ℤ)) (den := 1) (by decide)

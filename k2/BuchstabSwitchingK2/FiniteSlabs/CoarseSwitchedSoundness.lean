@@ -98,7 +98,7 @@ theorem coarseSwitchedHiDP_sound
   have hgDp_step : u.gDp.step = c.dpStep := by simpa using List.find?_some hfgDp_find
   have htr_step : u.traj.dpStep = c.dpStep := by simpa using List.find?_some hftr_find
   have htr_valid := hTrajs u.traj (List.mem_of_find?_eq_some hftr_find)
-  rcases htr_valid with ⟨gDp', hfgDp', htr_gap, htr_cnt⟩
+  rcases htr_valid with ⟨hgW, hgSW, hcW, hcSW, hcNum, hcDen, hsz65, gDp', hfgDp', htr_gap, htr_cnt⟩
   rw [htr_step, u.hfgDp, Option.some.injEq] at hfgDp'
   subst hfgDp'
   have hdpEq : c.dpStep = u.dpRatio * c.step := by
@@ -120,14 +120,12 @@ theorem coarseSwitchedHiDP_sound
   have hcut_eq : cutDp * c.dpStep = c.cutoff * c.step := by rw [hdpEq, ← Nat.mul_assoc, hcutDp_mul]
   have h2_zDp : 2 * (zDp / 2) = zDp := by have := u.hzDp_even; omega
   have h2_cutDp : 2 * (cutDp / 2) = cutDp := by have := u.hcutDp_even; omega
-  have hzIdx_le_c : zDp / 2 ≤ u.traj.cMaxIdx :=
-    (Nat.div_le_div_right (Nat.div_le_div_right u.hz_cut)).trans u.hcutIdx_le
-  obtain ⟨stGZ, hstGZ_get, hstGZ_run⟩ := htr_gap (zDp / 2) hzIdx_le_c
-  rw [u.hgz, Option.some.injEq] at hstGZ_get; subst hstGZ_get; rw [h2_zDp] at hstGZ_run
-  obtain ⟨stCZ, hstCZ_get, hstCZ_run⟩ := htr_cnt (zDp / 2) u.hzIdx_le
-  rw [u.hcz, Option.some.injEq] at hstCZ_get; subst hstCZ_get; rw [h2_zDp] at hstCZ_run
-  obtain ⟨stGC, hstGC_get, hstGC_run⟩ := htr_gap (cutDp / 2) u.hcutIdx_le
-  rw [u.hgc, Option.some.injEq] at hstGC_get; subst hstGC_get; rw [h2_cutDp] at hstGC_run
+  have hstGZ_run : PackedCoarse.GapSnapValid gs.primes2980 u.gDp u.traj.sz u.traj.gW u.traj.gS zDp (u.volZ, u.gz0, u.gz1) := by
+    have h := htr_gap _ (lookupSnap_mem u.hgz); exact h2_zDp ▸ h
+  have hstCZ_run : PackedCoarse.CntSnapValid u.gDp u.traj.sz u.traj.cW u.traj.cS u.traj.cNum u.traj.cDen zDp (u.cz0, u.cz1) := by
+    have h := htr_cnt _ (lookupSnap_mem u.hcz); exact h2_zDp ▸ h
+  have hstGC_run : PackedCoarse.GapSnapValid gs.primes2980 u.gDp u.traj.sz u.traj.gW u.traj.gS cutDp (u.volCut, u.gCut0, u.gCut1) := by
+    have h := htr_gap _ (lookupSnap_mem u.hgc); exact h2_cutDp ▸ h
   have hN_pos : 0 < N := by
     by_contra h0; have hN0 : N = 0 := by omega
     subst hN0; rw [Nat.cast_zero, Real.log_zero] at hlo
@@ -166,6 +164,7 @@ theorem coarseSwitchedHiDP_sound
   -- 1. Lower bound on `sieveVolume N Z` from `u.hvol_eq`
   have hvol_le : (c.volumeLo : ℝ) / (SCALE : ℝ) ≤ sieveVolume N Z := by
     have hlow := coarse_sieve_lower_of_snap hGRH hprimes hgDp_valid heven
+      hgW hgSW hcW hcSW hcNum hcDen hsz65
       hzDp_ge1 hz_le_gDp (hgDp_step ▸ hz60) u.hlow_ge_z (by have := u.hlow_lt_sz; omega)
       hstGZ_run u.hvolZ_pos hstCZ_run
     have hZ_eq : Real.exp ((zDp * u.gDp.step : ℕ) : ℝ) = Z := by rw [hgDp_step, hz_eq]
@@ -183,7 +182,7 @@ theorem coarseSwitchedHiDP_sound
     have hc := u.hcap_bound; have hb := u.hab; rw [Nat.mul_assoc] at hc
     rw [hgDp_step]; omega
   have hsw_snap := coarse_sieve_switched_of_snap hGRH hprimes hgDp_valid heven
-    hcutDp_ge1 hcut_le_gDp (hgDp_step ▸ hcut60) (by have := u.hsw_lt_sz; omega)
+    hgW hgSW hcutDp_ge1 hcut_le_gDp (hgDp_step ▸ hcut60) (by have := u.hsw_lt_sz; omega)
     hstGC_run u.hvolCut_pos hmaxLog_le
   set Zc := Real.exp ((c.cutoff * c.step : ℕ) : ℝ)
   have hZc_eq : Real.exp ((cutDp * u.gDp.step : ℕ) : ℝ) = Zc := by rw [hgDp_step, hcut_eq]

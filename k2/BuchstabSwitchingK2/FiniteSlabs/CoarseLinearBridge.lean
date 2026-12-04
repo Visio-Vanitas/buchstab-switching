@@ -598,7 +598,7 @@ theorem coarse_1e1600_to_1e25000_of_analytic
 /-- **Master Pure-GRH Coarse Bridge Theorem (`[10^1600, 10^25000]`)**:
     Under pure GRH (`CitedPremises.UpstreamGRHPremise`) alone, every even integer `N` with
     `10 ^ 1600 ≤ N ≤ 10 ^ 25000` admits a `1 + 2` representation `N = p + m` with `p` prime,
-    `0 < m`, and `Ω m ≤ 2`. -/
+    `1 < m`, and `Ω m ≤ 2`. -/
 theorem coarse_1e1600_to_1e25000_pure_grh
     (hGRH : CitedPremises.UpstreamGRHPremise) :
     ∀ N : ℕ, 10 ^ 1600 ≤ N → N ≤ 10 ^ 25000 → Even N →
