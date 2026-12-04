@@ -345,6 +345,31 @@ theorem exists_prime_add_omegaMult_le_two_of_weighted_switchingWithS4_pos_weight
   have hpN : p < N := Finset.mem_range.mp hp'.1
   exact ⟨p, N - p, hp'.2.1, hp'.2.2, Nat.add_sub_cancel' (le_of_lt hpN), hwp⟩
 
+/-- Strictly `w (N - 1) < weightedSwitchingBalance1p2WithS4 w N z y w_cut` excludes the
+trivial `p = N - 1` (`m = 1`) term and yields a genuine Chen representation with `1 < m`. -/
+theorem exists_prime_add_one_lt_omegaMult_le_two_of_weighted_switchingWithS4_gt_last
+    (w : ℕ → ℚ) (N z y w_cut : ℕ)
+    (hz2 : 2 ≤ z) (hzy : z ≤ y) (hwy : w_cut ≤ y) (hy3 : N ≤ y ^ 3)
+    (hw : ∀ n : ℕ, 0 ≤ w n)
+    (hgt : w (N - 1) < weightedSwitchingBalance1p2WithS4 w N z y w_cut) :
+    ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ omegaMult m ≤ 2 ∧ p + m = N := by
+  have hle := weightedSwitchingBalance1p2WithS4_le_sum_good w N z y w_cut hz2 hzy hwy hy3 hw
+  have hsum_gt : w (N - 1) < ∑ p ∈ goodRepresentations2 N, w p := lt_of_lt_of_le hgt hle
+  have hex : ∃ p ∈ goodRepresentations2 N, p ≠ N - 1 := by
+    by_contra hall
+    push Not at hall
+    have hsub : goodRepresentations2 N ⊆ {N - 1} := by
+      intro p hp
+      exact Finset.mem_singleton.mpr (hall p hp)
+    have hsum_le : ∑ p ∈ goodRepresentations2 N, w p ≤ ∑ p ∈ ({N - 1} : Finset ℕ), w p :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun p _ _ => hw p)
+    simp only [Finset.sum_singleton] at hsum_le
+    linarith
+  rcases hex with ⟨p, hp, hpne⟩
+  have hp' := Finset.mem_filter.mp hp
+  have hpN : p < N := Finset.mem_range.mp hp'.1
+  exact ⟨p, N - p, hp'.2.1, by omega, hp'.2.2, Nat.add_sub_cancel' (le_of_lt hpN)⟩
+
 /-! ### Part 2: Weighted `B`-Set Role-Reversal & Unit-Weight Sieve Bridge -/
 
 /-- Exact weighted role-reversal identity on `bSet N z y` via `bTriples_injOn`: summing any

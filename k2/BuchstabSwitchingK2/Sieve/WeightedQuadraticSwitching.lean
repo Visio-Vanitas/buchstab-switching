@@ -436,6 +436,56 @@ theorem exists_prime_add_omegaMult_le_two_of_weighted_quad_switching_pos
   have hpN : p < N := Finset.mem_range.mp hp'.1
   exact ⟨p, N - p, hp'.2.1, hp'.2.2, Nat.add_sub_cancel' (le_of_lt hpN)⟩
 
+/-- Variant of `exists_prime_add_omegaMult_le_two_of_weighted_quad_switching_pos` that also
+returns `0 < w p` so support information on `w` excludes `p = N - 1` (`m = 1`). -/
+theorem exists_prime_add_omegaMult_le_two_of_weighted_quad_switching_pos_weight
+    (w : ℕ → ℚ) (N z : ℕ) (hw : ∀ n : ℕ, 0 ≤ w n)
+    (k : ℕ) (q₀ q₁ : ℕ → ℕ)
+    (w1z w1q : ℕ → ℚ) (S1z S1q : ℕ → ℕ → Finset ℕ)
+    (w2 : ℕ → ℕ → ℚ) (S2 : ℕ → ℕ → ℕ → ℕ → Finset ℕ)
+    (w3 : ℕ → ℕ → ℕ → ℚ) (S3 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ)
+    (w4 : ℕ → ℕ → ℕ → ℚ) (S4 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ)
+    (wB : ℕ → ℕ → ℕ → ℚ) (SB : ℕ → ℕ → ℕ → Finset ℕ)
+    (wSq : ℕ → ℚ) (SSq : ℕ → ℕ → Finset ℕ)
+    (hw1z : ∀ i, 0 ≤ w1z i) (hw1q : ∀ i, 0 ≤ w1q i)
+    (_hw2 : ∀ i j, 0 ≤ w2 i j)
+    (hw3 : ∀ a b c, 0 ≤ w3 a b c)
+    (_hw4 : ∀ a b c, 0 ≤ w4 a b c)
+    (hwB : ∀ a b c, 0 ≤ wB a b c)
+    (hwSq : ∀ i, 0 ≤ wSq i)
+    (hS2_sub : ∀ i j q₁' q₂', S2 i j q₁' q₂' ⊆ sievedShifted N z)
+    (hS4_sub : ∀ a b c q₁' q₂' q₃', S4 a b c q₁' q₂' q₃' ⊆ sievedShifted N z)
+    (hgood_nonneg : ∀ p ∈ sievedShifted N z, omegaMult (N - p) ≤ 2 → 0 < w p →
+      (0 : ℚ) ≤ pointwisePenaltySum w1z w1q S1z S1q w2 S2 w3 S3 w4 S4 wB SB wSq SSq N k q₀ q₁ p)
+    (hbad_dom : ∀ p ∈ sievedShifted N z, ¬ omegaMult (N - p) ≤ 2 → 0 < w p →
+      (1 : ℚ) ≤ pointwisePenaltySum w1z w1q S1z S1q w2 S2 w3 S3 w4 S4 wB SB wSq SSq N k q₀ q₁ p)
+    (hpos : 0 <
+      (∑ p ∈ sievedShifted N z, w p)
+        - ∑ i ∈ Finset.range k, w1z i * ∑ q ∈ stripCoprimePrimes N (q₀ i) (q₁ i), ∑ p ∈ S1z i q, w p
+        - ∑ i ∈ Finset.range k, w1q i * ∑ q ∈ stripCoprimePrimes N (q₀ i) (q₁ i), ∑ p ∈ S1q i q, w p
+        + ∑ i ∈ Finset.range k, ∑ j ∈ Finset.Ico i k,
+            w2 i j * ∑ pr ∈ stripOrderedPairs N q₀ q₁ i j, ∑ p ∈ S2 i j pr.1 pr.2, w p
+        - ∑ a ∈ Finset.range k, ∑ b ∈ Finset.Ico a k, ∑ c ∈ Finset.Ico b k,
+            w3 a b c * ∑ tr ∈ stripOrderedTriples N q₀ q₁ a b c, ∑ p ∈ S3 a b c tr.1 tr.2.1 tr.2.2, w p
+        + ∑ a ∈ Finset.range k, ∑ b ∈ Finset.Ico a k, ∑ c ∈ Finset.Ico b k,
+            w4 a b c * ∑ tr ∈ stripOrderedTriples N q₀ q₁ a b c, ∑ p ∈ S4 a b c tr.1 tr.2.1 tr.2.2, w p
+        - ∑ a ∈ Finset.range (k + 1), ∑ b ∈ Finset.Ico a (k + 1), ∑ c ∈ Finset.Ico b (k + 1),
+            wB a b c * ∑ p ∈ SB a b c, w p
+        - ∑ i ∈ Finset.range k, wSq i * ∑ q ∈ stripCoprimePrimes N (q₀ i) (q₁ i), ∑ p ∈ SSq i q, w p) :
+    ∃ p m : ℕ, p.Prime ∧ omegaMult m ≤ 2 ∧ p + m = N ∧ 0 < w p := by
+  have hle := weightedQuadSwitchingBalance_abstract_le_sum_good w N z hw k q₀ q₁ w1z w1q S1z S1q
+    w2 S2 w3 S3 w4 S4 wB SB wSq SSq hw1z hw1q _hw2 hw3 _hw4 hwB hwSq hS2_sub hS4_sub hgood_nonneg hbad_dom
+  have hsum_pos : (0 : ℚ) < ∑ p ∈ goodRepresentations2 N, w p := lt_of_lt_of_le hpos hle
+  have hex : ∃ p ∈ goodRepresentations2 N, 0 < w p := by
+    by_contra hall
+    push Not at hall
+    have hsum_nonpos : ∑ p ∈ goodRepresentations2 N, w p ≤ 0 := Finset.sum_nonpos hall
+    linarith
+  rcases hex with ⟨p, hp, hwp⟩
+  have hp' := Finset.mem_filter.mp hp
+  have hpN : p < N := Finset.mem_range.mp hp'.1
+  exact ⟨p, N - p, hp'.2.1, hp'.2.2, Nat.add_sub_cancel' (le_of_lt hpN), hwp⟩
+
 end WeightedQuadraticSwitching
 
 end BuchstabSwitchingK2

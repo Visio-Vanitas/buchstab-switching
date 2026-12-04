@@ -14,13 +14,14 @@ with `N ≤ y^3` and positive normalization `scale` such that
 namespace BuchstabSwitchingK2.External
 
 /-- Under `DirichletLNonvanishingRightOfHalf`, every even `N ≥ asymptoticCert.X_LS` inherits
-the certified uniform positive switching coefficient from `asymptoticCert`. -/
+the certified uniform positive switching coefficient from `asymptoticCert` strictly above the
+single trivial `p = N - 1` (`m = 1`) term. -/
 def AsymptoticRayEnclosurePremiseK2 : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ N : ℕ, Even N → BuchstabSwitchingK2.asymptoticCert.X_LS ≤ N →
       ∃ (z y : ℕ) (scale : ℚ),
         2 ≤ z ∧ z ≤ y ∧ N ≤ y ^ 3 ∧ 0 < scale ∧
-        (BuchstabSwitchingK2.asymptoticCert.main_lb - BuchstabSwitchingK2.asymptoticCert.err_ub) *
+        1 + (BuchstabSwitchingK2.asymptoticCert.main_lb - BuchstabSwitchingK2.asymptoticCert.err_ub) *
           scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
 
 end BuchstabSwitchingK2.External

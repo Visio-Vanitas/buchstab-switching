@@ -50,12 +50,6 @@ the trivial `m = 1` (`Ω 1 = 0`). -/
 def AllEvenPrimePlusAlmostPrime (K : ℕ) : Prop :=
   ∀ N : ℕ, 4 ≤ N → Even N → ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ Ω m ≤ K
 
-/-- `AllEvenPrimePlusAlmostPrimeWeak K`: the earlier, weaker phrasing with `0 < m` instead of
-`1 < m`. It admits `m = 1` (`Ω 1 = 0`), so it holds trivially whenever `N - 1` is prime. It is kept
-only as the conclusion of the legacy premise-parameterized reductions. -/
-def AllEvenPrimePlusAlmostPrimeWeak (K : ℕ) : Prop :=
-  ∀ N : ℕ, 4 ≤ N → Even N → ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ Ω m ≤ K
-
 /-- **Challenge statement (`1 + 2`).** Under GRH for Dirichlet `L`-functions, every even `N ≥ 4`
 is a prime plus a prime or a product of two primes (`1 < m`, `Ω m ≤ 2`).
 

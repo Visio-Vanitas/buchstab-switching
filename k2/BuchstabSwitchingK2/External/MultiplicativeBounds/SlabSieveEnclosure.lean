@@ -14,24 +14,24 @@ contiguous slab chain.
 namespace BuchstabSwitchingK2.External
 
 /-- Under `DirichletLNonvanishingRightOfHalf`, every slab `c ∈ allSlabs` encloses
-`switchingBalance1p2 N c.z c.y ≥ (c.main_lb - c.err_ub) * scale` with positive
-rational normalization `scale`. -/
+`switchingBalance1p2 N c.z c.y ≥ 1 + (c.main_lb - c.err_ub) * scale` with positive
+rational normalization `scale`, strictly excluding the trivial `m = 1` term. -/
 def SlabSieveEnclosurePremiseK2 : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ c ∈ BuchstabSwitchingK2.allSlabs, ∀ N : ℕ,
       Even N → c.X_lo ≤ N → N < c.X_hi →
       ∃ scale : ℚ, 0 < scale ∧
-        (c.main_lb - c.err_ub) * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N c.z c.y
+        1 + (c.main_lb - c.err_ub) * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N c.z c.y
 
 /-- Under `DirichletLNonvanishingRightOfHalf`, every even `N` in the finite sieve range
 `[4 * 10^18, asymptoticCert.X_LS)` admits valid Chen `1 + 2` cutoffs `2 ≤ z ≤ y` with
-`N ≤ y^3` and strictly positive switching balance `switchingBalance1p2 N z y ≥ margin * scale`. -/
+`N ≤ y^3` and switching balance `switchingBalance1p2 N z y ≥ 1 + margin * scale`. -/
 def LowDecadeGapPremiseK2 : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ N : ℕ, Even N → 4 * 10 ^ 18 ≤ N → N < BuchstabSwitchingK2.asymptoticCert.X_LS →
       ∃ (z y : ℕ) (scale margin : ℚ),
         2 ≤ z ∧ z ≤ y ∧ N ≤ y ^ 3 ∧ 0 < margin ∧ 0 < scale ∧
-        margin * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
+        1 + margin * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
 
 /-- Derives `LowDecadeGapPremiseK2` from a verified contiguous slab chain covering
 `[4 * 10^18, asymptoticCert.X_LS)` and `SlabSieveEnclosurePremiseK2`. -/

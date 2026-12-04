@@ -12,7 +12,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Defs
 /-!
 # Three-Premise Smooth-Positivity & One-Ray Modulus-Cancellation Bridge (`1 + 2`)
 
-Establishes `AllEvenPrimePlusAlmostPrimeWeak 2` (legacy `0 < m`) from `DirichletLNonvanishingRightOfHalf` via a
+Establishes `AllEvenPrimePlusAlmostPrime 2` (`1 < m`) from `DirichletLNonvanishingRightOfHalf` via a
 minimal three-premise smooth-positivity architecture that eliminates five classical sharp-cutoff
 and asymptotic-series premises (`JSLemma51Premise`, `BilinearRBLargeSievePremiseK2`,
 `BuchstabSeriesPremise`, `SchoenfeldPrimePremise`, and `EulerProductVGRHPremise`):
@@ -95,23 +95,25 @@ def SmoothExplicitFormulaPremise (Φ : ℝ → ℝ) (X₀ κ₁ κ₀ : ℝ) : P
 
 /-! ### Part 2: Weighted Slab & Ray Enclosures and the 3-Premise Smooth-Positivity Reduction -/
 
-/-- Weighted switching enclosure across an explicit slab list `slabs : List SlabCert`. -/
+/-- Weighted switching enclosure across an explicit slab list `slabs : List SlabCert`, strictly
+above the trivial `p = N - 1` (`m = 1`) weight `w (N - 1)`. -/
 def WeightedSlabListEnclosurePremiseK2 (slabs : List BuchstabSwitchingK2.SlabCert) : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ c ∈ slabs, ∀ N : ℕ,
       Even N → c.X_lo ≤ N → N < c.X_hi →
       ∃ (w : ℕ → ℚ) (w_cut : ℕ) (scale : ℚ),
         w_cut ≤ c.y ∧ (∀ n : ℕ, 0 ≤ w n) ∧ 0 < scale ∧
-        (c.main_lb - c.err_ub) * scale ≤
+        w (N - 1) + (c.main_lb - c.err_ub) * scale ≤
           BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4 w N c.z c.y w_cut
 
-/-- Weighted switching enclosure across an infinite ray `[r.X_LS, ∞)` certified by `r : RayCert`. -/
+/-- Weighted switching enclosure across an infinite ray `[r.X_LS, ∞)` certified by `r : RayCert`,
+strictly above the trivial `p = N - 1` (`m = 1`) weight `w (N - 1)`. -/
 def WeightedRayEnclosurePremiseK2 (r : BuchstabSwitchingK2.RayCert) : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ N : ℕ, Even N → r.X_LS ≤ N →
       ∃ (w : ℕ → ℚ) (z y w_cut : ℕ) (scale : ℚ),
         2 ≤ z ∧ z ≤ y ∧ w_cut ≤ y ∧ N ≤ y ^ 3 ∧ (∀ n : ℕ, 0 ≤ w n) ∧ 0 < scale ∧
-        (r.main_lb - r.err_ub) * scale ≤
+        w (N - 1) + (r.main_lb - r.err_ub) * scale ≤
           BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4 w N z y w_cut
 
 /-- Lifts any unweighted `AsymptoticRayEnclosurePremiseK2` into
@@ -128,7 +130,8 @@ theorem WeightedRayEnclosurePremiseK2.ofAsymptoticRay
 
 /-- Smoothed switching closure premise above `finiteCutoff` (`4 * 10^18`), consuming
 `DirichletLNonvanishingRightOfHalf`, `SmoothExplicitFormulaPremise`, and the unconditional
-`SmoothedBilinearDispersionPremise` to produce a positive weighted switching balance. -/
+`SmoothedBilinearDispersionPremise` to produce a weighted switching balance strictly above
+`w (N - 1)` (excluding the trivial `m = 1`). -/
 def SmoothedSwitchingRayOrChainPremise (Φ : ℝ → ℝ) (X₀ κ₁ κ₀ : ℝ) : Prop :=
   DirichletLNonvanishingRightOfHalf →
   SmoothExplicitFormulaPremise Φ X₀ κ₁ κ₀ →
@@ -137,7 +140,7 @@ def SmoothedSwitchingRayOrChainPremise (Φ : ℝ → ℝ) (X₀ κ₁ κ₀ : �
       ∃ (w : ℕ → ℚ) (z y w_cut : ℕ) (scale margin : ℚ),
         2 ≤ z ∧ z ≤ y ∧ w_cut ≤ y ∧ N ≤ y ^ 3 ∧ (∀ n : ℕ, 0 ≤ w n) ∧
         0 < margin ∧ 0 < scale ∧
-        margin * scale ≤
+        w (N - 1) + margin * scale ≤
           BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4 w N z y w_cut
 
 /-- Constructs `SmoothedSwitchingRayOrChainPremise` from a single verified ray `r : RayCert`
@@ -199,7 +202,7 @@ structure SmoothPositivityPremisesK2 (Φ : ℝ → ℝ) (X₀ κ₁ κ₀ : ℝ)
   smooth_explicit : SmoothExplicitFormulaPremise Φ X₀ κ₁ κ₀
   ray_or_chain : SmoothedSwitchingRayOrChainPremise Φ X₀ κ₁ κ₀
 
-/-- Conditional all-even `1 + 2` theorem (`p + m = N`, `omegaMult m ≤ 2`) from
+/-- Conditional all-even `1 + 2` theorem (`p + m = N`, `1 < m`, `omegaMult m ≤ 2`) from
 `DirichletLNonvanishingRightOfHalf` and the 3-premise `SmoothPositivityPremisesK2`,
 discharging `SmoothedBilinearDispersionPremise` unconditionally via `smoothedBilinearDispersion`. -/
 theorem even_eq_prime_add_omegaMult_le_two_of_smooth_positivity
@@ -207,42 +210,33 @@ theorem even_eq_prime_add_omegaMult_le_two_of_smooth_positivity
     (hGRH : DirichletLNonvanishingRightOfHalf)
     (hSmooth : SmoothPositivityPremisesK2 Φ X₀ κ₁ κ₀)
     (N : ℕ) (hEven : Even N) (hN : 4 ≤ N) :
-    ∃ p m : ℕ, Nat.Prime p ∧ BuchstabSwitchingK2.omegaMult m ≤ 2 ∧ p + m = N := by
+    ∃ p m : ℕ, Nat.Prime p ∧ 1 < m ∧ BuchstabSwitchingK2.omegaMult m ≤ 2 ∧ p + m = N := by
   by_cases hlt : N < finiteCutoff
   · rcases hSmooth.small_even N hEven hN hlt with ⟨p, q, hp, hq, hpq⟩
-    refine ⟨p, q, hp, ?_, hpq⟩
+    refine ⟨p, q, hp, hq.one_lt, ?_, hpq⟩
     rw [BuchstabSwitchingK2.omegaMult_prime hq]
     decide
   · rcases hSmooth.ray_or_chain hGRH hSmooth.smooth_explicit smoothedBilinearDispersion
       N hEven (le_of_not_gt hlt) with
       ⟨w, z, y, w_cut, scale, margin, hz2, hzy, hwy, hy3, hw, hmargin_pos, hscale_pos, hbal⟩
-    have hpos : (0 : ℚ) < BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4 w N z y w_cut :=
-      lt_of_lt_of_le (mul_pos hmargin_pos hscale_pos) hbal
-    exact BuchstabSwitchingK2.exists_prime_add_omegaMult_le_two_of_weighted_switchingWithS4_pos
-      w N z y w_cut hz2 hzy hwy hy3 hw hpos
+    have hgt : w (N - 1) < BuchstabSwitchingK2.weightedSwitchingBalance1p2WithS4 w N z y w_cut := by
+      have hm : (0 : ℚ) < margin * scale := mul_pos hmargin_pos hscale_pos
+      linarith
+    exact BuchstabSwitchingK2.exists_prime_add_one_lt_omegaMult_le_two_of_weighted_switchingWithS4_gt_last
+      w N z y w_cut hz2 hzy hwy hy3 hw hgt
 
 open scoped ArithmeticFunction.Omega in
-/-- Challenge-aligned all-even `1 + 2` theorem (`AllEvenPrimePlusAlmostPrimeWeak 2`, legacy `0 < m`) directly from
-`DirichletLNonvanishingRightOfHalf` and the 3-premise `SmoothPositivityPremisesK2`. -/
+/-- Challenge-aligned all-even `1 + 2` theorem (`AllEvenPrimePlusAlmostPrime 2`, with `1 < m`)
+directly from `DirichletLNonvanishingRightOfHalf` and the 3-premise `SmoothPositivityPremisesK2`. -/
 theorem all_even_one_plus_two_of_smooth_positivity
     {Φ : ℝ → ℝ} {X₀ κ₁ κ₀ : ℝ}
     (hGRH : DirichletLNonvanishingRightOfHalf)
     (hSmooth : SmoothPositivityPremisesK2 Φ X₀ κ₁ κ₀) :
-    BuchstabSwitchingK2.AllEvenPrimePlusAlmostPrimeWeak 2 := by
+    BuchstabSwitchingK2.AllEvenPrimePlusAlmostPrime 2 := by
   intro N hN hEven
   rcases even_eq_prime_add_omegaMult_le_two_of_smooth_positivity hGRH hSmooth N hEven hN with
-    ⟨p, m, hp, hm, hpN⟩
-  have hm_pos : 0 < m := by
-    by_contra hm0
-    have hm_zero : m = 0 := by lia
-    subst hm_zero
-    have h2N : 2 ∣ N := even_iff_two_dvd.mp hEven
-    have hp_eq : p = N := by lia
-    have h2p : 2 ∣ p := hp_eq ▸ h2N
-    rcases hp.eq_one_or_self_of_dvd 2 h2p with h1 | h2
-    · lia
-    · lia
-  refine ⟨p, m, hp, hm_pos, hpN.symm, ?_⟩
+    ⟨p, m, hp, hm1, hm, hpN⟩
+  refine ⟨p, m, hp, hm1, hpN.symm, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply, BuchstabSwitchingK2.omegaMult] using hm
 
 end BuchstabSwitchingK2.External

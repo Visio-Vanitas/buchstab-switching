@@ -97,6 +97,8 @@ def verify_naming_and_isolation_hygiene() -> list[str]:
             continue
         if p.name == "comparator_output.txt":
             continue
+        if "reproduction-reports" in p.parts:
+            continue
         if p.is_file() and p.suffix in scan_exts:
             raw = p.read_text(encoding="utf-8", errors="ignore")
             low = raw.lower()

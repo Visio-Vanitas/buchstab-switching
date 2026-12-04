@@ -20,12 +20,6 @@ theorem allEvenPrimePlusAlmostPrime_agrees (K : ℕ) :
     BuchstabSwitchingK2.AllEvenPrimePlusAlmostPrime K ↔ _root_.AllEvenPrimePlusAlmostPrime K :=
   Iff.rfl
 
-/-- The library's legacy weak phrasing agrees definitionally with `Challenge.lean`'s. -/
-theorem allEvenPrimePlusAlmostPrimeWeak_agrees (K : ℕ) :
-    BuchstabSwitchingK2.AllEvenPrimePlusAlmostPrimeWeak K ↔
-      _root_.AllEvenPrimePlusAlmostPrimeWeak K :=
-  Iff.rfl
-
 /-- The library's GRH premise agrees definitionally with `Challenge.lean`'s
 `DirichletLNonvanishingRightOfHalf`. -/
 theorem dirichletLNonvanishingRightOfHalf_agrees :
@@ -62,7 +56,7 @@ theorem riemannZetaZerosOnLine_agrees :
 theorem all_even_one_plus_two_of_premises'
     (hGRH : _root_.DirichletLNonvanishingRightOfHalf)
     (hExt : BuchstabSwitchingK2.External.ExternalPremisesK2) :
-    _root_.AllEvenPrimePlusAlmostPrimeWeak 2 :=
+    _root_.AllEvenPrimePlusAlmostPrime 2 :=
   BuchstabSwitchingK2.all_even_one_plus_two_of_premises hGRH hExt
 
 /-- Three-premise Smooth-Positivity all-even `1 + 2` reduction stated directly over
@@ -71,7 +65,7 @@ theorem all_even_one_plus_two_of_smooth_positivity'
     {Φ : ℝ → ℝ} {X₀ κ₁ κ₀ : ℝ}
     (hGRH : _root_.DirichletLNonvanishingRightOfHalf)
     (hSmooth : BuchstabSwitchingK2.External.SmoothPositivityPremisesK2 Φ X₀ κ₁ κ₀) :
-    _root_.AllEvenPrimePlusAlmostPrimeWeak 2 :=
+    _root_.AllEvenPrimePlusAlmostPrime 2 :=
   BuchstabSwitchingK2.External.all_even_one_plus_two_of_smooth_positivity hGRH hSmooth
 
 /-- Sharp-cutoff pure-GRH ray (`N ≥ 10^1668`) aligned with `Challenge.lean`. -/
@@ -79,11 +73,11 @@ theorem chen_above_1e1668_sharp_grh'
     (hGRH : _root_.DirichletLNonvanishingRightOfHalf)
     (hRayExt : BuchstabSwitchingK2.External.RayExternalPremisesK2) :
     ∀ N : ℕ, 10 ^ 1668 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_1e1668_sharp_grh hGRH hRayExt N hN hEven with
-    ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+    ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Conservative Parzen (`δ = 1/25`) 2-step quadratic LP pure-GRH ray (`N ≥ 10^316`) aligned with
@@ -93,13 +87,14 @@ theorem chen_above_parzen_quad_smooth_pure_grh'
     (hGRH : _root_.DirichletLNonvanishingRightOfHalf)
     (hSmoothEF : BuchstabSwitchingK2.CitedPremises.SmoothExplicitFormulaLiteraturePremise Φ X₀ 4 11)
     (hLemmas : BuchstabSwitchingK2.PureGRH.PureGRHQuadSieveLemmas Φ δ Φ_max X₀ 4 11
-      BuchstabSwitchingK2.PureGRH.pureGRHParzenQuadRayCert) :
+      BuchstabSwitchingK2.PureGRH.pureGRHParzenQuadRayCert)
+    (hδX : 1 < δ * ((10 ^ 316 : ℕ) : ℝ)) :
     ∀ N : ℕ, 10 ^ 316 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_parzen_quad_smooth_pure_grh
-      hGRH hSmoothEF hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hSmoothEF hLemmas hδX N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Literature-premise-free `polySplineKernel` 1-step variable-weight LP pure-GRH ray (`N ≥ 10^480`),
@@ -112,11 +107,11 @@ theorem chen_above_polySpline_varWeight_pure_grh'
       (1 / 25) (875 / 368) 1 688 84741000
       BuchstabSwitchingK2.PureGRH.pureGRHPolySplineVarWeightRayCert) :
     ∀ N : ℕ, 10 ^ 480 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_polySpline_varWeight_pure_grh
-      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Literature-premise-free `polySplineKernel` 2-step quadratic LP pure-GRH ray (`N ≥ 10^478`),
@@ -129,11 +124,11 @@ theorem chen_above_polySpline_quad_pure_grh'
       (1 / 25) (875 / 368) 1 688 84741000
       BuchstabSwitchingK2.PureGRH.pureGRHPolySplineQuadRayCert) :
     ∀ N : ℕ, 10 ^ 478 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_polySpline_quad_pure_grh
-      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Literature-premise-free `bochnerKernel` 1-step variable-weight LP pure-GRH ray (`N ≥ 10^303`),
@@ -146,11 +141,11 @@ theorem chen_above_bochner_varWeight_pure_grh'
       (1 / 50) (47 / 10) ((10 : ℝ) ^ (40 : ℕ)) (3 / 2) 95
       BuchstabSwitchingK2.PureGRH.pureGRHBochnerVarWeightRayCert) :
     ∀ N : ℕ, 10 ^ 303 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_bochner_varWeight_pure_grh
-      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Literature-premise-free `bochnerKernel` 2-step quadratic LP pure-GRH ray (`N ≥ 10^301`),
@@ -163,11 +158,11 @@ theorem chen_above_bochner_quad_pure_grh'
       (1 / 50) (47 / 10) ((10 : ℝ) ^ (40 : ℕ)) (3 / 2) 95
       BuchstabSwitchingK2.PureGRH.pureGRHBochnerQuadRayCert) :
     ∀ N : ℕ, 10 ^ 301 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_bochner_quad_pure_grh
-      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Literature-premise-free odd-squarefree `bochnerKernel` 1-step variable-weight LP pure-GRH ray
@@ -179,11 +174,11 @@ theorem chen_above_bochner_sqfree_varWeight_pure_grh'
       (1 / 50) (47 / 10) ((10 : ℝ) ^ (40 : ℕ)) (3 / 2) 95
       BuchstabSwitchingK2.PureGRH.pureGRHBochnerSqfreeVarWeightRayCert) :
     ∀ N : ℕ, 10 ^ 288 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_bochner_sqfree_varWeight_pure_grh
-      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 /-- Literature-premise-free odd-squarefree `bochnerKernel` 2-step quadratic LP pure-GRH ray
@@ -195,11 +190,11 @@ theorem chen_above_bochner_sqfree_quad_pure_grh'
       (1 / 50) (47 / 10) ((10 : ℝ) ^ (40 : ℕ)) (3 / 2) 95
       BuchstabSwitchingK2.PureGRH.pureGRHBochnerSqfreeQuadRayCert) :
     ∀ N : ℕ, 10 ^ 287 ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ m.primeFactorsList.length ≤ 2 := by
   intro N hN hEven
   rcases BuchstabSwitchingK2.PureGRH.chen_above_bochner_sqfree_quad_pure_grh
-      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm_pos, hpN, hm⟩
-  refine ⟨p, m, hp, hm_pos, hpN, ?_⟩
+      hGRH hLemmas N hN hEven with ⟨p, m, hp, hm1, hpN, hm⟩
+  refine ⟨p, m, hp, hm1, hpN, ?_⟩
   simpa [ArithmeticFunction.cardFactors_apply] using hm
 
 #print axioms allEvenPrimePlusAlmostPrime_agrees

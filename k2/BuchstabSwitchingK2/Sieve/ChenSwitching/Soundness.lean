@@ -215,4 +215,23 @@ theorem exists_prime_add_omegaMult_le_two_of_switching_pos (N z y : ℕ)
   have hpN : p < N := Finset.mem_range.mp hp'.1
   exact Nat.add_sub_cancel' (le_of_lt hpN)
 
+/-- Strictly `1 < switchingBalance1p2 N z y` yields a non-trivial Chen representation
+`p + m = N` with `p` prime, `1 < m` (excluding the trivial `m = 1`), and `omegaMult m ≤ 2`. -/
+theorem exists_prime_add_one_lt_omegaMult_le_two_of_switching_gt_one (N z y : ℕ)
+    (hz2 : 2 ≤ z) (hzy : z ≤ y) (hy3 : N ≤ y ^ 3)
+    (hgt : 1 < switchingBalance1p2 N z y) :
+    ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ omegaMult m ≤ 2 ∧ p + m = N := by
+  have hle := switchingBalance1p2_le_card_good N z y hz2 hzy hy3
+  have hcard_q : (1 : ℚ) < ((goodRepresentations2 N).card : ℚ) := lt_of_lt_of_le hgt hle
+  have hcard : 1 < (goodRepresentations2 N).card := by exact_mod_cast hcard_q
+  rcases Finset.one_lt_card.mp hcard with ⟨p₁, hp₁, p₂, hp₂, hne⟩
+  have pick : ∃ p ∈ goodRepresentations2 N, p ≠ N - 1 := by
+    by_cases h1 : p₁ = N - 1
+    · exact ⟨p₂, hp₂, fun h2 => hne (h1.trans h2.symm)⟩
+    · exact ⟨p₁, hp₁, h1⟩
+  rcases pick with ⟨p, hp, hpne⟩
+  have hp' := Finset.mem_filter.mp hp
+  have hpN : p < N := Finset.mem_range.mp hp'.1
+  exact ⟨p, N - p, hp'.2.1, by omega, hp'.2.2, Nat.add_sub_cancel' (le_of_lt hpN)⟩
+
 end BuchstabSwitchingK2

@@ -124,21 +124,21 @@ def SlabSieveEnclosurePremiseK2 : Prop :=
     ∀ c ∈ BuchstabSwitchingK2.allSlabs, ∀ N : ℕ,
       Even N → c.X_lo ≤ N → N < c.X_hi →
       ∃ scale : ℚ, 0 < scale ∧
-        (c.main_lb - c.err_ub) * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N c.z c.y
+        1 + (c.main_lb - c.err_ub) * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N c.z c.y
 
 def LowDecadeGapPremiseK2 : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ N : ℕ, Even N → 4 * 10 ^ 18 ≤ N → N < BuchstabSwitchingK2.asymptoticCert.X_LS →
       ∃ (z y : ℕ) (scale margin : ℚ),
         2 ≤ z ∧ z ≤ y ∧ N ≤ y ^ 3 ∧ 0 < margin ∧ 0 < scale ∧
-        margin * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
+        1 + margin * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
 
 def AsymptoticRayEnclosurePremiseK2 : Prop :=
   DirichletLNonvanishingRightOfHalf →
     ∀ N : ℕ, Even N → BuchstabSwitchingK2.asymptoticCert.X_LS ≤ N →
       ∃ (z y : ℕ) (scale : ℚ),
         2 ≤ z ∧ z ≤ y ∧ N ≤ y ^ 3 ∧ 0 < scale ∧
-        (BuchstabSwitchingK2.asymptoticCert.main_lb - BuchstabSwitchingK2.asymptoticCert.err_ub) *
+        1 + (BuchstabSwitchingK2.asymptoticCert.main_lb - BuchstabSwitchingK2.asymptoticCert.err_ub) *
           scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
 
 structure RayExternalPremisesK2 : Prop where
@@ -156,34 +156,31 @@ open scoped ArithmeticFunction.Omega
 def AllEvenPrimePlusAlmostPrime (K : ℕ) : Prop :=
   ∀ N : ℕ, 4 ≤ N → Even N → ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ Ω m ≤ K
 
-def AllEvenPrimePlusAlmostPrimeWeak (K : ℕ) : Prop :=
-  ∀ N : ℕ, 4 ≤ N → Even N → ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ Ω m ≤ K
-
 theorem even_eq_prime_add_omegaMult_le_two_above_ray
     (hGRH : External.DirichletLNonvanishingRightOfHalf)
     (hRayExt : External.AsymptoticRayEnclosurePremiseK2)
     (N : ℕ) (hEven : Even N) (hN : asymptoticCert.X_LS ≤ N) :
-    ∃ p m : ℕ, Nat.Prime p ∧ omegaMult m ≤ 2 ∧ p + m = N := by
+    ∃ p m : ℕ, Nat.Prime p ∧ 1 < m ∧ omegaMult m ≤ 2 ∧ p + m = N := by
   sorry
 
 theorem chen_above_ray_of_premises
     (hGRH : External.DirichletLNonvanishingRightOfHalf)
     (hRayExt : External.RayExternalPremisesK2) :
     ∀ N : ℕ, asymptoticCert.X_LS ≤ N → Even N →
-      ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ N = p + m ∧ Ω m ≤ 2 := by
+      ∃ p m : ℕ, p.Prime ∧ 1 < m ∧ N = p + m ∧ Ω m ≤ 2 := by
   sorry
 
 theorem even_eq_prime_add_omegaMult_le_two
     (hGRH : External.DirichletLNonvanishingRightOfHalf)
     (hExt : External.ExternalPremisesK2)
     (N : ℕ) (hEven : Even N) (hN : 4 ≤ N) :
-    ∃ p m : ℕ, Nat.Prime p ∧ omegaMult m ≤ 2 ∧ p + m = N := by
+    ∃ p m : ℕ, Nat.Prime p ∧ 1 < m ∧ omegaMult m ≤ 2 ∧ p + m = N := by
   sorry
 
 theorem all_even_one_plus_two_of_premises
     (hGRH : External.DirichletLNonvanishingRightOfHalf)
     (hExt : External.ExternalPremisesK2) :
-    AllEvenPrimePlusAlmostPrimeWeak 2 := by
+    AllEvenPrimePlusAlmostPrime 2 := by
   sorry
 
 end BuchstabSwitchingK2

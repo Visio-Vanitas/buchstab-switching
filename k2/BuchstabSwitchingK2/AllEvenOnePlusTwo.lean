@@ -27,7 +27,7 @@ theorem chen_above_4e18_pure_grh
     (FiniteSlabs.SwAuditChunks.switched_all18_bound_of_grh hGRH)
 
 /-- **Complete All-Even `1 + 2` Theorem (`N ≥ 4`)**:
-Every even `N ≥ 4` is `p + m` with `p` prime, `0 < m`, and `Ω m ≤ 2`, assuming only
+Every even `N ≥ 4` is `p + m` with `p` prime, `1 < m`, and `Ω m ≤ 2`, assuming only
 `External.DirichletLNonvanishingRightOfHalf` and `External.SmallEvenPremise`. -/
 theorem all_even_one_plus_two_pure_grh
     (hGRH : External.DirichletLNonvanishingRightOfHalf)

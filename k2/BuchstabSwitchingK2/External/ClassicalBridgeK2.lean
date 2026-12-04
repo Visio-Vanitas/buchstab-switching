@@ -35,7 +35,7 @@ def SlabListEnclosurePremiseK2 (slabs : List BuchstabSwitchingK2.SlabCert) : Pro
     ∀ c ∈ slabs, ∀ N : ℕ,
       Even N → c.X_lo ≤ N → N < c.X_hi →
       ∃ scale : ℚ, 0 < scale ∧
-        (c.main_lb - c.err_ub) * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N c.z c.y
+        1 + (c.main_lb - c.err_ub) * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N c.z c.y
 
 /-- Low-decade gap enclosure covering `[4 * 10^18, X_split)` before the certified
 fixed-`(z, y)` slab chain begins at `X_split`. -/
@@ -44,7 +44,7 @@ def LowRangeGapPremiseK2 (X_split : ℕ) : Prop :=
     ∀ N : ℕ, Even N → 4 * 10 ^ 18 ≤ N → N < X_split →
       ∃ (z y : ℕ) (scale margin : ℚ),
         2 ≤ z ∧ z ≤ y ∧ N ≤ y ^ 3 ∧ 0 < margin ∧ 0 < scale ∧
-        margin * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
+        1 + margin * scale ≤ BuchstabSwitchingK2.switchingBalance1p2 N z y
 
 /-- Discharges `LowDecadeGapPremiseK2` covering `[4 * 10^18, asymptoticCert.X_LS)` from:
 1. a low-range gap premise on `[4 * 10^18, X_split)`, and
@@ -128,18 +128,18 @@ theorem even_eq_prime_add_omegaMult_le_two_of_classical
     (hGRH : DirichletLNonvanishingRightOfHalf)
     (hCls : ClassicalBasicLemmasK2 consts X_split slabs)
     (N : ℕ) (hEven : Even N) (hN : 4 ≤ N) :
-    ∃ p m : ℕ, Nat.Prime p ∧ BuchstabSwitchingK2.omegaMult m ≤ 2 ∧ p + m = N :=
+    ∃ p m : ℕ, Nat.Prime p ∧ 1 < m ∧ BuchstabSwitchingK2.omegaMult m ≤ 2 ∧ p + m = N :=
   BuchstabSwitchingK2.even_eq_prime_add_omegaMult_le_two
     hGRH (externalPremisesK2_of_classical hCls) N hEven hN
 
-/-- Challenge-aligned phrasing (`AllEvenPrimePlusAlmostPrimeWeak 2`, legacy `0 < m`) directly from
+/-- Challenge-aligned phrasing (`AllEvenPrimePlusAlmostPrime 2`, with `1 < m`) directly from
 `DirichletLNonvanishingRightOfHalf` and `ClassicalBasicLemmasK2`. -/
 theorem all_even_one_plus_two_of_classical
     {consts : BuchstabSwitching.External.CertifiedConstants}
     {X_split : ℕ} {slabs : List BuchstabSwitchingK2.SlabCert}
     (hGRH : DirichletLNonvanishingRightOfHalf)
     (hCls : ClassicalBasicLemmasK2 consts X_split slabs) :
-    BuchstabSwitchingK2.AllEvenPrimePlusAlmostPrimeWeak 2 :=
+    BuchstabSwitchingK2.AllEvenPrimePlusAlmostPrime 2 :=
   BuchstabSwitchingK2.all_even_one_plus_two_of_premises
     hGRH (externalPremisesK2_of_classical hCls)
 
