@@ -391,7 +391,7 @@ theorem ordinary_all18_hyp
     List.all_eq_true.mp (List.all_eq_true.mp ordRange_all18 ch hch) c hc
   have hord : OrdCellCertOK sharedGridsExt ch.dpTab sharedTreeMaxLogTab.get c :=
     ordAll18_valid ch hch c hc
-  rcases hord with ⟨grid, cap, gr, hfg, h2z, hloCap, hordCap, hgr, hdp, hscal, hpr_cnt, htc⟩
+  rcases hord with ⟨grid, cap, gr, cr, hfg, h2z, hloCap, hordCap, hgr, hcr, hdp, hscal, hpr_cnt, htc⟩
   -- Unpack `checkCellGlobalProps`
   unfold checkCellGlobalProps at hgp
   simp only [Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true',
@@ -584,10 +584,10 @@ theorem ordinary_all18_hyp
     · rw [checkCellPrunedRows_of_noPruned noPruned_ch18 _ _ c _ (countPrimesFromBins18 c.stepInv c.zBin)]; exact hpr_tml
   -- Assemble `build_primeGridHyp` + `build_progressionBoundHyp`!
   refine ⟨grid, hfg,
-    build_primeGridHyp heven hstep_eq hgrid_valid hmaxBin hmaxBin14 h2z hloCap hbins18_c hgr
+    build_primeGridHyp heven hstep_eq hgrid_valid hmaxBin hmaxBin14 h2z hloCap hbins18_c hgr hcr
       hTreeTab treeMetaTab_bound hdp hscal hpruned,
     ⟨build_progressionBoundHyp hGRH heven hstep_eq hgrid_valid hmaxBin hmaxBin14 hZ1 h2z hloCap
-      hbins18_c hgr ha42R haN hNb hloCapR hordCapR htreeCap_le hlm2_fold hfold_cfg
+      hbins18_c hgr hcr ha42R haN hNb hloCapR hordCapR htreeCap_le hlm2_fold hfold_cfg
       hquadBins hbetaTab hTreeTab treeMetaTab_bound hdp hscal hpruned⟩⟩
 
 /-! ## 6. Complete `[4 * 10^18, 10^1600]` Slab Theorem Parameterized by Switched Bound -/

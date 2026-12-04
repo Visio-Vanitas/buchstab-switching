@@ -3,12 +3,11 @@ import BuchstabSwitchingK2.FiniteSlabs.OrdDpFast
 import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.StepHelpers
 import BuchstabSwitchingK2.FiniteSlabs.Certs.Chunk16
 import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.PGT4
-import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.TrajT4_C_Ch1
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.PCT4
 import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.PGT2
-import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.TrajT2_C_Ch2
-import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.TrajT2_C_Ch3
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.PCT2
 import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.PGT1Lo
-import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.TrajT1Lo_C_Ch3
+import BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.PCT1Lo
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -193,513 +192,513 @@ theorem rem_85_nil : rem_85 = [] := by decide +kernel
 
 def keys_0 : List (Nat × Nat) := [(109, 172)]
 theorem cov_0 : sl_0.all (fun c => keys_0.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_0 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_0 109 PGT4.P_109 TrajT4.c_109 keys_0 = true := by decide +kernel
+theorem sw_0 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_0 109 PGT4.P_109 PCT4.P_109 keys_0 = true := by decide +kernel
 theorem ok_0 : ∀ c ∈ sl_0, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 109 PGT4.P_109 TrajT4.c_109 keys_0 PGT4.ok_109 TrajT4.c_109_eq sw_0 c hc (List.all_eq_true.mp cov_0 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 109 PGT4.P_109 PCT4.P_109 keys_0 PGT4.ok_109 PCT4.ok_109 sw_0 c hc (List.all_eq_true.mp cov_0 c hc)
 
 def keys_1 : List (Nat × Nat) := [(110, 173)]
 theorem cov_1 : sl_1.all (fun c => keys_1.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_1 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_1 110 PGT4.P_110 TrajT4.c_110 keys_1 = true := by decide +kernel
+theorem sw_1 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_1 110 PGT4.P_110 PCT4.P_110 keys_1 = true := by decide +kernel
 theorem ok_1 : ∀ c ∈ sl_1, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 110 PGT4.P_110 TrajT4.c_110 keys_1 PGT4.ok_110 TrajT4.c_110_eq sw_1 c hc (List.all_eq_true.mp cov_1 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 110 PGT4.P_110 PCT4.P_110 keys_1 PGT4.ok_110 PCT4.ok_110 sw_1 c hc (List.all_eq_true.mp cov_1 c hc)
 
 def keys_2 : List (Nat × Nat) := [(111, 174)]
 theorem cov_2 : sl_2.all (fun c => keys_2.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_2 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_2 111 PGT4.P_111 TrajT4.c_111 keys_2 = true := by decide +kernel
+theorem sw_2 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_2 111 PGT4.P_111 PCT4.P_111 keys_2 = true := by decide +kernel
 theorem ok_2 : ∀ c ∈ sl_2, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 111 PGT4.P_111 TrajT4.c_111 keys_2 PGT4.ok_111 TrajT4.c_111_eq sw_2 c hc (List.all_eq_true.mp cov_2 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 111 PGT4.P_111 PCT4.P_111 keys_2 PGT4.ok_111 PCT4.ok_111 sw_2 c hc (List.all_eq_true.mp cov_2 c hc)
 
 def keys_3 : List (Nat × Nat) := [(112, 175)]
 theorem cov_3 : sl_3.all (fun c => keys_3.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_3 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_3 112 PGT4.P_112 TrajT4.c_112 keys_3 = true := by decide +kernel
+theorem sw_3 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_3 112 PGT4.P_112 PCT4.P_112 keys_3 = true := by decide +kernel
 theorem ok_3 : ∀ c ∈ sl_3, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 112 PGT4.P_112 TrajT4.c_112 keys_3 PGT4.ok_112 TrajT4.c_112_eq sw_3 c hc (List.all_eq_true.mp cov_3 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 112 PGT4.P_112 PCT4.P_112 keys_3 PGT4.ok_112 PCT4.ok_112 sw_3 c hc (List.all_eq_true.mp cov_3 c hc)
 
 def keys_4 : List (Nat × Nat) := [(113, 176)]
 theorem cov_4 : sl_4.all (fun c => keys_4.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_4 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_4 113 PGT4.P_113 TrajT4.c_113 keys_4 = true := by decide +kernel
+theorem sw_4 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_4 113 PGT4.P_113 PCT4.P_113 keys_4 = true := by decide +kernel
 theorem ok_4 : ∀ c ∈ sl_4, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 113 PGT4.P_113 TrajT4.c_113 keys_4 PGT4.ok_113 TrajT4.c_113_eq sw_4 c hc (List.all_eq_true.mp cov_4 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 113 PGT4.P_113 PCT4.P_113 keys_4 PGT4.ok_113 PCT4.ok_113 sw_4 c hc (List.all_eq_true.mp cov_4 c hc)
 
 def keys_5 : List (Nat × Nat) := [(114, 177)]
 theorem cov_5 : sl_5.all (fun c => keys_5.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_5 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_5 114 PGT4.P_114 TrajT4.c_114 keys_5 = true := by decide +kernel
+theorem sw_5 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_5 114 PGT4.P_114 PCT4.P_114 keys_5 = true := by decide +kernel
 theorem ok_5 : ∀ c ∈ sl_5, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 114 PGT4.P_114 TrajT4.c_114 keys_5 PGT4.ok_114 TrajT4.c_114_eq sw_5 c hc (List.all_eq_true.mp cov_5 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 114 PGT4.P_114 PCT4.P_114 keys_5 PGT4.ok_114 PCT4.ok_114 sw_5 c hc (List.all_eq_true.mp cov_5 c hc)
 
 def keys_6 : List (Nat × Nat) := [(115, 178)]
 theorem cov_6 : sl_6.all (fun c => keys_6.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_6 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_6 115 PGT4.P_115 TrajT4.c_115 keys_6 = true := by decide +kernel
+theorem sw_6 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_6 115 PGT4.P_115 PCT4.P_115 keys_6 = true := by decide +kernel
 theorem ok_6 : ∀ c ∈ sl_6, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 115 PGT4.P_115 TrajT4.c_115 keys_6 PGT4.ok_115 TrajT4.c_115_eq sw_6 c hc (List.all_eq_true.mp cov_6 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 115 PGT4.P_115 PCT4.P_115 keys_6 PGT4.ok_115 PCT4.ok_115 sw_6 c hc (List.all_eq_true.mp cov_6 c hc)
 
 def keys_7 : List (Nat × Nat) := [(116, 179)]
 theorem cov_7 : sl_7.all (fun c => keys_7.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_7 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_7 116 PGT4.P_116 TrajT4.c_116 keys_7 = true := by decide +kernel
+theorem sw_7 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_7 116 PGT4.P_116 PCT4.P_116 keys_7 = true := by decide +kernel
 theorem ok_7 : ∀ c ∈ sl_7, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 116 PGT4.P_116 TrajT4.c_116 keys_7 PGT4.ok_116 TrajT4.c_116_eq sw_7 c hc (List.all_eq_true.mp cov_7 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 116 PGT4.P_116 PCT4.P_116 keys_7 PGT4.ok_116 PCT4.ok_116 sw_7 c hc (List.all_eq_true.mp cov_7 c hc)
 
 def keys_8 : List (Nat × Nat) := [(117, 180)]
 theorem cov_8 : sl_8.all (fun c => keys_8.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_8 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_8 117 PGT4.P_117 TrajT4.c_117 keys_8 = true := by decide +kernel
+theorem sw_8 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_8 117 PGT4.P_117 PCT4.P_117 keys_8 = true := by decide +kernel
 theorem ok_8 : ∀ c ∈ sl_8, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 117 PGT4.P_117 TrajT4.c_117 keys_8 PGT4.ok_117 TrajT4.c_117_eq sw_8 c hc (List.all_eq_true.mp cov_8 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 117 PGT4.P_117 PCT4.P_117 keys_8 PGT4.ok_117 PCT4.ok_117 sw_8 c hc (List.all_eq_true.mp cov_8 c hc)
 
 def keys_9 : List (Nat × Nat) := [(118, 181)]
 theorem cov_9 : sl_9.all (fun c => keys_9.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_9 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_9 118 PGT4.P_118 TrajT4.c_118 keys_9 = true := by decide +kernel
+theorem sw_9 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_9 118 PGT4.P_118 PCT4.P_118 keys_9 = true := by decide +kernel
 theorem ok_9 : ∀ c ∈ sl_9, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 118 PGT4.P_118 TrajT4.c_118 keys_9 PGT4.ok_118 TrajT4.c_118_eq sw_9 c hc (List.all_eq_true.mp cov_9 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 118 PGT4.P_118 PCT4.P_118 keys_9 PGT4.ok_118 PCT4.ok_118 sw_9 c hc (List.all_eq_true.mp cov_9 c hc)
 
 def keys_10 : List (Nat × Nat) := [(119, 182)]
 theorem cov_10 : sl_10.all (fun c => keys_10.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_10 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_10 119 PGT4.P_119 TrajT4.c_119 keys_10 = true := by decide +kernel
+theorem sw_10 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_10 119 PGT4.P_119 PCT4.P_119 keys_10 = true := by decide +kernel
 theorem ok_10 : ∀ c ∈ sl_10, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 119 PGT4.P_119 TrajT4.c_119 keys_10 PGT4.ok_119 TrajT4.c_119_eq sw_10 c hc (List.all_eq_true.mp cov_10 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 119 PGT4.P_119 PCT4.P_119 keys_10 PGT4.ok_119 PCT4.ok_119 sw_10 c hc (List.all_eq_true.mp cov_10 c hc)
 
 def keys_11 : List (Nat × Nat) := [(120, 183)]
 theorem cov_11 : sl_11.all (fun c => keys_11.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_11 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_11 120 PGT4.P_120 TrajT4.c_120 keys_11 = true := by decide +kernel
+theorem sw_11 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_11 120 PGT4.P_120 PCT4.P_120 keys_11 = true := by decide +kernel
 theorem ok_11 : ∀ c ∈ sl_11, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 120 PGT4.P_120 TrajT4.c_120 keys_11 PGT4.ok_120 TrajT4.c_120_eq sw_11 c hc (List.all_eq_true.mp cov_11 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 120 PGT4.P_120 PCT4.P_120 keys_11 PGT4.ok_120 PCT4.ok_120 sw_11 c hc (List.all_eq_true.mp cov_11 c hc)
 
 def keys_12 : List (Nat × Nat) := [(122, 184)]
 theorem cov_12 : sl_12.all (fun c => keys_12.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_12 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_12 122 PGT4.P_122 TrajT4.c_122 keys_12 = true := by decide +kernel
+theorem sw_12 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_12 122 PGT4.P_122 PCT4.P_122 keys_12 = true := by decide +kernel
 theorem ok_12 : ∀ c ∈ sl_12, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 122 PGT4.P_122 TrajT4.c_122 keys_12 PGT4.ok_122 TrajT4.c_122_eq sw_12 c hc (List.all_eq_true.mp cov_12 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 122 PGT4.P_122 PCT4.P_122 keys_12 PGT4.ok_122 PCT4.ok_122 sw_12 c hc (List.all_eq_true.mp cov_12 c hc)
 
 def keys_13 : List (Nat × Nat) := [(124, 185)]
 theorem cov_13 : sl_13.all (fun c => keys_13.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_13 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_13 124 PGT4.P_124 TrajT4.c_124 keys_13 = true := by decide +kernel
+theorem sw_13 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_13 124 PGT4.P_124 PCT4.P_124 keys_13 = true := by decide +kernel
 theorem ok_13 : ∀ c ∈ sl_13, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 124 PGT4.P_124 TrajT4.c_124 keys_13 PGT4.ok_124 TrajT4.c_124_eq sw_13 c hc (List.all_eq_true.mp cov_13 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 124 PGT4.P_124 PCT4.P_124 keys_13 PGT4.ok_124 PCT4.ok_124 sw_13 c hc (List.all_eq_true.mp cov_13 c hc)
 
 def keys_14 : List (Nat × Nat) := [(126, 186)]
 theorem cov_14 : sl_14.all (fun c => keys_14.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_14 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_14 126 PGT4.P_126 TrajT4.c_126 keys_14 = true := by decide +kernel
+theorem sw_14 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_14 126 PGT4.P_126 PCT4.P_126 keys_14 = true := by decide +kernel
 theorem ok_14 : ∀ c ∈ sl_14, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 126 PGT4.P_126 TrajT4.c_126 keys_14 PGT4.ok_126 TrajT4.c_126_eq sw_14 c hc (List.all_eq_true.mp cov_14 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 126 PGT4.P_126 PCT4.P_126 keys_14 PGT4.ok_126 PCT4.ok_126 sw_14 c hc (List.all_eq_true.mp cov_14 c hc)
 
 def keys_15 : List (Nat × Nat) := [(128, 187)]
 theorem cov_15 : sl_15.all (fun c => keys_15.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_15 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_15 128 PGT4.P_128 TrajT4.c_128 keys_15 = true := by decide +kernel
+theorem sw_15 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_15 128 PGT4.P_128 PCT4.P_128 keys_15 = true := by decide +kernel
 theorem ok_15 : ∀ c ∈ sl_15, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 128 PGT4.P_128 TrajT4.c_128 keys_15 PGT4.ok_128 TrajT4.c_128_eq sw_15 c hc (List.all_eq_true.mp cov_15 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 128 PGT4.P_128 PCT4.P_128 keys_15 PGT4.ok_128 PCT4.ok_128 sw_15 c hc (List.all_eq_true.mp cov_15 c hc)
 
 def keys_16 : List (Nat × Nat) := [(130, 188)]
 theorem cov_16 : sl_16.all (fun c => keys_16.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_16 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_16 130 PGT4.P_130 TrajT4.c_130 keys_16 = true := by decide +kernel
+theorem sw_16 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_16 130 PGT4.P_130 PCT4.P_130 keys_16 = true := by decide +kernel
 theorem ok_16 : ∀ c ∈ sl_16, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 130 PGT4.P_130 TrajT4.c_130 keys_16 PGT4.ok_130 TrajT4.c_130_eq sw_16 c hc (List.all_eq_true.mp cov_16 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 130 PGT4.P_130 PCT4.P_130 keys_16 PGT4.ok_130 PCT4.ok_130 sw_16 c hc (List.all_eq_true.mp cov_16 c hc)
 
 def keys_17 : List (Nat × Nat) := [(132, 189)]
 theorem cov_17 : sl_17.all (fun c => keys_17.any (fun k => cellMatchesKey 4 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_17 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 4 745 WeightMode.linear sl_17 132 PGT4.P_132 TrajT4.c_132 keys_17 = true := by decide +kernel
+theorem sw_17 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid4 chunk16.dpTab 216 746 96 108 PGT4.bins 480 0 256 1 1 PCT4.bins 4 745 WeightMode.linear sl_17 132 PGT4.P_132 PCT4.P_132 keys_17 = true := by decide +kernel
 theorem ok_17 : ∀ c ∈ sl_17, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) noPruned_ch16 132 PGT4.P_132 TrajT4.c_132 keys_17 PGT4.ok_132 TrajT4.c_132_eq sw_17 c hc (List.all_eq_true.mp cov_17 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT4.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT4.bins_ok (by decide) noPruned_ch16 132 PGT4.P_132 PCT4.P_132 keys_17 PGT4.ok_132 PCT4.ok_132 sw_17 c hc (List.all_eq_true.mp cov_17 c hc)
 
 def keys_18 : List (Nat × Nat) := [(67, 190)]
 theorem cov_18 : sl_18.all (fun c => keys_18.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_18 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_18 67 PGT2.P_67 TrajT2.c_67 keys_18 = true := by decide +kernel
+theorem sw_18 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_18 67 PGT2.P_67 PCT2.P_67 keys_18 = true := by decide +kernel
 theorem ok_18 : ∀ c ∈ sl_18, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 67 PGT2.P_67 TrajT2.c_67 keys_18 PGT2.ok_67 TrajT2.c_67_eq sw_18 c hc (List.all_eq_true.mp cov_18 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 67 PGT2.P_67 PCT2.P_67 keys_18 PGT2.ok_67 PCT2.ok_67 sw_18 c hc (List.all_eq_true.mp cov_18 c hc)
 
 def keys_19 : List (Nat × Nat) := [(68, 191)]
 theorem cov_19 : sl_19.all (fun c => keys_19.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_19 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_19 68 PGT2.P_68 TrajT2.c_68 keys_19 = true := by decide +kernel
+theorem sw_19 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_19 68 PGT2.P_68 PCT2.P_68 keys_19 = true := by decide +kernel
 theorem ok_19 : ∀ c ∈ sl_19, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 68 PGT2.P_68 TrajT2.c_68 keys_19 PGT2.ok_68 TrajT2.c_68_eq sw_19 c hc (List.all_eq_true.mp cov_19 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 68 PGT2.P_68 PCT2.P_68 keys_19 PGT2.ok_68 PCT2.ok_68 sw_19 c hc (List.all_eq_true.mp cov_19 c hc)
 
 def keys_20 : List (Nat × Nat) := [(69, 192)]
 theorem cov_20 : sl_20.all (fun c => keys_20.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_20 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_20 69 PGT2.P_69 TrajT2.c_69 keys_20 = true := by decide +kernel
+theorem sw_20 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_20 69 PGT2.P_69 PCT2.P_69 keys_20 = true := by decide +kernel
 theorem ok_20 : ∀ c ∈ sl_20, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 69 PGT2.P_69 TrajT2.c_69 keys_20 PGT2.ok_69 TrajT2.c_69_eq sw_20 c hc (List.all_eq_true.mp cov_20 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 69 PGT2.P_69 PCT2.P_69 keys_20 PGT2.ok_69 PCT2.ok_69 sw_20 c hc (List.all_eq_true.mp cov_20 c hc)
 
 def keys_21 : List (Nat × Nat) := [(70, 193)]
 theorem cov_21 : sl_21.all (fun c => keys_21.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_21 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_21 70 PGT2.P_70 TrajT2.c_70 keys_21 = true := by decide +kernel
+theorem sw_21 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_21 70 PGT2.P_70 PCT2.P_70 keys_21 = true := by decide +kernel
 theorem ok_21 : ∀ c ∈ sl_21, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 70 PGT2.P_70 TrajT2.c_70 keys_21 PGT2.ok_70 TrajT2.c_70_eq sw_21 c hc (List.all_eq_true.mp cov_21 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 70 PGT2.P_70 PCT2.P_70 keys_21 PGT2.ok_70 PCT2.ok_70 sw_21 c hc (List.all_eq_true.mp cov_21 c hc)
 
 def keys_22 : List (Nat × Nat) := [(71, 194)]
 theorem cov_22 : sl_22.all (fun c => keys_22.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_22 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_22 71 PGT2.P_71 TrajT2.c_71 keys_22 = true := by decide +kernel
+theorem sw_22 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_22 71 PGT2.P_71 PCT2.P_71 keys_22 = true := by decide +kernel
 theorem ok_22 : ∀ c ∈ sl_22, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 71 PGT2.P_71 TrajT2.c_71 keys_22 PGT2.ok_71 TrajT2.c_71_eq sw_22 c hc (List.all_eq_true.mp cov_22 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 71 PGT2.P_71 PCT2.P_71 keys_22 PGT2.ok_71 PCT2.ok_71 sw_22 c hc (List.all_eq_true.mp cov_22 c hc)
 
 def keys_23 : List (Nat × Nat) := [(72, 195)]
 theorem cov_23 : sl_23.all (fun c => keys_23.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_23 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_23 72 PGT2.P_72 TrajT2.c_72 keys_23 = true := by decide +kernel
+theorem sw_23 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_23 72 PGT2.P_72 PCT2.P_72 keys_23 = true := by decide +kernel
 theorem ok_23 : ∀ c ∈ sl_23, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 72 PGT2.P_72 TrajT2.c_72 keys_23 PGT2.ok_72 TrajT2.c_72_eq sw_23 c hc (List.all_eq_true.mp cov_23 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 72 PGT2.P_72 PCT2.P_72 keys_23 PGT2.ok_72 PCT2.ok_72 sw_23 c hc (List.all_eq_true.mp cov_23 c hc)
 
 def keys_24 : List (Nat × Nat) := [(73, 196)]
 theorem cov_24 : sl_24.all (fun c => keys_24.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_24 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_24 73 PGT2.P_73 TrajT2.c_73 keys_24 = true := by decide +kernel
+theorem sw_24 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_24 73 PGT2.P_73 PCT2.P_73 keys_24 = true := by decide +kernel
 theorem ok_24 : ∀ c ∈ sl_24, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 73 PGT2.P_73 TrajT2.c_73 keys_24 PGT2.ok_73 TrajT2.c_73_eq sw_24 c hc (List.all_eq_true.mp cov_24 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 73 PGT2.P_73 PCT2.P_73 keys_24 PGT2.ok_73 PCT2.ok_73 sw_24 c hc (List.all_eq_true.mp cov_24 c hc)
 
 def keys_25 : List (Nat × Nat) := [(74, 197)]
 theorem cov_25 : sl_25.all (fun c => keys_25.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_25 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_25 74 PGT2.P_74 TrajT2.c_74 keys_25 = true := by decide +kernel
+theorem sw_25 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_25 74 PGT2.P_74 PCT2.P_74 keys_25 = true := by decide +kernel
 theorem ok_25 : ∀ c ∈ sl_25, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 74 PGT2.P_74 TrajT2.c_74 keys_25 PGT2.ok_74 TrajT2.c_74_eq sw_25 c hc (List.all_eq_true.mp cov_25 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 74 PGT2.P_74 PCT2.P_74 keys_25 PGT2.ok_74 PCT2.ok_74 sw_25 c hc (List.all_eq_true.mp cov_25 c hc)
 
 def keys_26 : List (Nat × Nat) := [(75, 198)]
 theorem cov_26 : sl_26.all (fun c => keys_26.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_26 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_26 75 PGT2.P_75 TrajT2.c_75 keys_26 = true := by decide +kernel
+theorem sw_26 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_26 75 PGT2.P_75 PCT2.P_75 keys_26 = true := by decide +kernel
 theorem ok_26 : ∀ c ∈ sl_26, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 75 PGT2.P_75 TrajT2.c_75 keys_26 PGT2.ok_75 TrajT2.c_75_eq sw_26 c hc (List.all_eq_true.mp cov_26 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 75 PGT2.P_75 PCT2.P_75 keys_26 PGT2.ok_75 PCT2.ok_75 sw_26 c hc (List.all_eq_true.mp cov_26 c hc)
 
 def keys_27 : List (Nat × Nat) := [(76, 199)]
 theorem cov_27 : sl_27.all (fun c => keys_27.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_27 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_27 76 PGT2.P_76 TrajT2.c_76 keys_27 = true := by decide +kernel
+theorem sw_27 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_27 76 PGT2.P_76 PCT2.P_76 keys_27 = true := by decide +kernel
 theorem ok_27 : ∀ c ∈ sl_27, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 76 PGT2.P_76 TrajT2.c_76 keys_27 PGT2.ok_76 TrajT2.c_76_eq sw_27 c hc (List.all_eq_true.mp cov_27 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 76 PGT2.P_76 PCT2.P_76 keys_27 PGT2.ok_76 PCT2.ok_76 sw_27 c hc (List.all_eq_true.mp cov_27 c hc)
 
 def keys_28 : List (Nat × Nat) := [(77, 200)]
 theorem cov_28 : sl_28.all (fun c => keys_28.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_28 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_28 77 PGT2.P_77 TrajT2.c_77 keys_28 = true := by decide +kernel
+theorem sw_28 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_28 77 PGT2.P_77 PCT2.P_77 keys_28 = true := by decide +kernel
 theorem ok_28 : ∀ c ∈ sl_28, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 77 PGT2.P_77 TrajT2.c_77 keys_28 PGT2.ok_77 TrajT2.c_77_eq sw_28 c hc (List.all_eq_true.mp cov_28 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 77 PGT2.P_77 PCT2.P_77 keys_28 PGT2.ok_77 PCT2.ok_77 sw_28 c hc (List.all_eq_true.mp cov_28 c hc)
 
 def keys_29 : List (Nat × Nat) := [(78, 201)]
 theorem cov_29 : sl_29.all (fun c => keys_29.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_29 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_29 78 PGT2.P_78 TrajT2.c_78 keys_29 = true := by decide +kernel
+theorem sw_29 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_29 78 PGT2.P_78 PCT2.P_78 keys_29 = true := by decide +kernel
 theorem ok_29 : ∀ c ∈ sl_29, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 78 PGT2.P_78 TrajT2.c_78 keys_29 PGT2.ok_78 TrajT2.c_78_eq sw_29 c hc (List.all_eq_true.mp cov_29 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 78 PGT2.P_78 PCT2.P_78 keys_29 PGT2.ok_78 PCT2.ok_78 sw_29 c hc (List.all_eq_true.mp cov_29 c hc)
 
 def keys_30 : List (Nat × Nat) := [(79, 202)]
 theorem cov_30 : sl_30.all (fun c => keys_30.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_30 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_30 79 PGT2.P_79 TrajT2.c_79 keys_30 = true := by decide +kernel
+theorem sw_30 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_30 79 PGT2.P_79 PCT2.P_79 keys_30 = true := by decide +kernel
 theorem ok_30 : ∀ c ∈ sl_30, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 79 PGT2.P_79 TrajT2.c_79 keys_30 PGT2.ok_79 TrajT2.c_79_eq sw_30 c hc (List.all_eq_true.mp cov_30 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 79 PGT2.P_79 PCT2.P_79 keys_30 PGT2.ok_79 PCT2.ok_79 sw_30 c hc (List.all_eq_true.mp cov_30 c hc)
 
 def keys_31 : List (Nat × Nat) := [(80, 203)]
 theorem cov_31 : sl_31.all (fun c => keys_31.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_31 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_31 80 PGT2.P_80 TrajT2.c_80 keys_31 = true := by decide +kernel
+theorem sw_31 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_31 80 PGT2.P_80 PCT2.P_80 keys_31 = true := by decide +kernel
 theorem ok_31 : ∀ c ∈ sl_31, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 80 PGT2.P_80 TrajT2.c_80 keys_31 PGT2.ok_80 TrajT2.c_80_eq sw_31 c hc (List.all_eq_true.mp cov_31 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 80 PGT2.P_80 PCT2.P_80 keys_31 PGT2.ok_80 PCT2.ok_80 sw_31 c hc (List.all_eq_true.mp cov_31 c hc)
 
 def keys_32 : List (Nat × Nat) := [(81, 204)]
 theorem cov_32 : sl_32.all (fun c => keys_32.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_32 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_32 81 PGT2.P_81 TrajT2.c_81 keys_32 = true := by decide +kernel
+theorem sw_32 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_32 81 PGT2.P_81 PCT2.P_81 keys_32 = true := by decide +kernel
 theorem ok_32 : ∀ c ∈ sl_32, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 81 PGT2.P_81 TrajT2.c_81 keys_32 PGT2.ok_81 TrajT2.c_81_eq sw_32 c hc (List.all_eq_true.mp cov_32 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 81 PGT2.P_81 PCT2.P_81 keys_32 PGT2.ok_81 PCT2.ok_81 sw_32 c hc (List.all_eq_true.mp cov_32 c hc)
 
 def keys_33 : List (Nat × Nat) := [(82, 205)]
 theorem cov_33 : sl_33.all (fun c => keys_33.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_33 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_33 82 PGT2.P_82 TrajT2.c_82 keys_33 = true := by decide +kernel
+theorem sw_33 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_33 82 PGT2.P_82 PCT2.P_82 keys_33 = true := by decide +kernel
 theorem ok_33 : ∀ c ∈ sl_33, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 82 PGT2.P_82 TrajT2.c_82 keys_33 PGT2.ok_82 TrajT2.c_82_eq sw_33 c hc (List.all_eq_true.mp cov_33 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 82 PGT2.P_82 PCT2.P_82 keys_33 PGT2.ok_82 PCT2.ok_82 sw_33 c hc (List.all_eq_true.mp cov_33 c hc)
 
 def keys_34 : List (Nat × Nat) := [(84, 206)]
 theorem cov_34 : sl_34.all (fun c => keys_34.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_34 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_34 84 PGT2.P_84 TrajT2.c_84 keys_34 = true := by decide +kernel
+theorem sw_34 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_34 84 PGT2.P_84 PCT2.P_84 keys_34 = true := by decide +kernel
 theorem ok_34 : ∀ c ∈ sl_34, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 84 PGT2.P_84 TrajT2.c_84 keys_34 PGT2.ok_84 TrajT2.c_84_eq sw_34 c hc (List.all_eq_true.mp cov_34 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 84 PGT2.P_84 PCT2.P_84 keys_34 PGT2.ok_84 PCT2.ok_84 sw_34 c hc (List.all_eq_true.mp cov_34 c hc)
 
 def keys_35 : List (Nat × Nat) := [(85, 207)]
 theorem cov_35 : sl_35.all (fun c => keys_35.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_35 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_35 85 PGT2.P_85 TrajT2.c_85 keys_35 = true := by decide +kernel
+theorem sw_35 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_35 85 PGT2.P_85 PCT2.P_85 keys_35 = true := by decide +kernel
 theorem ok_35 : ∀ c ∈ sl_35, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 85 PGT2.P_85 TrajT2.c_85 keys_35 PGT2.ok_85 TrajT2.c_85_eq sw_35 c hc (List.all_eq_true.mp cov_35 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 85 PGT2.P_85 PCT2.P_85 keys_35 PGT2.ok_85 PCT2.ok_85 sw_35 c hc (List.all_eq_true.mp cov_35 c hc)
 
 def keys_36 : List (Nat × Nat) := [(87, 208)]
 theorem cov_36 : sl_36.all (fun c => keys_36.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_36 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_36 87 PGT2.P_87 TrajT2.c_87 keys_36 = true := by decide +kernel
+theorem sw_36 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_36 87 PGT2.P_87 PCT2.P_87 keys_36 = true := by decide +kernel
 theorem ok_36 : ∀ c ∈ sl_36, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 87 PGT2.P_87 TrajT2.c_87 keys_36 PGT2.ok_87 TrajT2.c_87_eq sw_36 c hc (List.all_eq_true.mp cov_36 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 87 PGT2.P_87 PCT2.P_87 keys_36 PGT2.ok_87 PCT2.ok_87 sw_36 c hc (List.all_eq_true.mp cov_36 c hc)
 
 def keys_37 : List (Nat × Nat) := [(88, 209)]
 theorem cov_37 : sl_37.all (fun c => keys_37.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_37 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_37 88 PGT2.P_88 TrajT2.c_88 keys_37 = true := by decide +kernel
+theorem sw_37 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_37 88 PGT2.P_88 PCT2.P_88 keys_37 = true := by decide +kernel
 theorem ok_37 : ∀ c ∈ sl_37, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 88 PGT2.P_88 TrajT2.c_88 keys_37 PGT2.ok_88 TrajT2.c_88_eq sw_37 c hc (List.all_eq_true.mp cov_37 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 88 PGT2.P_88 PCT2.P_88 keys_37 PGT2.ok_88 PCT2.ok_88 sw_37 c hc (List.all_eq_true.mp cov_37 c hc)
 
 def keys_38 : List (Nat × Nat) := [(90, 210)]
 theorem cov_38 : sl_38.all (fun c => keys_38.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_38 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_38 90 PGT2.P_90 TrajT2.c_90 keys_38 = true := by decide +kernel
+theorem sw_38 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_38 90 PGT2.P_90 PCT2.P_90 keys_38 = true := by decide +kernel
 theorem ok_38 : ∀ c ∈ sl_38, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 90 PGT2.P_90 TrajT2.c_90 keys_38 PGT2.ok_90 TrajT2.c_90_eq sw_38 c hc (List.all_eq_true.mp cov_38 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 90 PGT2.P_90 PCT2.P_90 keys_38 PGT2.ok_90 PCT2.ok_90 sw_38 c hc (List.all_eq_true.mp cov_38 c hc)
 
 def keys_39 : List (Nat × Nat) := [(91, 211)]
 theorem cov_39 : sl_39.all (fun c => keys_39.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_39 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_39 91 PGT2.P_91 TrajT2.c_91 keys_39 = true := by decide +kernel
+theorem sw_39 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_39 91 PGT2.P_91 PCT2.P_91 keys_39 = true := by decide +kernel
 theorem ok_39 : ∀ c ∈ sl_39, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 91 PGT2.P_91 TrajT2.c_91 keys_39 PGT2.ok_91 TrajT2.c_91_eq sw_39 c hc (List.all_eq_true.mp cov_39 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 91 PGT2.P_91 PCT2.P_91 keys_39 PGT2.ok_91 PCT2.ok_91 sw_39 c hc (List.all_eq_true.mp cov_39 c hc)
 
 def keys_40 : List (Nat × Nat) := [(93, 212)]
 theorem cov_40 : sl_40.all (fun c => keys_40.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_40 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_40 93 PGT2.P_93 TrajT2.c_93 keys_40 = true := by decide +kernel
+theorem sw_40 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_40 93 PGT2.P_93 PCT2.P_93 keys_40 = true := by decide +kernel
 theorem ok_40 : ∀ c ∈ sl_40, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 93 PGT2.P_93 TrajT2.c_93 keys_40 PGT2.ok_93 TrajT2.c_93_eq sw_40 c hc (List.all_eq_true.mp cov_40 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 93 PGT2.P_93 PCT2.P_93 keys_40 PGT2.ok_93 PCT2.ok_93 sw_40 c hc (List.all_eq_true.mp cov_40 c hc)
 
 def keys_41 : List (Nat × Nat) := [(94, 213)]
 theorem cov_41 : sl_41.all (fun c => keys_41.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_41 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_41 94 PGT2.P_94 TrajT2.c_94 keys_41 = true := by decide +kernel
+theorem sw_41 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_41 94 PGT2.P_94 PCT2.P_94 keys_41 = true := by decide +kernel
 theorem ok_41 : ∀ c ∈ sl_41, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 94 PGT2.P_94 TrajT2.c_94 keys_41 PGT2.ok_94 TrajT2.c_94_eq sw_41 c hc (List.all_eq_true.mp cov_41 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 94 PGT2.P_94 PCT2.P_94 keys_41 PGT2.ok_94 PCT2.ok_94 sw_41 c hc (List.all_eq_true.mp cov_41 c hc)
 
 def keys_42 : List (Nat × Nat) := [(96, 214)]
 theorem cov_42 : sl_42.all (fun c => keys_42.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_42 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_42 96 PGT2.P_96 TrajT2.c_96 keys_42 = true := by decide +kernel
+theorem sw_42 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_42 96 PGT2.P_96 PCT2.P_96 keys_42 = true := by decide +kernel
 theorem ok_42 : ∀ c ∈ sl_42, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 96 PGT2.P_96 TrajT2.c_96 keys_42 PGT2.ok_96 TrajT2.c_96_eq sw_42 c hc (List.all_eq_true.mp cov_42 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 96 PGT2.P_96 PCT2.P_96 keys_42 PGT2.ok_96 PCT2.ok_96 sw_42 c hc (List.all_eq_true.mp cov_42 c hc)
 
 def keys_43 : List (Nat × Nat) := [(97, 215)]
 theorem cov_43 : sl_43.all (fun c => keys_43.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_43 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_43 97 PGT2.P_97 TrajT2.c_97 keys_43 = true := by decide +kernel
+theorem sw_43 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_43 97 PGT2.P_97 PCT2.P_97 keys_43 = true := by decide +kernel
 theorem ok_43 : ∀ c ∈ sl_43, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 97 PGT2.P_97 TrajT2.c_97 keys_43 PGT2.ok_97 TrajT2.c_97_eq sw_43 c hc (List.all_eq_true.mp cov_43 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 97 PGT2.P_97 PCT2.P_97 keys_43 PGT2.ok_97 PCT2.ok_97 sw_43 c hc (List.all_eq_true.mp cov_43 c hc)
 
 def keys_44 : List (Nat × Nat) := [(99, 216)]
 theorem cov_44 : sl_44.all (fun c => keys_44.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_44 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_44 99 PGT2.P_99 TrajT2.c_99 keys_44 = true := by decide +kernel
+theorem sw_44 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_44 99 PGT2.P_99 PCT2.P_99 keys_44 = true := by decide +kernel
 theorem ok_44 : ∀ c ∈ sl_44, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 99 PGT2.P_99 TrajT2.c_99 keys_44 PGT2.ok_99 TrajT2.c_99_eq sw_44 c hc (List.all_eq_true.mp cov_44 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 99 PGT2.P_99 PCT2.P_99 keys_44 PGT2.ok_99 PCT2.ok_99 sw_44 c hc (List.all_eq_true.mp cov_44 c hc)
 
 def keys_45 : List (Nat × Nat) := [(100, 217)]
 theorem cov_45 : sl_45.all (fun c => keys_45.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_45 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_45 100 PGT2.P_100 TrajT2.c_100 keys_45 = true := by decide +kernel
+theorem sw_45 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_45 100 PGT2.P_100 PCT2.P_100 keys_45 = true := by decide +kernel
 theorem ok_45 : ∀ c ∈ sl_45, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 100 PGT2.P_100 TrajT2.c_100 keys_45 PGT2.ok_100 TrajT2.c_100_eq sw_45 c hc (List.all_eq_true.mp cov_45 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 100 PGT2.P_100 PCT2.P_100 keys_45 PGT2.ok_100 PCT2.ok_100 sw_45 c hc (List.all_eq_true.mp cov_45 c hc)
 
 def keys_46 : List (Nat × Nat) := [(102, 218)]
 theorem cov_46 : sl_46.all (fun c => keys_46.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_46 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_46 102 PGT2.P_102 TrajT2.c_102 keys_46 = true := by decide +kernel
+theorem sw_46 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_46 102 PGT2.P_102 PCT2.P_102 keys_46 = true := by decide +kernel
 theorem ok_46 : ∀ c ∈ sl_46, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 102 PGT2.P_102 TrajT2.c_102 keys_46 PGT2.ok_102 TrajT2.c_102_eq sw_46 c hc (List.all_eq_true.mp cov_46 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 102 PGT2.P_102 PCT2.P_102 keys_46 PGT2.ok_102 PCT2.ok_102 sw_46 c hc (List.all_eq_true.mp cov_46 c hc)
 
 def keys_47 : List (Nat × Nat) := [(104, 219)]
 theorem cov_47 : sl_47.all (fun c => keys_47.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_47 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_47 104 PGT2.P_104 TrajT2.c_104 keys_47 = true := by decide +kernel
+theorem sw_47 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_47 104 PGT2.P_104 PCT2.P_104 keys_47 = true := by decide +kernel
 theorem ok_47 : ∀ c ∈ sl_47, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 104 PGT2.P_104 TrajT2.c_104 keys_47 PGT2.ok_104 TrajT2.c_104_eq sw_47 c hc (List.all_eq_true.mp cov_47 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 104 PGT2.P_104 PCT2.P_104 keys_47 PGT2.ok_104 PCT2.ok_104 sw_47 c hc (List.all_eq_true.mp cov_47 c hc)
 
 def keys_48 : List (Nat × Nat) := [(105, 220)]
 theorem cov_48 : sl_48.all (fun c => keys_48.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_48 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_48 105 PGT2.P_105 TrajT2.c_105 keys_48 = true := by decide +kernel
+theorem sw_48 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_48 105 PGT2.P_105 PCT2.P_105 keys_48 = true := by decide +kernel
 theorem ok_48 : ∀ c ∈ sl_48, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 105 PGT2.P_105 TrajT2.c_105 keys_48 PGT2.ok_105 TrajT2.c_105_eq sw_48 c hc (List.all_eq_true.mp cov_48 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 105 PGT2.P_105 PCT2.P_105 keys_48 PGT2.ok_105 PCT2.ok_105 sw_48 c hc (List.all_eq_true.mp cov_48 c hc)
 
 def keys_49 : List (Nat × Nat) := [(107, 221)]
 theorem cov_49 : sl_49.all (fun c => keys_49.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_49 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_49 107 PGT2.P_107 TrajT2.c_107 keys_49 = true := by decide +kernel
+theorem sw_49 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_49 107 PGT2.P_107 PCT2.P_107 keys_49 = true := by decide +kernel
 theorem ok_49 : ∀ c ∈ sl_49, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 107 PGT2.P_107 TrajT2.c_107 keys_49 PGT2.ok_107 TrajT2.c_107_eq sw_49 c hc (List.all_eq_true.mp cov_49 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 107 PGT2.P_107 PCT2.P_107 keys_49 PGT2.ok_107 PCT2.ok_107 sw_49 c hc (List.all_eq_true.mp cov_49 c hc)
 
 def keys_50 : List (Nat × Nat) := [(109, 222)]
 theorem cov_50 : sl_50.all (fun c => keys_50.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_50 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_50 109 PGT2.P_109 TrajT2.c_109 keys_50 = true := by decide +kernel
+theorem sw_50 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_50 109 PGT2.P_109 PCT2.P_109 keys_50 = true := by decide +kernel
 theorem ok_50 : ∀ c ∈ sl_50, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 109 PGT2.P_109 TrajT2.c_109 keys_50 PGT2.ok_109 TrajT2.c_109_eq sw_50 c hc (List.all_eq_true.mp cov_50 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 109 PGT2.P_109 PCT2.P_109 keys_50 PGT2.ok_109 PCT2.ok_109 sw_50 c hc (List.all_eq_true.mp cov_50 c hc)
 
 def keys_51 : List (Nat × Nat) := [(111, 223)]
 theorem cov_51 : sl_51.all (fun c => keys_51.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_51 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_51 111 PGT2.P_111 TrajT2.c_111 keys_51 = true := by decide +kernel
+theorem sw_51 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_51 111 PGT2.P_111 PCT2.P_111 keys_51 = true := by decide +kernel
 theorem ok_51 : ∀ c ∈ sl_51, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 111 PGT2.P_111 TrajT2.c_111 keys_51 PGT2.ok_111 TrajT2.c_111_eq sw_51 c hc (List.all_eq_true.mp cov_51 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 111 PGT2.P_111 PCT2.P_111 keys_51 PGT2.ok_111 PCT2.ok_111 sw_51 c hc (List.all_eq_true.mp cov_51 c hc)
 
 def keys_52 : List (Nat × Nat) := [(113, 224)]
 theorem cov_52 : sl_52.all (fun c => keys_52.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_52 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_52 113 PGT2.P_113 TrajT2.c_113 keys_52 = true := by decide +kernel
+theorem sw_52 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_52 113 PGT2.P_113 PCT2.P_113 keys_52 = true := by decide +kernel
 theorem ok_52 : ∀ c ∈ sl_52, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 113 PGT2.P_113 TrajT2.c_113 keys_52 PGT2.ok_113 TrajT2.c_113_eq sw_52 c hc (List.all_eq_true.mp cov_52 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 113 PGT2.P_113 PCT2.P_113 keys_52 PGT2.ok_113 PCT2.ok_113 sw_52 c hc (List.all_eq_true.mp cov_52 c hc)
 
 def keys_53 : List (Nat × Nat) := [(115, 225)]
 theorem cov_53 : sl_53.all (fun c => keys_53.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_53 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_53 115 PGT2.P_115 TrajT2.c_115 keys_53 = true := by decide +kernel
+theorem sw_53 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_53 115 PGT2.P_115 PCT2.P_115 keys_53 = true := by decide +kernel
 theorem ok_53 : ∀ c ∈ sl_53, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 115 PGT2.P_115 TrajT2.c_115 keys_53 PGT2.ok_115 TrajT2.c_115_eq sw_53 c hc (List.all_eq_true.mp cov_53 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 115 PGT2.P_115 PCT2.P_115 keys_53 PGT2.ok_115 PCT2.ok_115 sw_53 c hc (List.all_eq_true.mp cov_53 c hc)
 
 def keys_54 : List (Nat × Nat) := [(117, 226)]
 theorem cov_54 : sl_54.all (fun c => keys_54.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_54 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_54 117 PGT2.P_117 TrajT2.c_117 keys_54 = true := by decide +kernel
+theorem sw_54 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_54 117 PGT2.P_117 PCT2.P_117 keys_54 = true := by decide +kernel
 theorem ok_54 : ∀ c ∈ sl_54, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 117 PGT2.P_117 TrajT2.c_117 keys_54 PGT2.ok_117 TrajT2.c_117_eq sw_54 c hc (List.all_eq_true.mp cov_54 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 117 PGT2.P_117 PCT2.P_117 keys_54 PGT2.ok_117 PCT2.ok_117 sw_54 c hc (List.all_eq_true.mp cov_54 c hc)
 
 def keys_55 : List (Nat × Nat) := [(119, 227)]
 theorem cov_55 : sl_55.all (fun c => keys_55.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_55 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_55 119 PGT2.P_119 TrajT2.c_119 keys_55 = true := by decide +kernel
+theorem sw_55 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_55 119 PGT2.P_119 PCT2.P_119 keys_55 = true := by decide +kernel
 theorem ok_55 : ∀ c ∈ sl_55, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 119 PGT2.P_119 TrajT2.c_119 keys_55 PGT2.ok_119 TrajT2.c_119_eq sw_55 c hc (List.all_eq_true.mp cov_55 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 119 PGT2.P_119 PCT2.P_119 keys_55 PGT2.ok_119 PCT2.ok_119 sw_55 c hc (List.all_eq_true.mp cov_55 c hc)
 
 def keys_56 : List (Nat × Nat) := [(120, 228)]
 theorem cov_56 : sl_56.all (fun c => keys_56.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_56 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_56 120 PGT2.P_120 TrajT2.c_120 keys_56 = true := by decide +kernel
+theorem sw_56 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_56 120 PGT2.P_120 PCT2.P_120 keys_56 = true := by decide +kernel
 theorem ok_56 : ∀ c ∈ sl_56, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 120 PGT2.P_120 TrajT2.c_120 keys_56 PGT2.ok_120 TrajT2.c_120_eq sw_56 c hc (List.all_eq_true.mp cov_56 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 120 PGT2.P_120 PCT2.P_120 keys_56 PGT2.ok_120 PCT2.ok_120 sw_56 c hc (List.all_eq_true.mp cov_56 c hc)
 
 def keys_57 : List (Nat × Nat) := [(122, 229)]
 theorem cov_57 : sl_57.all (fun c => keys_57.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_57 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_57 122 PGT2.P_122 TrajT2.c_122 keys_57 = true := by decide +kernel
+theorem sw_57 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_57 122 PGT2.P_122 PCT2.P_122 keys_57 = true := by decide +kernel
 theorem ok_57 : ∀ c ∈ sl_57, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 122 PGT2.P_122 TrajT2.c_122 keys_57 PGT2.ok_122 TrajT2.c_122_eq sw_57 c hc (List.all_eq_true.mp cov_57 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 122 PGT2.P_122 PCT2.P_122 keys_57 PGT2.ok_122 PCT2.ok_122 sw_57 c hc (List.all_eq_true.mp cov_57 c hc)
 
 def keys_58 : List (Nat × Nat) := [(124, 230)]
 theorem cov_58 : sl_58.all (fun c => keys_58.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_58 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_58 124 PGT2.P_124 TrajT2.c_124 keys_58 = true := by decide +kernel
+theorem sw_58 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_58 124 PGT2.P_124 PCT2.P_124 keys_58 = true := by decide +kernel
 theorem ok_58 : ∀ c ∈ sl_58, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 124 PGT2.P_124 TrajT2.c_124 keys_58 PGT2.ok_124 TrajT2.c_124_eq sw_58 c hc (List.all_eq_true.mp cov_58 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 124 PGT2.P_124 PCT2.P_124 keys_58 PGT2.ok_124 PCT2.ok_124 sw_58 c hc (List.all_eq_true.mp cov_58 c hc)
 
 def keys_59 : List (Nat × Nat) := [(126, 231)]
 theorem cov_59 : sl_59.all (fun c => keys_59.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_59 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_59 126 PGT2.P_126 TrajT2.c_126 keys_59 = true := by decide +kernel
+theorem sw_59 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_59 126 PGT2.P_126 PCT2.P_126 keys_59 = true := by decide +kernel
 theorem ok_59 : ∀ c ∈ sl_59, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 126 PGT2.P_126 TrajT2.c_126 keys_59 PGT2.ok_126 TrajT2.c_126_eq sw_59 c hc (List.all_eq_true.mp cov_59 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 126 PGT2.P_126 PCT2.P_126 keys_59 PGT2.ok_126 PCT2.ok_126 sw_59 c hc (List.all_eq_true.mp cov_59 c hc)
 
 def keys_60 : List (Nat × Nat) := [(128, 232)]
 theorem cov_60 : sl_60.all (fun c => keys_60.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_60 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_60 128 PGT2.P_128 TrajT2.c_128 keys_60 = true := by decide +kernel
+theorem sw_60 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_60 128 PGT2.P_128 PCT2.P_128 keys_60 = true := by decide +kernel
 theorem ok_60 : ∀ c ∈ sl_60, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 128 PGT2.P_128 TrajT2.c_128 keys_60 PGT2.ok_128 TrajT2.c_128_eq sw_60 c hc (List.all_eq_true.mp cov_60 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 128 PGT2.P_128 PCT2.P_128 keys_60 PGT2.ok_128 PCT2.ok_128 sw_60 c hc (List.all_eq_true.mp cov_60 c hc)
 
 def keys_61 : List (Nat × Nat) := [(130, 233)]
 theorem cov_61 : sl_61.all (fun c => keys_61.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_61 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_61 130 PGT2.P_130 TrajT2.c_130 keys_61 = true := by decide +kernel
+theorem sw_61 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_61 130 PGT2.P_130 PCT2.P_130 keys_61 = true := by decide +kernel
 theorem ok_61 : ∀ c ∈ sl_61, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 130 PGT2.P_130 TrajT2.c_130 keys_61 PGT2.ok_130 TrajT2.c_130_eq sw_61 c hc (List.all_eq_true.mp cov_61 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 130 PGT2.P_130 PCT2.P_130 keys_61 PGT2.ok_130 PCT2.ok_130 sw_61 c hc (List.all_eq_true.mp cov_61 c hc)
 
 def keys_62 : List (Nat × Nat) := [(132, 234)]
 theorem cov_62 : sl_62.all (fun c => keys_62.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_62 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_62 132 PGT2.P_132 TrajT2.c_132 keys_62 = true := by decide +kernel
+theorem sw_62 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_62 132 PGT2.P_132 PCT2.P_132 keys_62 = true := by decide +kernel
 theorem ok_62 : ∀ c ∈ sl_62, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 132 PGT2.P_132 TrajT2.c_132 keys_62 PGT2.ok_132 TrajT2.c_132_eq sw_62 c hc (List.all_eq_true.mp cov_62 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 132 PGT2.P_132 PCT2.P_132 keys_62 PGT2.ok_132 PCT2.ok_132 sw_62 c hc (List.all_eq_true.mp cov_62 c hc)
 
 def keys_63 : List (Nat × Nat) := [(134, 235)]
 theorem cov_63 : sl_63.all (fun c => keys_63.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_63 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_63 134 PGT2.P_134 TrajT2.c_134 keys_63 = true := by decide +kernel
+theorem sw_63 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_63 134 PGT2.P_134 PCT2.P_134 keys_63 = true := by decide +kernel
 theorem ok_63 : ∀ c ∈ sl_63, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 134 PGT2.P_134 TrajT2.c_134 keys_63 PGT2.ok_134 TrajT2.c_134_eq sw_63 c hc (List.all_eq_true.mp cov_63 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 134 PGT2.P_134 PCT2.P_134 keys_63 PGT2.ok_134 PCT2.ok_134 sw_63 c hc (List.all_eq_true.mp cov_63 c hc)
 
 def keys_64 : List (Nat × Nat) := [(136, 236)]
 theorem cov_64 : sl_64.all (fun c => keys_64.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_64 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_64 136 PGT2.P_136 TrajT2.c_136 keys_64 = true := by decide +kernel
+theorem sw_64 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_64 136 PGT2.P_136 PCT2.P_136 keys_64 = true := by decide +kernel
 theorem ok_64 : ∀ c ∈ sl_64, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 136 PGT2.P_136 TrajT2.c_136 keys_64 PGT2.ok_136 TrajT2.c_136_eq sw_64 c hc (List.all_eq_true.mp cov_64 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 136 PGT2.P_136 PCT2.P_136 keys_64 PGT2.ok_136 PCT2.ok_136 sw_64 c hc (List.all_eq_true.mp cov_64 c hc)
 
 def keys_65 : List (Nat × Nat) := [(138, 237)]
 theorem cov_65 : sl_65.all (fun c => keys_65.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_65 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_65 138 PGT2.P_138 TrajT2.c_138 keys_65 = true := by decide +kernel
+theorem sw_65 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_65 138 PGT2.P_138 PCT2.P_138 keys_65 = true := by decide +kernel
 theorem ok_65 : ∀ c ∈ sl_65, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 138 PGT2.P_138 TrajT2.c_138 keys_65 PGT2.ok_138 TrajT2.c_138_eq sw_65 c hc (List.all_eq_true.mp cov_65 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 138 PGT2.P_138 PCT2.P_138 keys_65 PGT2.ok_138 PCT2.ok_138 sw_65 c hc (List.all_eq_true.mp cov_65 c hc)
 
 def keys_66 : List (Nat × Nat) := [(140, 238)]
 theorem cov_66 : sl_66.all (fun c => keys_66.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_66 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_66 140 PGT2.P_140 TrajT2.c_140 keys_66 = true := by decide +kernel
+theorem sw_66 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_66 140 PGT2.P_140 PCT2.P_140 keys_66 = true := by decide +kernel
 theorem ok_66 : ∀ c ∈ sl_66, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 140 PGT2.P_140 TrajT2.c_140 keys_66 PGT2.ok_140 TrajT2.c_140_eq sw_66 c hc (List.all_eq_true.mp cov_66 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 140 PGT2.P_140 PCT2.P_140 keys_66 PGT2.ok_140 PCT2.ok_140 sw_66 c hc (List.all_eq_true.mp cov_66 c hc)
 
 def keys_67 : List (Nat × Nat) := [(142, 239)]
 theorem cov_67 : sl_67.all (fun c => keys_67.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_67 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_67 142 PGT2.P_142 TrajT2.c_142 keys_67 = true := by decide +kernel
+theorem sw_67 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_67 142 PGT2.P_142 PCT2.P_142 keys_67 = true := by decide +kernel
 theorem ok_67 : ∀ c ∈ sl_67, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 142 PGT2.P_142 TrajT2.c_142 keys_67 PGT2.ok_142 TrajT2.c_142_eq sw_67 c hc (List.all_eq_true.mp cov_67 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 142 PGT2.P_142 PCT2.P_142 keys_67 PGT2.ok_142 PCT2.ok_142 sw_67 c hc (List.all_eq_true.mp cov_67 c hc)
 
 def keys_68 : List (Nat × Nat) := [(144, 240)]
 theorem cov_68 : sl_68.all (fun c => keys_68.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_68 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_68 144 PGT2.P_144 TrajT2.c_144 keys_68 = true := by decide +kernel
+theorem sw_68 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_68 144 PGT2.P_144 PCT2.P_144 keys_68 = true := by decide +kernel
 theorem ok_68 : ∀ c ∈ sl_68, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 144 PGT2.P_144 TrajT2.c_144 keys_68 PGT2.ok_144 TrajT2.c_144_eq sw_68 c hc (List.all_eq_true.mp cov_68 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 144 PGT2.P_144 PCT2.P_144 keys_68 PGT2.ok_144 PCT2.ok_144 sw_68 c hc (List.all_eq_true.mp cov_68 c hc)
 
 def keys_69 : List (Nat × Nat) := [(145, 241)]
 theorem cov_69 : sl_69.all (fun c => keys_69.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_69 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_69 145 PGT2.P_145 TrajT2.c_145 keys_69 = true := by decide +kernel
+theorem sw_69 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_69 145 PGT2.P_145 PCT2.P_145 keys_69 = true := by decide +kernel
 theorem ok_69 : ∀ c ∈ sl_69, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 145 PGT2.P_145 TrajT2.c_145 keys_69 PGT2.ok_145 TrajT2.c_145_eq sw_69 c hc (List.all_eq_true.mp cov_69 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 145 PGT2.P_145 PCT2.P_145 keys_69 PGT2.ok_145 PCT2.ok_145 sw_69 c hc (List.all_eq_true.mp cov_69 c hc)
 
 def keys_70 : List (Nat × Nat) := [(147, 242)]
 theorem cov_70 : sl_70.all (fun c => keys_70.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_70 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_70 147 PGT2.P_147 TrajT2.c_147 keys_70 = true := by decide +kernel
+theorem sw_70 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_70 147 PGT2.P_147 PCT2.P_147 keys_70 = true := by decide +kernel
 theorem ok_70 : ∀ c ∈ sl_70, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 147 PGT2.P_147 TrajT2.c_147 keys_70 PGT2.ok_147 TrajT2.c_147_eq sw_70 c hc (List.all_eq_true.mp cov_70 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 147 PGT2.P_147 PCT2.P_147 keys_70 PGT2.ok_147 PCT2.ok_147 sw_70 c hc (List.all_eq_true.mp cov_70 c hc)
 
 def keys_71 : List (Nat × Nat) := [(149, 243)]
 theorem cov_71 : sl_71.all (fun c => keys_71.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_71 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_71 149 PGT2.P_149 TrajT2.c_149 keys_71 = true := by decide +kernel
+theorem sw_71 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_71 149 PGT2.P_149 PCT2.P_149 keys_71 = true := by decide +kernel
 theorem ok_71 : ∀ c ∈ sl_71, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 149 PGT2.P_149 TrajT2.c_149 keys_71 PGT2.ok_149 TrajT2.c_149_eq sw_71 c hc (List.all_eq_true.mp cov_71 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 149 PGT2.P_149 PCT2.P_149 keys_71 PGT2.ok_149 PCT2.ok_149 sw_71 c hc (List.all_eq_true.mp cov_71 c hc)
 
 def keys_72 : List (Nat × Nat) := [(151, 244)]
 theorem cov_72 : sl_72.all (fun c => keys_72.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_72 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_72 151 PGT2.P_151 TrajT2.c_151 keys_72 = true := by decide +kernel
+theorem sw_72 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_72 151 PGT2.P_151 PCT2.P_151 keys_72 = true := by decide +kernel
 theorem ok_72 : ∀ c ∈ sl_72, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 151 PGT2.P_151 TrajT2.c_151 keys_72 PGT2.ok_151 TrajT2.c_151_eq sw_72 c hc (List.all_eq_true.mp cov_72 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 151 PGT2.P_151 PCT2.P_151 keys_72 PGT2.ok_151 PCT2.ok_151 sw_72 c hc (List.all_eq_true.mp cov_72 c hc)
 
 def keys_73 : List (Nat × Nat) := [(153, 245)]
 theorem cov_73 : sl_73.all (fun c => keys_73.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_73 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_73 153 PGT2.P_153 TrajT2.c_153 keys_73 = true := by decide +kernel
+theorem sw_73 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_73 153 PGT2.P_153 PCT2.P_153 keys_73 = true := by decide +kernel
 theorem ok_73 : ∀ c ∈ sl_73, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 153 PGT2.P_153 TrajT2.c_153 keys_73 PGT2.ok_153 TrajT2.c_153_eq sw_73 c hc (List.all_eq_true.mp cov_73 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 153 PGT2.P_153 PCT2.P_153 keys_73 PGT2.ok_153 PCT2.ok_153 sw_73 c hc (List.all_eq_true.mp cov_73 c hc)
 
 def keys_74 : List (Nat × Nat) := [(155, 246)]
 theorem cov_74 : sl_74.all (fun c => keys_74.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_74 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_74 155 PGT2.P_155 TrajT2.c_155 keys_74 = true := by decide +kernel
+theorem sw_74 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_74 155 PGT2.P_155 PCT2.P_155 keys_74 = true := by decide +kernel
 theorem ok_74 : ∀ c ∈ sl_74, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 155 PGT2.P_155 TrajT2.c_155 keys_74 PGT2.ok_155 TrajT2.c_155_eq sw_74 c hc (List.all_eq_true.mp cov_74 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 155 PGT2.P_155 PCT2.P_155 keys_74 PGT2.ok_155 PCT2.ok_155 sw_74 c hc (List.all_eq_true.mp cov_74 c hc)
 
 def keys_75 : List (Nat × Nat) := [(157, 247)]
 theorem cov_75 : sl_75.all (fun c => keys_75.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_75 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_75 157 PGT2.P_157 TrajT2.c_157 keys_75 = true := by decide +kernel
+theorem sw_75 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_75 157 PGT2.P_157 PCT2.P_157 keys_75 = true := by decide +kernel
 theorem ok_75 : ∀ c ∈ sl_75, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 157 PGT2.P_157 TrajT2.c_157 keys_75 PGT2.ok_157 TrajT2.c_157_eq sw_75 c hc (List.all_eq_true.mp cov_75 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 157 PGT2.P_157 PCT2.P_157 keys_75 PGT2.ok_157 PCT2.ok_157 sw_75 c hc (List.all_eq_true.mp cov_75 c hc)
 
 def keys_76 : List (Nat × Nat) := [(159, 248)]
 theorem cov_76 : sl_76.all (fun c => keys_76.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_76 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_76 159 PGT2.P_159 TrajT2.c_159 keys_76 = true := by decide +kernel
+theorem sw_76 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_76 159 PGT2.P_159 PCT2.P_159 keys_76 = true := by decide +kernel
 theorem ok_76 : ∀ c ∈ sl_76, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 159 PGT2.P_159 TrajT2.c_159 keys_76 PGT2.ok_159 TrajT2.c_159_eq sw_76 c hc (List.all_eq_true.mp cov_76 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 159 PGT2.P_159 PCT2.P_159 keys_76 PGT2.ok_159 PCT2.ok_159 sw_76 c hc (List.all_eq_true.mp cov_76 c hc)
 
 def keys_77 : List (Nat × Nat) := [(161, 249)]
 theorem cov_77 : sl_77.all (fun c => keys_77.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_77 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_77 161 PGT2.P_161 TrajT2.c_161 keys_77 = true := by decide +kernel
+theorem sw_77 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_77 161 PGT2.P_161 PCT2.P_161 keys_77 = true := by decide +kernel
 theorem ok_77 : ∀ c ∈ sl_77, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 161 PGT2.P_161 TrajT2.c_161 keys_77 PGT2.ok_161 TrajT2.c_161_eq sw_77 c hc (List.all_eq_true.mp cov_77 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 161 PGT2.P_161 PCT2.P_161 keys_77 PGT2.ok_161 PCT2.ok_161 sw_77 c hc (List.all_eq_true.mp cov_77 c hc)
 
 def keys_78 : List (Nat × Nat) := [(163, 250)]
 theorem cov_78 : sl_78.all (fun c => keys_78.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_78 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_78 163 PGT2.P_163 TrajT2.c_163 keys_78 = true := by decide +kernel
+theorem sw_78 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_78 163 PGT2.P_163 PCT2.P_163 keys_78 = true := by decide +kernel
 theorem ok_78 : ∀ c ∈ sl_78, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 163 PGT2.P_163 TrajT2.c_163 keys_78 PGT2.ok_163 TrajT2.c_163_eq sw_78 c hc (List.all_eq_true.mp cov_78 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 163 PGT2.P_163 PCT2.P_163 keys_78 PGT2.ok_163 PCT2.ok_163 sw_78 c hc (List.all_eq_true.mp cov_78 c hc)
 
 def keys_79 : List (Nat × Nat) := [(165, 251)]
 theorem cov_79 : sl_79.all (fun c => keys_79.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_79 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_79 165 PGT2.P_165 TrajT2.c_165 keys_79 = true := by decide +kernel
+theorem sw_79 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_79 165 PGT2.P_165 PCT2.P_165 keys_79 = true := by decide +kernel
 theorem ok_79 : ∀ c ∈ sl_79, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 165 PGT2.P_165 TrajT2.c_165 keys_79 PGT2.ok_165 TrajT2.c_165_eq sw_79 c hc (List.all_eq_true.mp cov_79 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 165 PGT2.P_165 PCT2.P_165 keys_79 PGT2.ok_165 PCT2.ok_165 sw_79 c hc (List.all_eq_true.mp cov_79 c hc)
 
 def keys_80 : List (Nat × Nat) := [(167, 252)]
 theorem cov_80 : sl_80.all (fun c => keys_80.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_80 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_80 167 PGT2.P_167 TrajT2.c_167 keys_80 = true := by decide +kernel
+theorem sw_80 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_80 167 PGT2.P_167 PCT2.P_167 keys_80 = true := by decide +kernel
 theorem ok_80 : ∀ c ∈ sl_80, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 167 PGT2.P_167 TrajT2.c_167 keys_80 PGT2.ok_167 TrajT2.c_167_eq sw_80 c hc (List.all_eq_true.mp cov_80 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 167 PGT2.P_167 PCT2.P_167 keys_80 PGT2.ok_167 PCT2.ok_167 sw_80 c hc (List.all_eq_true.mp cov_80 c hc)
 
 def keys_81 : List (Nat × Nat) := [(168, 253)]
 theorem cov_81 : sl_81.all (fun c => keys_81.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_81 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_81 168 PGT2.P_168 TrajT2.c_168 keys_81 = true := by decide +kernel
+theorem sw_81 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_81 168 PGT2.P_168 PCT2.P_168 keys_81 = true := by decide +kernel
 theorem ok_81 : ∀ c ∈ sl_81, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 168 PGT2.P_168 TrajT2.c_168 keys_81 PGT2.ok_168 TrajT2.c_168_eq sw_81 c hc (List.all_eq_true.mp cov_81 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 168 PGT2.P_168 PCT2.P_168 keys_81 PGT2.ok_168 PCT2.ok_168 sw_81 c hc (List.all_eq_true.mp cov_81 c hc)
 
 def keys_82 : List (Nat × Nat) := [(170, 254)]
 theorem cov_82 : sl_82.all (fun c => keys_82.any (fun k => cellMatchesKey 2 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_82 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 2 961 WeightMode.linear sl_82 170 PGT2.P_170 TrajT2.c_170 keys_82 = true := by decide +kernel
+theorem sw_82 : checkPlainSweepCerts sharedGridsExt SharedDataInternal.sharedGrid2 chunk16.dpTab 216 962 96 108 PGT2.bins 272 128 136 37 61 PCT2.bins 2 961 WeightMode.linear sl_82 170 PGT2.P_170 PCT2.P_170 keys_82 = true := by decide +kernel
 theorem ok_82 : ∀ c ∈ sl_82, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) noPruned_ch16 170 PGT2.P_170 TrajT2.c_170 keys_82 PGT2.ok_170 TrajT2.c_170_eq sw_82 c hc (List.all_eq_true.mp cov_82 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT2.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT2.bins_ok (by decide) noPruned_ch16 170 PGT2.P_170 PCT2.P_170 keys_82 PGT2.ok_170 PCT2.ok_170 sw_82 c hc (List.all_eq_true.mp cov_82 c hc)
 
 def keys_83 : List (Nat × Nat) := [(86, 255)]
 theorem cov_83 : sl_83.all (fun c => keys_83.any (fun k => cellMatchesKey 1 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_83 : checkPlainSweepCerts sharedGridsExt sharedGridExt1 chunk16.dpTab 216 920 96 108 PGT1Lo.bins 1 919 WeightMode.linear sl_83 86 PGT1Lo.P_86 TrajT1Lo.c_86 keys_83 = true := by decide +kernel
+theorem sw_83 : checkPlainSweepCerts sharedGridsExt sharedGridExt1 chunk16.dpTab 216 920 96 108 PGT1Lo.bins 272 128 136 32 87 PCT1Lo.bins 1 919 WeightMode.linear sl_83 86 PGT1Lo.P_86 PCT1Lo.P_86 keys_83 = true := by decide +kernel
 theorem ok_83 : ∀ c ∈ sl_83, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT1Lo.bins_ok (by decide) noPruned_ch16 86 PGT1Lo.P_86 TrajT1Lo.c_86 keys_83 PGT1Lo.ok_86 TrajT1Lo.c_86_eq sw_83 c hc (List.all_eq_true.mp cov_83 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT1Lo.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT1Lo.bins_ok (by decide) noPruned_ch16 86 PGT1Lo.P_86 PCT1Lo.P_86 keys_83 PGT1Lo.ok_86 PCT1Lo.ok_86 sw_83 c hc (List.all_eq_true.mp cov_83 c hc)
 
 def keys_84 : List (Nat × Nat) := [(87, 256)]
 theorem cov_84 : sl_84.all (fun c => keys_84.any (fun k => cellMatchesKey 1 0 WeightMode.linear k.1 k.2 c)) = true := by decide +kernel
-theorem sw_84 : checkPlainSweepCerts sharedGridsExt sharedGridExt1 chunk16.dpTab 216 920 96 108 PGT1Lo.bins 1 919 WeightMode.linear sl_84 87 PGT1Lo.P_87 TrajT1Lo.c_87 keys_84 = true := by decide +kernel
+theorem sw_84 : checkPlainSweepCerts sharedGridsExt sharedGridExt1 chunk16.dpTab 216 920 96 108 PGT1Lo.bins 272 128 136 32 87 PCT1Lo.bins 1 919 WeightMode.linear sl_84 87 PGT1Lo.P_87 PCT1Lo.P_87 keys_84 = true := by decide +kernel
 theorem ok_84 : ∀ c ∈ sl_84, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := fun c hc =>
-  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT1Lo.bins_ok (by decide) noPruned_ch16 87 PGT1Lo.P_87 TrajT1Lo.c_87 keys_84 PGT1Lo.ok_87 TrajT1Lo.c_87_eq sw_84 c hc (List.all_eq_true.mp cov_84 c hc)
+  checkPlainSweepCerts_sound (by decide) (by decide) (by decide) (by decide) PGT1Lo.bins_ok (by decide) (by decide) (by decide) (by decide) (by decide) PCT1Lo.bins_ok (by decide) noPruned_ch16 87 PGT1Lo.P_87 PCT1Lo.P_87 keys_84 PGT1Lo.ok_87 PCT1Lo.ok_87 sw_84 c hc (List.all_eq_true.mp cov_84 c hc)
 
 theorem rem_85_ok : ∀ c ∈ rem_85, OrdCellCertOK sharedGridsExt chunk16.dpTab (fun _ => 0) c := by
   rw [rem_85_nil]; intro c hc; nomatch hc

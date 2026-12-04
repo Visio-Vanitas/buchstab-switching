@@ -1,5 +1,6 @@
 import BuchstabSwitchingK2.FiniteSlabs.OrdinaryCertSound
 import BuchstabSwitchingK2.FiniteSlabs.GapRows
+import BuchstabSwitchingK2.FiniteSlabs.CountRows
 import BuchstabSwitchingK2.FiniteSlabs.OrdinaryProgressionBounds
 
 set_option autoImplicit false
@@ -391,7 +392,7 @@ private lemma ceilDiv_S18_scale_le {v gapHi : ℤ} (h : ceilDiv v OrdS18 ≤ gap
 private theorem build_primeGridHyp_exists
     {grids : SharedPrimeGrids} {grid : SharedPrimeGrid} {dpTab : DpRowTab}
     {bins18 : ℕ → PrimeBin18} {treeEntries : List TreeCertEntry}
-    {c : FiniteCellCert} {N maxBin cap : ℕ} {gr : List ℤ × List ℤ}
+    {c : FiniteCellCert} {N maxBin cap : ℕ} {gr : List ℤ × List ℤ} {cr : List SciHi18 × List SciHi18}
     {foldUpB0 foldUpD0 foldUpBP foldUpDP : List SciHi18}
     {hasFold hasPrim : Bool} {fCntLo18 fDegLo18 : SciHi18}
     (heven : Even N)
@@ -403,13 +404,14 @@ private theorem build_primeGridHyp_exists
     (hloCap : c.lowerCap ≤ cap)
     (hbins18 : ∀ j, 1 ≤ j → j ≤ c.zBin → PrimeBin18Valid c.stepInv j (bins18 j))
     (hgr : GapRowsOK bins18 c.stepInv c.zBin cap gr)
+    (hcr : CountRowsOK bins18 c.stepInv c.zBin cap cr)
     (htreeTab : checkTreeMetaTab treeEntries grids.treeMetaTab = true)
     (htreeBound : ∀ idx tm, grids.treeMetaTab.get idx = some tm → idx < treeEntries.length)
-    (hdp : checkDpTabForCfg c.dpCfgId gr.1 (runCountDp18 bins18 c.zBin cap).1
+    (hdp : checkDpTabForCfg c.dpCfgId gr.1 cr.1
       foldUpB0 foldUpD0 foldUpBP foldUpDP true hasFold hasPrim dpTab = true)
     (hscal : checkCellOrdScalars grid bins18 c
       (gr.2.getD c.lowerCap (-1))
-      ((runCountDp18 bins18 c.zBin cap).2.getD c.lowerCap SciHi18.zero)
+      (cr.2.getD c.lowerCap SciHi18.zero)
       fCntLo18 fDegLo18 = true)
     (hpruned : checkCellPrunedRows grids dpTab
       (fun idx => (computeTreeMoments18 (treeEntries.getD idx ⟨0, 0, .evenNode []⟩).tree).2.2.2.2)
@@ -446,7 +448,7 @@ private theorem build_primeGridHyp_exists
   rcases hscal with ⟨⟨⟨⟨⟨⟨⟨⟨⟨_, hunitOk⟩, hfoldDelOk⟩, htreeChainOk⟩, htreeDelOk⟩, _⟩, htailOk⟩, hendOk⟩, hlGapOk⟩, hlCntOk⟩
   -- DP soundness
   have hgapDP := hgr hsi hbins18
-  have hcntDP := runCountDp18_sound (stepInv := c.stepInv) (cap := cap) hbins18
+  have hcntDP := hcr hsi hbins18
   -- Fold block definitions
   let blkLen : ℕ :=
     if c.ordFoldPrime = 0 then 0
@@ -791,7 +793,7 @@ private theorem build_primeGridHyp_exists
 noncomputable def build_primeGridHyp
     {grids : SharedPrimeGrids} {grid : SharedPrimeGrid} {dpTab : DpRowTab}
     {bins18 : ℕ → PrimeBin18} {treeEntries : List TreeCertEntry}
-    {c : FiniteCellCert} {N maxBin cap : ℕ} {gr : List ℤ × List ℤ}
+    {c : FiniteCellCert} {N maxBin cap : ℕ} {gr : List ℤ × List ℤ} {cr : List SciHi18 × List SciHi18}
     {foldUpB0 foldUpD0 foldUpBP foldUpDP : List SciHi18}
     {hasFold hasPrim : Bool} {fCntLo18 fDegLo18 : SciHi18}
     (heven : Even N)
@@ -803,13 +805,14 @@ noncomputable def build_primeGridHyp
     (hloCap : c.lowerCap ≤ cap)
     (hbins18 : ∀ j, 1 ≤ j → j ≤ c.zBin → PrimeBin18Valid c.stepInv j (bins18 j))
     (hgr : GapRowsOK bins18 c.stepInv c.zBin cap gr)
+    (hcr : CountRowsOK bins18 c.stepInv c.zBin cap cr)
     (htreeTab : checkTreeMetaTab treeEntries grids.treeMetaTab = true)
     (htreeBound : ∀ idx tm, grids.treeMetaTab.get idx = some tm → idx < treeEntries.length)
-    (hdp : checkDpTabForCfg c.dpCfgId gr.1 (runCountDp18 bins18 c.zBin cap).1
+    (hdp : checkDpTabForCfg c.dpCfgId gr.1 cr.1
       foldUpB0 foldUpD0 foldUpBP foldUpDP true hasFold hasPrim dpTab = true)
     (hscal : checkCellOrdScalars grid bins18 c
       (gr.2.getD c.lowerCap (-1))
-      ((runCountDp18 bins18 c.zBin cap).2.getD c.lowerCap SciHi18.zero)
+      (cr.2.getD c.lowerCap SciHi18.zero)
       fCntLo18 fDegLo18 = true)
     (hpruned : checkCellPrunedRows grids dpTab
       (fun idx => (computeTreeMoments18 (treeEntries.getD idx ⟨0, 0, .evenNode []⟩).tree).2.2.2.2)
@@ -824,29 +827,29 @@ noncomputable def build_primeGridHyp
     hMaxCost := allPrimesOfBins_maxCost c.stepInv c.zBin
     hCover := allPrimesOfBins_cover (hstep_eq ▸ hgrid.1) heven
     volReal := (computeVolLo18 bins18 c.zBin : ℝ) / (OrdS18 : ℝ)
-    hVolPos := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hVolPos := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
     hVolLo := computeVolLo18_le_sieveVolume (hstep_eq ▸ hgrid.1) heven hbins18
-    hUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
     foldBlockLen := if c.ordFoldPrime = 0 then 0 else if c.ordFoldPrime = 19 then 7 else if c.ordFoldPrime = 47 then 14 else 0
     foldCoprimeMod := if c.ordFoldPrime = 0 then 1 else ∏ p ∈ (((ordFoldBlock c.stepInv c.ordFoldPrime).2).map Prod.fst).toFinset.filter (fun p => ¬ p ∣ N), p
-    hFoldCoprimeNe := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hFoldCoprimeCard := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hFoldDelUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hTreeChainUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hTreeDelUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hTail := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hEndpoint := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hBinCount := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hBinMass1 := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hBinMass2 := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hLowerGap := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hLowerCount := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hPlainRow := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hFoldedGap := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hFoldCoprimeNe := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hFoldCoprimeCard := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hFoldDelUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hTreeChainUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hTreeDelUnit := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hTail := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hEndpoint := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hBinCount := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hBinMass1 := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hBinMass2 := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hLowerGap := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hLowerCount := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hPlainRow := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hFoldedGap := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
     treeOf := fun idx => (treeEntries.getD idx ⟨0, 0, .evenNode []⟩).tree
     treePrime := fun i => oddPrimes52.getD i 3
-    hPrunedNumPrimes := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
-    hTreeEntry := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption }
+    hPrunedNumPrimes := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption
+    hTreeEntry := by rcases build_primeGridHyp_exists heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr htreeTab htreeBound hdp hscal hpruned with ⟨h, h1, h2, h3, h4, h5, h6⟩; cases h; dsimp only at h1 h2 h3 h4 h5 h6; subst h1 h2 h3 h4 h5 h6; assumption }
 
 /-! ## Section 3: Kernel Bridge & Signed Primitive-Conductor Character Regrouping -/
 
@@ -5438,7 +5441,7 @@ theorem build_progressionBoundHyp
     (hGRH : CitedPremises.UpstreamGRHPremise)
     {grids : SharedPrimeGrids} {grid : SharedPrimeGrid} {dpTab : DpRowTab}
     {bins18 : ℕ → PrimeBin18} {treeEntries : List TreeCertEntry}
-    {c : FiniteCellCert} {N maxBin cap : ℕ} {gr : List ℤ × List ℤ}
+    {c : FiniteCellCert} {N maxBin cap : ℕ} {gr : List ℤ × List ℤ} {cr : List SciHi18 × List SciHi18}
     {headProf00 headProf01 headProfP0 headProfP1 : List (ℤ × ℤ)}
     (heven : Even N)
     (hstep_eq : grid.stepInv = c.stepInv)
@@ -5450,6 +5453,7 @@ theorem build_progressionBoundHyp
     (hloCap : c.lowerCap ≤ cap)
     (hbins18 : ∀ j, 1 ≤ j → j ≤ c.zBin → PrimeBin18Valid c.stepInv j (bins18 j))
     (hgr : GapRowsOK bins18 c.stepInv c.zBin cap gr)
+    (hcr : CountRowsOK bins18 c.stepInv c.zBin cap cr)
     (ha42 : 4283 / 100 ≤ (c.aNum : ℝ) / (c.aDen : ℝ))
     (haN : (c.aNum : ℝ) / (c.aDen : ℝ) ≤ Real.log (N : ℝ))
     (hNb : Real.log (N : ℝ) ≤ (c.bNum : ℝ) / (c.bDen : ℝ))
@@ -5476,7 +5480,7 @@ theorem build_progressionBoundHyp
       let hb := (ordFoldBlock c.stepInv c.ordFoldPrime).1
       let fold0 := runFoldedDp18 bins18 hb c.zBin cap headProf00 headProf01 (-18) (c.mode == .quad)
       let foldP := runFoldedDp18 bins18 hb c.zBin cap headProfP0 headProfP1 (-18) true
-      checkDpTabForCfg c.dpCfgId gr.1 (runCountDp18 bins18 c.zBin cap).1
+      checkDpTabForCfg c.dpCfgId gr.1 cr.1
         fold0.1.1 fold0.2.1 foldP.1.1 foldP.2.1 true
         (c.ordFoldPrime != 0) (c.ordFoldPrime != 0 && c.mode == .quad) dpTab = true)
     (hscal :
@@ -5484,13 +5488,13 @@ theorem build_progressionBoundHyp
       let foldP := runFoldedDp18 bins18 hb c.zBin cap headProfP0 headProfP1 (-18) true
       checkCellOrdScalars grid bins18 c
         (gr.2.getD c.lowerCap (-1))
-        ((runCountDp18 bins18 c.zBin cap).2.getD c.lowerCap SciHi18.zero)
+        (cr.2.getD c.lowerCap SciHi18.zero)
         (foldP.1.2.getD c.lowerCap SciHi18.zero) (foldP.2.2.getD c.lowerCap SciHi18.zero) = true)
     (hpruned : checkCellPrunedRows grids dpTab
       (fun idx => (computeTreeMoments18 (treeEntries.getD idx ⟨0, 0, .evenNode []⟩).tree).2.2.2.2)
       c (allPrimesOfBins c.stepInv c.zBin).length = true) :
     ProgressionBoundHyp grids grid dpTab c N
-      (build_primeGridHyp heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr
+      (build_primeGridHyp heven hstep_eq hgrid hmaxBin hmaxBin14 h2z hloCap hbins18 hgr hcr
         htreeTab htreeBound hdp hscal hpruned) := by
   have hsc := checkCellOrdScalars_extra_sound hscal
   obtain ⟨hv18_pos, _, hbDen, hsi, hextra_q, _, hlm_ne1, hlm2_ok⟩ := hsc

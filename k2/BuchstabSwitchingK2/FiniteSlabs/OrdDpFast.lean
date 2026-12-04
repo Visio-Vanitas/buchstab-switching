@@ -2,7 +2,9 @@ import BuchstabSwitchingK2.FiniteSlabs.OrdinaryCertCheck
 import BuchstabSwitchingK2.FiniteSlabs.PrimeBins18Data
 import BuchstabSwitchingK2.FiniteSlabs.GlobalAuditCerts
 import BuchstabSwitchingK2.FiniteSlabs.GapRows
+import BuchstabSwitchingK2.FiniteSlabs.CountRows
 import BuchstabSwitchingK2.FiniteSlabs.PackedGap.Sound
+import BuchstabSwitchingK2.FiniteSlabs.PackedCount.Sound
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -693,24 +695,25 @@ theorem checkTreeMaxLogAux_get {tab : ZTab} {entries : List TreeCertEntry} {star
     against `sharedGridsExt`, `bins18For`, `headProf18`, and `treeMaxLog18`. -/
 def OrdCellCertOK (grids : SharedPrimeGrids) (dpTab : DpRowTab)
     (treeMaxLog18 : Nat → Int) (c : FiniteCellCert) : Prop :=
-  ∃ grid cap gr,
+  ∃ grid cap gr cr,
     findPrimeGrid grids c.stepInv = some grid ∧
     2 * c.zBin ≤ cap ∧
     c.lowerCap ≤ cap ∧
     c.ordCap ≤ cap ∧
     GapRowsOK (bins18For c.stepInv) c.stepInv c.zBin cap gr ∧
+    CountRowsOK (bins18For c.stepInv) c.stepInv c.zBin cap cr ∧
     let bins18 := bins18For c.stepInv
     let hb := (ordFoldBlock c.stepInv c.ordFoldPrime).1
     let hp0 := headProf18 c.stepInv c.ordFoldPrime false
     let hpP := headProf18 c.stepInv c.ordFoldPrime true
     let fold0 := runFoldedDp18 bins18 hb c.zBin cap hp0.2.1 hp0.2.2 (-18) (c.mode == .quad)
     let foldP := runFoldedDp18 bins18 hb c.zBin cap hpP.2.1 hpP.2.2 (-18) true
-    checkDpTabForCfg c.dpCfgId gr.1 (runCountDp18 bins18 c.zBin cap).1
+    checkDpTabForCfg c.dpCfgId gr.1 cr.1
       fold0.1.1 fold0.2.1 foldP.1.1 foldP.2.1 true
       (c.ordFoldPrime != 0) (c.ordFoldPrime != 0 && c.mode == .quad) dpTab = true ∧
     checkCellOrdScalars grid bins18 c
       (gr.2.getD c.lowerCap (-1))
-      ((runCountDp18 bins18 c.zBin cap).2.getD c.lowerCap SciHi18.zero)
+      (cr.2.getD c.lowerCap SciHi18.zero)
       (foldP.1.2.getD c.lowerCap SciHi18.zero) (foldP.2.2.getD c.lowerCap SciHi18.zero) = true ∧
     checkCellPrunedRows grids dpTab treeMaxLog18 c (countPrimesFromBins18 c.stepInv c.zBin) = true ∧
     checkCellTreeCap dpTab treeMaxLog18 c = true
@@ -735,7 +738,7 @@ theorem ordCellCertOK_of_tables_quadFold
     {gUp gLo : List Int} {cUp cLo fb0 fd0 fbP flP fdP dlP : List SciHi18} {c : FiniteCellCert}
     (hfg : findPrimeGrid grids si = some grid)
     (hGap : 2 * z ≤ cap → GapRowsOK (bins18For si) si z cap (gUp, gLo))
-    (hCnt : runCountDp18 (bins18For si) z cap = (cUp, cLo))
+    (hCnt : CountRowsOK (bins18For si) si z cap (cUp, cLo))
     (hF0 :
       let hb := (ordFoldBlock si fp).1
       let hp0 := headProf18 si fp false
@@ -753,12 +756,12 @@ theorem ordCellCertOK_of_tables_quadFold
   simp only [Bool.and_eq_true, beq_iff_eq, Nat.ble_eq] at hCell
   rcases hCell with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hsi, hz⟩, hfp⟩, hmd⟩, hid⟩, h2z⟩, hlo⟩, hord⟩, hsc⟩, hpr⟩, htc⟩
   subst hsi; subst hz; subst hfp; subst hid
-  refine ⟨grid, cap, (gUp, gLo), hfg, h2z, hlo, hord, hGap h2z, ?_, ?_, hpr, htc⟩
-  · rw [hmd, hCnt]
+  refine ⟨grid, cap, (gUp, gLo), (cUp, cLo), hfg, h2z, hlo, hord, hGap h2z, hCnt, ?_, ?_, hpr, htc⟩
+  · rw [hmd]
     simp only [beq_self_eq_true, Bool.and_true]
     rw [hF0.1, hF0.2, hFP]
     exact hDp
-  · rw [hCnt, hFP]
+  · rw [hFP]
     exact hsc
 
 /-- Soundness for folded `.linear` cells (`fp ≠ 0`, `md = .linear`, `fold0` with `trackDeg = false`, `hasPrim = false`, `lowerMode ≠ 2`). -/
@@ -770,7 +773,7 @@ theorem ordCellCertOK_of_tables_linFold
     (hnp : dpTab.noPruned = true)
     (hlm : c.lowerMode ≠ 2)
     (hGap : 2 * z ≤ cap → GapRowsOK (bins18For si) si z cap (gUp, gLo))
-    (hCnt : runCountDp18 (bins18For si) z cap = (cUp, cLo))
+    (hCnt : CountRowsOK (bins18For si) si z cap (cUp, cLo))
     (hF0 :
       let hb := (ordFoldBlock si fp).1
       let hp0 := headProf18 si fp false
@@ -783,13 +786,13 @@ theorem ordCellCertOK_of_tables_linFold
   simp only [Bool.and_eq_true, beq_iff_eq, Nat.ble_eq] at hCell
   rcases hCell with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hsi, hz⟩, hfp⟩, hmd⟩, hid⟩, h2z⟩, hlo⟩, hord⟩, hsc⟩, hpr⟩, htc⟩
   subst hsi; subst hz; subst hfp; subst hid
-  refine ⟨grid, cap, (gUp, gLo), hfg, h2z, hlo, hord, hGap h2z, ?_, ?_, ?_, ?_⟩
-  · rw [hmd, hCnt]
+  refine ⟨grid, cap, (gUp, gLo), (cUp, cLo), hfg, h2z, hlo, hord, hGap h2z, hCnt, ?_, ?_, ?_, ?_⟩
+  · rw [hmd]
     have hqF : (WeightMode.linear == WeightMode.quad) = false := rfl
     simp only [hqF, Bool.and_false]
     rw [hF0.1, hF0.2, checkDpTabForCfg_ignore_prim]
     exact hDp
-  · rw [hCnt, checkCellOrdScalars_ignore_fold _ _ _ _ _ _ _ hlm]
+  · rw [checkCellOrdScalars_ignore_fold _ _ _ _ _ _ _ hlm]
     simpa [List.getD] using hsc
   · rw [checkCellPrunedRows_of_noPruned hnp treeMaxLog18 (fun _ => 0) c (countPrimesFromBins18 c.stepInv c.zBin) 0]
     exact hpr
@@ -804,7 +807,7 @@ theorem ordCellCertOK_of_tables_plain
     (hnp : dpTab.noPruned = true)
     (hlm : c.lowerMode ≠ 2)
     (hGap : 2 * z ≤ cap → GapRowsOK (bins18For si) si z cap (gUp, gLo))
-    (hCnt : runCountDp18 (bins18For si) z cap = (cUp, cLo))
+    (hCnt : CountRowsOK (bins18For si) si z cap (cUp, cLo))
     (hDp : checkDpTabForCfg dpId gUp cUp [] [] [] [] true false false dpTab = true)
     (hCell : checkCellWithTables grids grid dpTab (fun _ => 0) si z 0 md dpId cap gLo cLo [] [] 0 c = true) :
     OrdCellCertOK grids dpTab treeMaxLog18 c := by
@@ -812,13 +815,13 @@ theorem ordCellCertOK_of_tables_plain
   simp only [Bool.and_eq_true, beq_iff_eq, Nat.ble_eq] at hCell
   rcases hCell with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hsi, hz⟩, hfp⟩, hmd⟩, hid⟩, h2z⟩, hlo⟩, hord⟩, hsc⟩, hpr⟩, htc⟩
   subst hsi; subst hz; subst hmd; subst hid
-  refine ⟨grid, cap, (gUp, gLo), hfg, h2z, hlo, hord, hGap h2z, ?_, ?_, ?_, ?_⟩
-  · rw [hfp, hCnt]
+  refine ⟨grid, cap, (gUp, gLo), (cUp, cLo), hfg, h2z, hlo, hord, hGap h2z, hCnt, ?_, ?_, ?_, ?_⟩
+  · rw [hfp]
     have h0 : ((0 : Nat) != 0) = false := rfl
     simp only [h0, Bool.false_and]
     rw [checkDpTabForCfg_ignore_fold]
     exact hDp
-  · rw [hCnt, checkCellOrdScalars_ignore_fold _ _ _ _ _ _ _ hlm]
+  · rw [checkCellOrdScalars_ignore_fold _ _ _ _ _ _ _ hlm]
     simpa [List.getD] using hsc
   · rw [checkCellPrunedRows_of_noPruned hnp treeMaxLog18 (fun _ => 0) c (countPrimesFromBins18 c.stepInv c.zBin) 0]
     exact hpr
@@ -829,8 +832,8 @@ theorem ordCellCertOK_congr_noPruned {grids : SharedPrimeGrids} {dpTab : DpRowTa
     (hnp : dpTab.noPruned = true) {tml₁ tml₂ : Nat → Int} {c : FiniteCellCert}
     (h : OrdCellCertOK grids dpTab tml₁ c) :
     OrdCellCertOK grids dpTab tml₂ c := by
-  rcases h with ⟨grid, cap, gr, hfg, h2z, hlo, hord, hgr, hdp, hsc, hpr, htc⟩
-  refine ⟨grid, cap, gr, hfg, h2z, hlo, hord, hgr, hdp, hsc, ?_, ?_⟩
+  rcases h with ⟨grid, cap, gr, cr, hfg, h2z, hlo, hord, hgr, hcr, hdp, hsc, hpr, htc⟩
+  refine ⟨grid, cap, gr, cr, hfg, h2z, hlo, hord, hgr, hcr, hdp, hsc, ?_, ?_⟩
   · rw [checkCellPrunedRows_of_noPruned hnp tml₂ tml₁ c (countPrimesFromBins18 c.stepInv c.zBin)
       (countPrimesFromBins18 c.stepInv c.zBin)]
     exact hpr
@@ -845,21 +848,25 @@ def cellMatchesKey (si fp : Nat) (md : WeightMode) (nextZ dpId : Nat) (c : Finit
   (c.mode == md) && (c.dpCfgId == dpId)
 
 /-- Incremental sweep for plain non-folded cells (`fp = 0`, `dpTab.noPruned = true`) indexed by
-    increasing `(nextZ, dpId)` keys starting from a checkpoint `(curZ, gSt, cSt)`! -/
+    increasing `(nextZ, dpId)` keys starting from packed checkpoints `(curZ, gSt, cSt)`! -/
 def checkPlainSweepCerts (grids : SharedPrimeGrids) (grid : SharedPrimeGrid) (dpTab : DpRowTab)
-    (W n s b : Nat) (bs : List (Option PackedGap.BinP)) (si cap : Nat) (md : WeightMode) (certs : List FiniteCellCert) :
-    Nat → Nat × Nat → List SciHi18 × List SciHi18 →
+    (W n s b : Nat) (bs : List (Option PackedGap.BinP))
+    (Wc sc bc numc denc : Nat) (bsc : List (List Nat)) (si cap : Nat) (md : WeightMode) (certs : List FiniteCellCert) :
+    Nat → Nat × Nat → Nat × Nat →
     List (Nat × Nat) → Bool
   | _, _, _, [] => true
   | curZ, gSt, cSt, (nextZ, dpId) :: rest =>
-    if (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length) then false
+    if (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length ||
+        !Nat.ble nextZ bsc.length || !Nat.blt nextZ 65536) then false
     else
       let d := nextZ - curZ
       match PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take d) gSt,
-            runCountDp18.go (bins18For si) d (curZ + 1) cSt with
+            PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take d) cSt with
       | none, _ => false
-      | some Y', cSt' =>
+      | _, none => false
+      | some Y', some C' =>
         let gSt' := PackedGap.rowsOf W n s Y'
+        let cSt' := PackedCount.rowsOf Wc n sc numc denc C'
         checkDpTabForCfg dpId gSt'.1 cSt'.1 [] [] [] [] true false false dpTab &&
         certs.all (fun c =>
           if cellMatchesKey si 0 md nextZ dpId c then
@@ -867,80 +874,88 @@ def checkPlainSweepCerts (grids : SharedPrimeGrids) (grid : SharedPrimeGrid) (dp
             checkCellWithTables grids grid dpTab (fun _ => 0) si nextZ 0 md dpId cap
               gSt'.2 cSt'.2 [] [] 0 c
           else true) &&
-        checkPlainSweepCerts grids grid dpTab W n s b bs si cap md certs nextZ Y' cSt' rest
+        checkPlainSweepCerts grids grid dpTab W n s b bs Wc sc bc numc denc bsc si cap md certs nextZ Y' C' rest
 
 theorem checkPlainSweepCerts_sound
     {grids : SharedPrimeGrids} {grid : SharedPrimeGrid} {dpTab : DpRowTab}
     {treeMaxLog18 : Nat → Int} {si cap : Nat} {md : WeightMode}
-    {W n s b : Nat} {bs : List (Option PackedGap.BinP)} {certs : List FiniteCellCert}
+    {W n s b : Nat} {bs : List (Option PackedGap.BinP)}
+    {Wc sc bc numc denc : Nat} {bsc : List (List Nat)} {certs : List FiniteCellCert}
     (hW : 1 ≤ W) (hsW : s ≤ W) (hbW : b ≤ W) (hn : n = cap + 1)
     (hbs : PackedGap.binsOK (bins18For si) s cap 1 bs = true)
+    (hWc : 1 ≤ Wc) (hscW : sc ≤ Wc) (hbcW : bc ≤ Wc) (hnumc : 0 < numc) (hdenc : 0 < denc)
+    (hbsc : PackedCount.binsOK (bins18For si) sc cap numc denc 1 bsc = true)
     (hfg : findPrimeGrid grids si = some grid)
     (hnp : dpTab.noPruned = true) :
-    ∀ (curZ : Nat) (gSt : Nat × Nat) (cSt : List SciHi18 × List SciHi18)
-      (keys : List (Nat × Nat)),
+    ∀ (curZ : Nat) (gSt cSt : Nat × Nat) (keys : List (Nat × Nat)),
       PackedGap.PackedGapOK (bins18For si) W n s b si curZ gSt →
-      runCountDp18 (bins18For si) curZ cap = cSt →
-      checkPlainSweepCerts grids grid dpTab W n s b bs si cap md certs curZ gSt cSt keys = true →
+      PackedCount.PackedCountOK (bins18For si) Wc n sc bc numc denc si curZ cSt →
+      checkPlainSweepCerts grids grid dpTab W n s b bs Wc sc bc numc denc bsc si cap md certs curZ gSt cSt keys = true →
       ∀ c ∈ certs, keys.any (fun k => cellMatchesKey si 0 md k.1 k.2 c) = true →
         OrdCellCertOK grids dpTab treeMaxLog18 c
   | _, _, _, [], _, _, _, _, _, hkey => by
     simp at hkey
   | curZ, gSt, cSt, (nextZ, dpId) :: rest, hg, hc, hsw, c, hcmem, hkey => by
     unfold checkPlainSweepCerts at hsw
-    by_cases hlt : (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length) = true
+    by_cases hlt : (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length ||
+        !Nat.ble nextZ bsc.length || !Nat.blt nextZ 65536) = true
     · simp only [hlt, ↓reduceIte, Bool.false_eq_true] at hsw
     · simp only [hlt, Bool.false_eq_true, ↓reduceIte] at hsw
       have hle : curZ ≤ nextZ := by simp at hlt; omega
       have h2z : 2 * nextZ ≤ cap := by simp at hlt; omega
       have hlenb : nextZ ≤ bs.length := by simp at hlt; omega
+      have hlenbc : nextZ ≤ bsc.length := by simp at hlt; omega
+      have hz65 : nextZ < 65536 := by simp at hlt; omega
       obtain ⟨Y', hrun⟩ : ∃ Y', PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take (nextZ - curZ)) gSt =
           some Y' := by
         cases h : PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take (nextZ - curZ)) gSt with
         | none => simp [h] at hsw
         | some Y' => exact ⟨Y', rfl⟩
-      rw [hrun] at hsw
+      obtain ⟨C', hrunc⟩ : ∃ C', PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take (nextZ - curZ)) cSt =
+          some C' := by
+        cases h : PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take (nextZ - curZ)) cSt with
+        | none => simp [hrun, h] at hsw
+        | some C' => exact ⟨C', rfl⟩
+      rw [hrun, hrunc] at hsw
       simp only [Bool.and_eq_true] at hsw
       have hgN := PackedGap.packedGapOK_slice hW hsW hbW hn hbs hle hlenb h2z hrun hg
-      have hadd : curZ + (nextZ - curZ) = nextZ := Nat.add_sub_of_le hle
-      have hc' : runCountDp18 (bins18For si) nextZ cap =
-          runCountDp18.go (bins18For si) (nextZ - curZ) (curZ + 1) cSt := by
-        calc runCountDp18 (bins18For si) nextZ cap
-            = runCountDp18 (bins18For si) (curZ + (nextZ - curZ)) cap := by rw [hadd]
-          _ = runCountDp18.go (bins18For si) (nextZ - curZ) (1 + curZ)
-                (runCountDp18 (bins18For si) curZ cap) := by
-              rw [runCountDp18_eq_go, runCountDp18_go_add, ← runCountDp18_eq_go]
-          _ = runCountDp18.go (bins18For si) (nextZ - curZ) (curZ + 1) cSt := by
-              rw [hc, Nat.add_comm 1 curZ]
+      have hcN := PackedCount.packedCountOK_slice hWc hscW hbcW hn hdenc hbsc hle hlenbc hz65 hrunc hc
       simp only [List.any_cons, Bool.or_eq_true] at hkey
       rcases hkey with hmatch | hrest
       · have hcell := List.all_eq_true.mp hsw.1.2 c hcmem
         simp only [hmatch, ↓reduceIte, Bool.and_eq_true] at hcell
         have hlm : c.lowerMode ≠ 2 := fun h2 => by
           have := hcell.1; rw [h2] at this; exact Bool.false_ne_true this
-        exact ordCellCertOK_of_tables_plain hfg hnp hlm (fun _ => PackedGap.gapRowsOK_of_packed hbW hn hgN) hc' hsw.1.1 hcell.2
-      · exact checkPlainSweepCerts_sound hW hsW hbW hn hbs hfg hnp nextZ _ _ rest hgN hc' hsw.2 c hcmem hrest
+        exact ordCellCertOK_of_tables_plain hfg hnp hlm
+          (fun _ => PackedGap.gapRowsOK_of_packed hbW hn hgN)
+          (PackedCount.countRowsOK_of_packed hbcW hn hnumc hdenc hcN) hsw.1.1 hcell.2
+      · exact checkPlainSweepCerts_sound hW hsW hbW hn hbs hWc hscW hbcW hnumc hdenc hbsc hfg hnp
+          nextZ _ _ rest hgN hcN hsw.2 c hcmem hrest
 
 /-- Incremental sweep for folded `.quad` cells (`fp ≠ 0`, `md = .quad`, both `fold0` & `foldP`)! -/
 def checkQuadFoldSweepCerts (grids : SharedPrimeGrids) (grid : SharedPrimeGrid) (dpTab : DpRowTab)
-    (treeMaxLog18 : Nat → Int) (W n s b : Nat) (bs : List (Option PackedGap.BinP)) (si fp cap : Nat)
+    (treeMaxLog18 : Nat → Int) (W n s b : Nat) (bs : List (Option PackedGap.BinP))
+    (Wc sc bc numc denc : Nat) (bsc : List (List Nat)) (si fp cap : Nat)
     (certs : List FiniteCellCert) :
-    Nat → Nat × Nat → List SciHi18 × List SciHi18 →
+    Nat → Nat × Nat → Nat × Nat →
     ((List SciHi18 × List SciHi18) × (List SciHi18 × List SciHi18)) →
     ((List SciHi18 × List SciHi18) × (List SciHi18 × List SciHi18)) →
     List (Nat × Nat) → Bool
   | _, _, _, _, _, [] => true
   | curZ, gSt, cSt, f0St, fPSt, (nextZ, dpId) :: rest =>
-    if (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length) then false
+    if (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length ||
+        !Nat.ble nextZ bsc.length || !Nat.blt nextZ 65536) then false
     else
       let d := nextZ - curZ
       match PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take d) gSt,
-            runCountDp18.go (bins18For si) d (curZ + 1) cSt,
+            PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take d) cSt,
             runFoldedDp18.go (bins18For si) true d (curZ + 1) f0St.1 f0St.2,
             runFoldedDp18.go (bins18For si) true d (curZ + 1) fPSt.1 fPSt.2 with
       | none, _, _, _ => false
-      | some Y', cSt', f0St', fPSt' =>
+      | _, none, _, _ => false
+      | some Y', some C', f0St', fPSt' =>
         let gSt' := PackedGap.rowsOf W n s Y'
+        let cSt' := PackedCount.rowsOf Wc n sc numc denc C'
         let np := countPrimesFromBins18 si nextZ
         checkDpTabForCfg dpId gSt'.1 cSt'.1 f0St'.1.1 f0St'.2.1 fPSt'.1.1 fPSt'.2.1
           true (fp != 0) (fp != 0) dpTab &&
@@ -949,46 +964,58 @@ def checkQuadFoldSweepCerts (grids : SharedPrimeGrids) (grid : SharedPrimeGrid) 
             checkCellWithTables grids grid dpTab treeMaxLog18 si nextZ fp .quad dpId cap
               gSt'.2 cSt'.2 fPSt'.1.2 fPSt'.2.2 np c
           else true) &&
-        checkQuadFoldSweepCerts grids grid dpTab treeMaxLog18 W n s b bs si fp cap certs nextZ Y' cSt' f0St' fPSt' rest
+        checkQuadFoldSweepCerts grids grid dpTab treeMaxLog18 W n s b bs Wc sc bc numc denc bsc si fp cap certs nextZ Y' C' f0St' fPSt' rest
 
 theorem checkQuadFoldSweepCerts_sound
     {grids : SharedPrimeGrids} {grid : SharedPrimeGrid} {dpTab : DpRowTab}
     {treeMaxLog18 : Nat → Int} {si fp cap : Nat}
-    {W n s b : Nat} {bs : List (Option PackedGap.BinP)} {certs : List FiniteCellCert}
+    {W n s b : Nat} {bs : List (Option PackedGap.BinP)}
+    {Wc sc bc numc denc : Nat} {bsc : List (List Nat)} {certs : List FiniteCellCert}
     (hW : 1 ≤ W) (hsW : s ≤ W) (hbW : b ≤ W) (hn : n = cap + 1)
     (hbs : PackedGap.binsOK (bins18For si) s cap 1 bs = true)
+    (hWc : 1 ≤ Wc) (hscW : sc ≤ Wc) (hbcW : bc ≤ Wc) (hnumc : 0 < numc) (hdenc : 0 < denc)
+    (hbsc : PackedCount.binsOK (bins18For si) sc cap numc denc 1 bsc = true)
     (hfg : findPrimeGrid grids si = some grid) :
-    ∀ (curZ : Nat) (gSt : Nat × Nat) (cSt : List SciHi18 × List SciHi18)
+    ∀ (curZ : Nat) (gSt cSt : Nat × Nat)
       (f0St fPSt : (List SciHi18 × List SciHi18) × (List SciHi18 × List SciHi18))
       (keys : List (Nat × Nat)),
       (ordFoldBlock si fp).1 ≤ curZ →
       PackedGap.PackedGapOK (bins18For si) W n s b si curZ gSt →
-      runCountDp18 (bins18For si) curZ cap = cSt →
+      PackedCount.PackedCountOK (bins18For si) Wc n sc bc numc denc si curZ cSt →
       runFoldedDp18 (bins18For si) (ordFoldBlock si fp).1 curZ cap
         (headProf18 si fp false).2.1 (headProf18 si fp false).2.2 (-18) true = f0St →
       runFoldedDp18 (bins18For si) (ordFoldBlock si fp).1 curZ cap
         (headProf18 si fp true).2.1 (headProf18 si fp true).2.2 (-18) true = fPSt →
-      checkQuadFoldSweepCerts grids grid dpTab treeMaxLog18 W n s b bs si fp cap certs curZ gSt cSt f0St fPSt keys = true →
+      checkQuadFoldSweepCerts grids grid dpTab treeMaxLog18 W n s b bs Wc sc bc numc denc bsc si fp cap certs curZ gSt cSt f0St fPSt keys = true →
       ∀ c ∈ certs, keys.any (fun k => cellMatchesKey si fp .quad k.1 k.2 c) = true →
         OrdCellCertOK grids dpTab treeMaxLog18 c
   | _, _, _, _, _, [], _, _, _, _, _, _, _, _, hkey => by
     simp at hkey
   | curZ, gSt, cSt, f0St, fPSt, (nextZ, dpId) :: rest, hhb, hg, hc, hf0, hfP, hsw, c, hcmem, hkey => by
     unfold checkQuadFoldSweepCerts at hsw
-    by_cases hlt : (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length) = true
+    by_cases hlt : (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length ||
+        !Nat.ble nextZ bsc.length || !Nat.blt nextZ 65536) = true
     · simp only [hlt, ↓reduceIte, Bool.false_eq_true] at hsw
     · simp only [hlt, Bool.false_eq_true, ↓reduceIte] at hsw
       have hle : curZ ≤ nextZ := by simp at hlt; omega
       have h2z : 2 * nextZ ≤ cap := by simp at hlt; omega
       have hlenb : nextZ ≤ bs.length := by simp at hlt; omega
+      have hlenbc : nextZ ≤ bsc.length := by simp at hlt; omega
+      have hz65 : nextZ < 65536 := by simp at hlt; omega
       obtain ⟨Y', hrun⟩ : ∃ Y', PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take (nextZ - curZ)) gSt =
           some Y' := by
         cases h : PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take (nextZ - curZ)) gSt with
         | none => simp [h] at hsw
         | some Y' => exact ⟨Y', rfl⟩
-      rw [hrun] at hsw
+      obtain ⟨C', hrunc⟩ : ∃ C', PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take (nextZ - curZ)) cSt =
+          some C' := by
+        cases h : PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take (nextZ - curZ)) cSt with
+        | none => simp [hrun, h] at hsw
+        | some C' => exact ⟨C', rfl⟩
+      rw [hrun, hrunc] at hsw
       simp only [Bool.and_eq_true] at hsw
       have hgN := PackedGap.packedGapOK_slice hW hsW hbW hn hbs hle hlenb h2z hrun hg
+      have hcN := PackedCount.packedCountOK_slice hWc hscW hbcW hn hdenc hbsc hle hlenbc hz65 hrunc hc
       have hhb' : (ordFoldBlock si fp).1 ≤ nextZ := Nat.le_trans hhb hle
       have hadd : curZ + (nextZ - curZ) = nextZ := Nat.add_sub_of_le hle
       have hsub : (nextZ - (ordFoldBlock si fp).1) = (curZ - (ordFoldBlock si fp).1) + (nextZ - curZ) := by
@@ -1004,15 +1031,6 @@ theorem checkQuadFoldSweepCerts_sound
             = (ordFoldBlock si fp).1 + (curZ - (ordFoldBlock si fp).1) + 1 := by
               rw [Nat.add_assoc, Nat.add_comm 1 _, ← Nat.add_assoc]
           _ = curZ + 1 := by rw [h1]
-      have hc' : runCountDp18 (bins18For si) nextZ cap =
-          runCountDp18.go (bins18For si) (nextZ - curZ) (curZ + 1) cSt := by
-        calc runCountDp18 (bins18For si) nextZ cap
-            = runCountDp18 (bins18For si) (curZ + (nextZ - curZ)) cap := by rw [hadd]
-          _ = runCountDp18.go (bins18For si) (nextZ - curZ) (1 + curZ)
-                (runCountDp18 (bins18For si) curZ cap) := by
-              rw [runCountDp18_eq_go, runCountDp18_go_add, ← runCountDp18_eq_go]
-          _ = runCountDp18.go (bins18For si) (nextZ - curZ) (curZ + 1) cSt := by
-              rw [hc, Nat.add_comm 1 curZ]
       have hf0' : runFoldedDp18 (bins18For si) (ordFoldBlock si fp).1 nextZ cap
           (headProf18 si fp false).2.1 (headProf18 si fp false).2.2 (-18) true =
           runFoldedDp18.go (bins18For si) true (nextZ - curZ) (curZ + 1) f0St.1 f0St.2 := by
@@ -1045,26 +1063,34 @@ theorem checkQuadFoldSweepCerts_sound
       rcases hkey with hmatch | hrest
       · have hcell := List.all_eq_true.mp hsw.1.2 c hcmem
         simp only [hmatch, ↓reduceIte] at hcell
-        exact ordCellCertOK_of_tables_quadFold hfg (fun _ => PackedGap.gapRowsOK_of_packed hbW hn hgN) hc' ⟨by rw [hf0'], by rw [hf0']⟩ hfP' hsw.1.1 hcell
-      · exact checkQuadFoldSweepCerts_sound hW hsW hbW hn hbs hfg nextZ _ _ _ _ rest hhb' hgN hc' hf0' hfP' hsw.2 c hcmem hrest
+        exact ordCellCertOK_of_tables_quadFold hfg
+          (fun _ => PackedGap.gapRowsOK_of_packed hbW hn hgN)
+          (PackedCount.countRowsOK_of_packed hbcW hn hnumc hdenc hcN)
+          ⟨by rw [hf0'], by rw [hf0']⟩ hfP' hsw.1.1 hcell
+      · exact checkQuadFoldSweepCerts_sound hW hsW hbW hn hbs hWc hscW hbcW hnumc hdenc hbsc hfg
+          nextZ _ _ _ _ rest hhb' hgN hcN hf0' hfP' hsw.2 c hcmem hrest
 
 /-- Incremental sweep for folded `.linear` cells (`fp ≠ 0`, `md = .linear`, `dpTab.noPruned = true`)! -/
 def checkLinFoldSweepCerts (grids : SharedPrimeGrids) (grid : SharedPrimeGrid) (dpTab : DpRowTab)
-    (W n s b : Nat) (bs : List (Option PackedGap.BinP)) (si fp cap : Nat) (certs : List FiniteCellCert) :
-    Nat → Nat × Nat → List SciHi18 × List SciHi18 →
+    (W n s b : Nat) (bs : List (Option PackedGap.BinP))
+    (Wc sc bc numc denc : Nat) (bsc : List (List Nat)) (si fp cap : Nat) (certs : List FiniteCellCert) :
+    Nat → Nat × Nat → Nat × Nat →
     ((List SciHi18 × List SciHi18) × (List SciHi18 × List SciHi18)) →
     List (Nat × Nat) → Bool
   | _, _, _, _, [] => true
   | curZ, gSt, cSt, f0St, (nextZ, dpId) :: rest =>
-    if (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length) then false
+    if (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length ||
+        !Nat.ble nextZ bsc.length || !Nat.blt nextZ 65536) then false
     else
       let d := nextZ - curZ
       match PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take d) gSt,
-            runCountDp18.go (bins18For si) d (curZ + 1) cSt,
+            PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take d) cSt,
             runFoldedDp18.go (bins18For si) false d (curZ + 1) f0St.1 f0St.2 with
       | none, _, _ => false
-      | some Y', cSt', f0St' =>
+      | _, none, _ => false
+      | some Y', some C', f0St' =>
         let gSt' := PackedGap.rowsOf W n s Y'
+        let cSt' := PackedCount.rowsOf Wc n sc numc denc C'
         checkDpTabForCfg dpId gSt'.1 cSt'.1 f0St'.1.1 f0St'.2.1 [] []
           true (fp != 0) false dpTab &&
         certs.all (fun c =>
@@ -1073,45 +1099,57 @@ def checkLinFoldSweepCerts (grids : SharedPrimeGrids) (grid : SharedPrimeGrid) (
             checkCellWithTables grids grid dpTab (fun _ => 0) si nextZ fp .linear dpId cap
               gSt'.2 cSt'.2 [] [] 0 c
           else true) &&
-        checkLinFoldSweepCerts grids grid dpTab W n s b bs si fp cap certs nextZ Y' cSt' f0St' rest
+        checkLinFoldSweepCerts grids grid dpTab W n s b bs Wc sc bc numc denc bsc si fp cap certs nextZ Y' C' f0St' rest
 
 theorem checkLinFoldSweepCerts_sound
     {grids : SharedPrimeGrids} {grid : SharedPrimeGrid} {dpTab : DpRowTab}
     {treeMaxLog18 : Nat → Int} {si fp cap : Nat}
-    {W n s b : Nat} {bs : List (Option PackedGap.BinP)} {certs : List FiniteCellCert}
+    {W n s b : Nat} {bs : List (Option PackedGap.BinP)}
+    {Wc sc bc numc denc : Nat} {bsc : List (List Nat)} {certs : List FiniteCellCert}
     (hW : 1 ≤ W) (hsW : s ≤ W) (hbW : b ≤ W) (hn : n = cap + 1)
     (hbs : PackedGap.binsOK (bins18For si) s cap 1 bs = true)
+    (hWc : 1 ≤ Wc) (hscW : sc ≤ Wc) (hbcW : bc ≤ Wc) (hnumc : 0 < numc) (hdenc : 0 < denc)
+    (hbsc : PackedCount.binsOK (bins18For si) sc cap numc denc 1 bsc = true)
     (hfg : findPrimeGrid grids si = some grid)
     (hnp : dpTab.noPruned = true) :
-    ∀ (curZ : Nat) (gSt : Nat × Nat) (cSt : List SciHi18 × List SciHi18)
+    ∀ (curZ : Nat) (gSt cSt : Nat × Nat)
       (f0St : (List SciHi18 × List SciHi18) × (List SciHi18 × List SciHi18))
       (keys : List (Nat × Nat)),
       (ordFoldBlock si fp).1 ≤ curZ →
       PackedGap.PackedGapOK (bins18For si) W n s b si curZ gSt →
-      runCountDp18 (bins18For si) curZ cap = cSt →
+      PackedCount.PackedCountOK (bins18For si) Wc n sc bc numc denc si curZ cSt →
       runFoldedDp18 (bins18For si) (ordFoldBlock si fp).1 curZ cap
         (headProf18 si fp false).2.1 (headProf18 si fp false).2.2 (-18) false = f0St →
-      checkLinFoldSweepCerts grids grid dpTab W n s b bs si fp cap certs curZ gSt cSt f0St keys = true →
+      checkLinFoldSweepCerts grids grid dpTab W n s b bs Wc sc bc numc denc bsc si fp cap certs curZ gSt cSt f0St keys = true →
       ∀ c ∈ certs, keys.any (fun k => cellMatchesKey si fp .linear k.1 k.2 c) = true →
         OrdCellCertOK grids dpTab treeMaxLog18 c
   | _, _, _, _, [], _, _, _, _, _, _, _, hkey => by
     simp at hkey
   | curZ, gSt, cSt, f0St, (nextZ, dpId) :: rest, hhb, hg, hc, hf0, hsw, c, hcmem, hkey => by
     unfold checkLinFoldSweepCerts at hsw
-    by_cases hlt : (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length) = true
+    by_cases hlt : (Nat.blt nextZ curZ || !Nat.ble (2 * nextZ) cap || !Nat.ble nextZ bs.length ||
+        !Nat.ble nextZ bsc.length || !Nat.blt nextZ 65536) = true
     · simp only [hlt, ↓reduceIte, Bool.false_eq_true] at hsw
     · simp only [hlt, Bool.false_eq_true, ↓reduceIte] at hsw
       have hle : curZ ≤ nextZ := by simp at hlt; omega
       have h2z : 2 * nextZ ≤ cap := by simp at hlt; omega
       have hlenb : nextZ ≤ bs.length := by simp at hlt; omega
+      have hlenbc : nextZ ≤ bsc.length := by simp at hlt; omega
+      have hz65 : nextZ < 65536 := by simp at hlt; omega
       obtain ⟨Y', hrun⟩ : ∃ Y', PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take (nextZ - curZ)) gSt =
           some Y' := by
         cases h : PackedGap.runG W n s b (curZ + 1) ((bs.drop curZ).take (nextZ - curZ)) gSt with
         | none => simp [h] at hsw
         | some Y' => exact ⟨Y', rfl⟩
-      rw [hrun] at hsw
+      obtain ⟨C', hrunc⟩ : ∃ C', PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take (nextZ - curZ)) cSt =
+          some C' := by
+        cases h : PackedCount.runC Wc n sc bc (curZ + 1) ((bsc.drop curZ).take (nextZ - curZ)) cSt with
+        | none => simp [hrun, h] at hsw
+        | some C' => exact ⟨C', rfl⟩
+      rw [hrun, hrunc] at hsw
       simp only [Bool.and_eq_true] at hsw
       have hgN := PackedGap.packedGapOK_slice hW hsW hbW hn hbs hle hlenb h2z hrun hg
+      have hcN := PackedCount.packedCountOK_slice hWc hscW hbcW hn hdenc hbsc hle hlenbc hz65 hrunc hc
       have hhb' : (ordFoldBlock si fp).1 ≤ nextZ := Nat.le_trans hhb hle
       have hadd : curZ + (nextZ - curZ) = nextZ := Nat.add_sub_of_le hle
       have hsub : (nextZ - (ordFoldBlock si fp).1) = (curZ - (ordFoldBlock si fp).1) + (nextZ - curZ) := by
@@ -1127,15 +1165,6 @@ theorem checkLinFoldSweepCerts_sound
             = (ordFoldBlock si fp).1 + (curZ - (ordFoldBlock si fp).1) + 1 := by
               rw [Nat.add_assoc, Nat.add_comm 1 _, ← Nat.add_assoc]
           _ = curZ + 1 := by rw [h1]
-      have hc' : runCountDp18 (bins18For si) nextZ cap =
-          runCountDp18.go (bins18For si) (nextZ - curZ) (curZ + 1) cSt := by
-        calc runCountDp18 (bins18For si) nextZ cap
-            = runCountDp18 (bins18For si) (curZ + (nextZ - curZ)) cap := by rw [hadd]
-          _ = runCountDp18.go (bins18For si) (nextZ - curZ) (1 + curZ)
-                (runCountDp18 (bins18For si) curZ cap) := by
-              rw [runCountDp18_eq_go, runCountDp18_go_add, ← runCountDp18_eq_go]
-          _ = runCountDp18.go (bins18For si) (nextZ - curZ) (curZ + 1) cSt := by
-              rw [hc, Nat.add_comm 1 curZ]
       have hf0' : runFoldedDp18 (bins18For si) (ordFoldBlock si fp).1 nextZ cap
           (headProf18 si fp false).2.1 (headProf18 si fp false).2.2 (-18) false =
           runFoldedDp18.go (bins18For si) false (nextZ - curZ) (curZ + 1) f0St.1 f0St.2 := by
@@ -1156,7 +1185,11 @@ theorem checkLinFoldSweepCerts_sound
         simp only [hmatch, ↓reduceIte, Bool.and_eq_true] at hcell
         have hlm : c.lowerMode ≠ 2 := fun h2 => by
           have := hcell.1; rw [h2] at this; exact Bool.false_ne_true this
-        exact ordCellCertOK_of_tables_linFold hfg hnp hlm (fun _ => PackedGap.gapRowsOK_of_packed hbW hn hgN) hc' ⟨by rw [hf0'], by rw [hf0']⟩ hsw.1.1 hcell.2
-      · exact checkLinFoldSweepCerts_sound hW hsW hbW hn hbs hfg hnp nextZ _ _ _ rest hhb' hgN hc' hf0' hsw.2 c hcmem hrest
+        exact ordCellCertOK_of_tables_linFold hfg hnp hlm
+          (fun _ => PackedGap.gapRowsOK_of_packed hbW hn hgN)
+          (PackedCount.countRowsOK_of_packed hbcW hn hnumc hdenc hcN)
+          ⟨by rw [hf0'], by rw [hf0']⟩ hsw.1.1 hcell.2
+      · exact checkLinFoldSweepCerts_sound hW hsW hbW hn hbs hWc hscW hbcW hnumc hdenc hbsc hfg hnp
+          nextZ _ _ _ rest hhb' hgN hcN hf0' hsw.2 c hcmem hrest
 
 end BuchstabSwitchingK2.FiniteSlabs
