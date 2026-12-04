@@ -105,7 +105,7 @@ private lemma hpp_tail_bound :
     have h1 := (Real.exp_pos _).le.trans he25
     have h2 : (0 : ℝ) ≤ (e25 : ℝ) := (div_nonneg_iff.mp h1).resolve_right (fun hc => by linarith [SW18_real_pos]) |>.1
     exact_mod_cast h2
-  have hdenZ : (0 : ℤ) < 23 * 25 * oneMinusRatioLo := by nlinarith
+  have hdenZ : (0 : ℤ) < 23 * 25 * oneMinusRatioLo := mul_pos (by norm_num) hpos_omr
   have hcd := le_ceilDiv_real (27 * e25 * SW18) hdenZ
   push_cast at hcd
   refine ⟨ceilDiv_nonneg_int (mul_nonneg (mul_nonneg (by norm_num) he25_nn) SW18_pos.le) hdenZ, ?_⟩
